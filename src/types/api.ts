@@ -179,12 +179,14 @@ export interface AwardBody {
 export interface WorkUpdate {
   id: number
   contract_id: number
-  user_id: number
-  update_type: WorkUpdateType
-  message: string
-  attachment_url: string | null
-  created_at: string
+  created_by?: { id: number; display_name: string; role: Role }
+  user_id?: number
   user?: Pick<Me, 'id' | 'name' | 'role'>
+  description: string
+  message?: string
+  attachment_url: string | null
+  update_type: WorkUpdateType
+  created_at: string
 }
 
 // Pembayaran

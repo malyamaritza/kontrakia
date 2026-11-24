@@ -1,6 +1,6 @@
 import { http, HttpResponse } from 'msw'
 import { db } from '@/mocks/db'
-import type { ApiResponse, Contract, AwardBody, ContractParty, Payment } from '@/types/api'
+import type { ApiResponse, Contract, AwardBody, ContractParty, Payment, WorkUpdate } from '@/types/api'
 
 export const contractsHandlers = [
   // POST /jobs/:id/award (Award a job to a selected bid)
@@ -316,6 +316,11 @@ export const contractsHandlers = [
       next_payment_stage: nextPayment ? nextPayment.stage : null,
     }
 
+    // Attach work updates sorted newest first
+    contract.work_updates = db.workUpdates
+      .filter((w) => w.contract_id === contractId)
+      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+
     const response: ApiResponse<Contract> = {
       data: contract,
       meta: { timestamp: new Date().toISOString() },
@@ -382,6 +387,239 @@ export const contractsHandlers = [
           dpPayment.status = 'awaiting_payment'
         }
       }
+    }
+
+    const response: ApiResponse<Contract> = {
+      data: contract,
+      meta: { timestamp: new Date().toISOString() },
+    }
+
+    return HttpResponse.json(response)
+  }),
+
+  // POST /contracts/:id/updates (Submit work progress or completion by vendor)
+  http.post('*/contracts/:id/updates', async ({ params, request }) => {
+    if (!db.currentUser) {
+      return HttpResponse.json({ message: 'Belum terautentikasi.' }, { status: 401 })
+    }
+
+    const contractId = parseInt(params.id as string, 10)
+    const contract = db.contracts.find((c) => c.id === contractId)
+
+    if (!contract) {
+      return HttpResponse.json({ message: 'Kontrak tidak ditemukan.' }, { status: 404 })
+    }
+
+    if (contract.vendor_id !== db.currentUser.id) {
+      return HttpResponse.json(
+        { message: 'Hanya Vendor pelaksana yang dapat mengirimkan pembaruan pekerjaan.' },
+        { status: 403 }
+      )
+    }
+
+    // DP Gate check
+    const contractPayments = db.payments.filter((p) => p.contract_id === contractId)
+    const confirmedTotal = contractPayments
+      .filter((p) => p.status === 'confirmed')
+      .reduce((sum, p) => sum + p.amount, 0)
+    const dpOk =
+      contract.payment_scheme === 'full_after_completion' ||
+      confirmedTotal >= (contract.dp_amount ?? 0)
+
+    if (!dpOk) {
+      return HttpResponse.json(
+        {
+          message: 'Menunggu DP dikonfirmasi sebelum Anda mulai bekerja.',
+          error_code: 'DP_NOT_CONFIRMED',
+        },
+        { status: 422 }
+      )
+    }
+
+    if (!['active', 'in_progress', 'revision_requested'].includes(contract.status)) {
+      return HttpResponse.json(
+        { message: 'Status kontrak tidak mengizinkan pengiriman pembaruan pekerjaan.', error_code: 'INVALID_STATE' },
+        { status: 422 }
+      )
+    }
+
+    let updateType: 'progress' | 'completion'
+    let description: string
+    let attachmentUrl: string | null = null
+
+    const contentType = request.headers.get('content-type') || ''
+    if (contentType.includes('multipart/form-data')) {
+      const formData = await request.formData()
+      updateType = (formData.get('update_type') as 'progress' | 'completion') || 'progress'
+      description = (formData.get('description') as string) || ''
+      const file = formData.get('attachment')
+      if (file && typeof file === 'object' && 'name' in file) {
+        attachmentUrl = `https://placehold.co/800x600?text=${encodeURIComponent((file as File).name)}`
+      }
+    } else {
+      const json = (await request.json()) as {
+        update_type?: 'progress' | 'completion'
+        description?: string
+        attachment_url?: string
+      }
+      updateType = json.update_type || 'progress'
+      description = json.description || ''
+      attachmentUrl = json.attachment_url || null
+    }
+
+    if (!description || description.trim().length < 10) {
+      return HttpResponse.json(
+        {
+          message: 'Deskripsi pembaruan pekerjaan wajib diisi minimal 10 karakter.',
+          errors: { description: ['Minimal 10 karakter.'] },
+        },
+        { status: 422 }
+      )
+    }
+
+    if (updateType === 'completion' && !attachmentUrl) {
+      return HttpResponse.json(
+        {
+          message: 'Lampiran hasil pekerjaan wajib diunggah untuk pengajuan selesai.',
+          errors: { attachment: ['Lampiran hasil pekerjaan wajib diunggah.'] },
+        },
+        { status: 422 }
+      )
+    }
+
+    const newUpdate: WorkUpdate = {
+      id: db.workUpdates.length ? Math.max(...db.workUpdates.map((w) => w.id)) + 1 : 501,
+      contract_id: contractId,
+      created_by: {
+        id: db.currentUser.id,
+        display_name: db.currentUser.profile.display_name,
+        role: 'vendor',
+      },
+      user_id: db.currentUser.id,
+      description: description.trim(),
+      message: description.trim(),
+      attachment_url: attachmentUrl,
+      update_type: updateType,
+      created_at: new Date().toISOString(),
+    }
+
+    db.workUpdates.unshift(newUpdate)
+
+    if (updateType === 'progress') {
+      contract.status = 'in_progress'
+    } else if (updateType === 'completion') {
+      contract.status = 'awaiting_acceptance'
+    }
+
+    const response: ApiResponse<WorkUpdate> = {
+      data: newUpdate,
+      meta: { timestamp: new Date().toISOString() },
+    }
+
+    return HttpResponse.json(response, { status: 201 })
+  }),
+
+  // POST /contracts/:id/request-revision (Requester requests revision)
+  http.post('*/contracts/:id/request-revision', async ({ params, request }) => {
+    if (!db.currentUser) {
+      return HttpResponse.json({ message: 'Belum terautentikasi.' }, { status: 401 })
+    }
+
+    const contractId = parseInt(params.id as string, 10)
+    const contract = db.contracts.find((c) => c.id === contractId)
+
+    if (!contract) {
+      return HttpResponse.json({ message: 'Kontrak tidak ditemukan.' }, { status: 404 })
+    }
+
+    if (contract.requester_id !== db.currentUser.id) {
+      return HttpResponse.json(
+        { message: 'Hanya Pencari Jasa yang dapat meminta perbaikan hasil pekerjaan.' },
+        { status: 403 }
+      )
+    }
+
+    if (contract.status !== 'awaiting_acceptance') {
+      return HttpResponse.json(
+        { message: 'Hasil pekerjaan belum diserahkan atau sudah tidak dalam tahap menunggu penerimaan.', error_code: 'INVALID_STATE' },
+        { status: 422 }
+      )
+    }
+
+    const body = (await request.json()) as { reason?: string }
+    if (!body.reason || body.reason.trim().length < 10) {
+      return HttpResponse.json(
+        {
+          message: 'Alasan permintaan perbaikan wajib diisi minimal 10 karakter.',
+          errors: { reason: ['Alasan minimal 10 karakter.'] },
+        },
+        { status: 422 }
+      )
+    }
+
+    contract.status = 'revision_requested'
+
+    const revisionUpdate: WorkUpdate = {
+      id: db.workUpdates.length ? Math.max(...db.workUpdates.map((w) => w.id)) + 1 : 501,
+      contract_id: contractId,
+      created_by: {
+        id: db.currentUser.id,
+        display_name: db.currentUser.profile.display_name,
+        role: 'requester',
+      },
+      user_id: db.currentUser.id,
+      description: body.reason.trim(),
+      message: body.reason.trim(),
+      attachment_url: null,
+      update_type: 'revision_request',
+      created_at: new Date().toISOString(),
+    }
+
+    db.workUpdates.unshift(revisionUpdate)
+
+    const response: ApiResponse<Contract> = {
+      data: contract,
+      meta: { timestamp: new Date().toISOString() },
+    }
+
+    return HttpResponse.json(response)
+  }),
+
+  // POST /contracts/:id/accept-completion (Requester accepts completion)
+  http.post('*/contracts/:id/accept-completion', ({ params }) => {
+    if (!db.currentUser) {
+      return HttpResponse.json({ message: 'Belum terautentikasi.' }, { status: 401 })
+    }
+
+    const contractId = parseInt(params.id as string, 10)
+    const contract = db.contracts.find((c) => c.id === contractId)
+
+    if (!contract) {
+      return HttpResponse.json({ message: 'Kontrak tidak ditemukan.' }, { status: 404 })
+    }
+
+    if (contract.requester_id !== db.currentUser.id) {
+      return HttpResponse.json(
+        { message: 'Hanya Pencari Jasa yang dapat menerima hasil pekerjaan.' },
+        { status: 403 }
+      )
+    }
+
+    if (contract.status !== 'awaiting_acceptance') {
+      return HttpResponse.json(
+        { message: 'Hasil pekerjaan belum dalam tahap menunggu penerimaan.', error_code: 'INVALID_STATE' },
+        { status: 422 }
+      )
+    }
+
+    contract.status = 'completed'
+
+    // Open final/full payment -> status becomes 'awaiting_payment'
+    const finalPayment = db.payments.find(
+      (p) => p.contract_id === contract.id && (p.stage === 'final' || p.stage === 'full')
+    )
+    if (finalPayment) {
+      finalPayment.status = 'awaiting_payment'
     }
 
     const response: ApiResponse<Contract> = {

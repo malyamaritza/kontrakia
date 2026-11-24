@@ -6,7 +6,7 @@ import {
   SEED_CONTRACTS,
   SEED_PAYMENTS,
 } from '@/mocks/seed'
-import type { Me } from '@/types/api'
+import type { Me, WorkUpdate } from '@/types/api'
 
 export const db = {
   categories: [...SEED_CATEGORIES],
@@ -15,5 +15,6 @@ export const db = {
   bids: [...SEED_BIDS],
   contracts: [...SEED_CONTRACTS],
   payments: [...SEED_PAYMENTS],
+  workUpdates: [] as WorkUpdate[],
   currentUser: null as Me | null,
 }

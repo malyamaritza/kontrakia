@@ -57,3 +57,39 @@ export function useNoAwardJob() {
     },
   })
 }
+
+export function useSubmitWorkUpdate() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ contractId, data }: { contractId: number; data: FormData }) =>
+      contractsService.submitWorkUpdate(contractId, data),
+    onSuccess: (update) => {
+      queryClient.invalidateQueries({ queryKey: qk.contract(update.contract_id) })
+      queryClient.invalidateQueries({ queryKey: ['contracts'] })
+    },
+  })
+}
+
+export function useRequestRevision() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ contractId, reason }: { contractId: number; reason: string }) =>
+      contractsService.requestRevision(contractId, reason),
+    onSuccess: (contract) => {
+      queryClient.invalidateQueries({ queryKey: qk.contract(contract.id) })
+      queryClient.invalidateQueries({ queryKey: ['contracts'] })
+    },
+  })
+}
+
+export function useAcceptCompletion() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (contractId: number) => contractsService.acceptCompletion(contractId),
+    onSuccess: (contract) => {
+      queryClient.invalidateQueries({ queryKey: qk.contract(contract.id) })
+      queryClient.invalidateQueries({ queryKey: ['contracts'] })
+      queryClient.invalidateQueries({ queryKey: qk.payments(contract.id) })
+    },
+  })
+}
