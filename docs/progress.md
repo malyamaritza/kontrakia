@@ -5,8 +5,8 @@
 
 - Dibuat: 2026-11-24
 - Terakhir diperbarui: 2026-11-24
-- **Stage aktif:** S3 (Selesai)
-- **Task berikutnya:** S4-01 (Stage S4)
+- **Stage aktif:** S4 (Selesai)
+- **Task berikutnya:** S5-01 (Stage S5)
 - Mode data saat ini: `mock` _(ubah menjadi `backend` setelah S10-01)_
 
 **Status yang dipakai:** `TODO` · `DOING` · `DONE` · `DEFERRED` (sengaja ditunda/opsional) · `BLOCKED` (tulis alasan di bagian Blocker)
@@ -19,7 +19,7 @@
 | S1 | Design system & layout | DONE | 6/6 | 2026-11-24 |
 | S2 | Autentikasi & profil | DONE | 7/7 | 2026-11-24 |
 | S3 | Halaman publik | DONE | 6/6 | 2026-11-24 |
-| S4 | Pencari Jasa: pekerjaan | TODO | 0/6 | |
+| S4 | Pencari Jasa: pekerjaan | DONE | 6/6 | 2026-11-24 |
 | S5 | Vendor: lelang & penawaran | TODO | 0/6 | |
 | S6 | Evaluasi & kontrak | TODO | 0/7 | |
 | S7 | Pelaksanaan pekerjaan | TODO | 0/6 | |
@@ -69,12 +69,12 @@ Cara memakai: ubah `[ ]` → `[x]` saat task **DONE** (quality gate lulus). Untu
 - [x] S3-06 Halaman 404
 
 ### S4 — Pencari Jasa: pekerjaan
-- [ ] S4-01 Mock + hook CRUD/publish/cancel
-- [ ] S4-02 JobForm + validasi
-- [ ] S4-03 Halaman buat (draft & publikasi)
-- [ ] S4-04 Halaman edit draft
-- [ ] S4-05 Daftar pekerjaan saya (tab)
-- [ ] S4-06 Detail pemilik + batalkan
+- [x] S4-01 Mock + hook CRUD/publish/cancel
+- [x] S4-02 JobForm + validasi
+- [x] S4-03 Halaman buat (draft & publikasi)
+- [x] S4-04 Halaman edit draft
+- [x] S4-05 Daftar pekerjaan saya (tab)
+- [x] S4-06 Detail pemilik + batalkan
 
 ### S5 — Vendor: lelang & penawaran
 - [ ] S5-01 Mock bid (aturan lengkap) + `my/bids`
@@ -139,6 +139,7 @@ Tambah satu baris **baru di bawah** setiap akhir sesi.
 | 2026-11-24 | S1 / S1-01 s.d. S1-06 | Design system & layout: 15 primitif UI, komponen shared & PriceTag khas, modal & dialog alasan/konfirmasi, upload & link file, PublicLayout & DashboardLayout (sidebar/drawer per peran), serta halaman dev styleguide `/__styleguide` | typecheck OK \| lint OK \| test OK \| build OK | Responsif 360px & 1280px terverifikasi |
 | 2026-11-24 | S2 / S2-01 s.d. S2-07 | Autentikasi & profil: mock handler (login/register/logout/me/profile), service & hooks, guard (RequireAuth, RequireRole, GuestOnly), halaman Register, Login + Logout, ProfilePage bersama, dan Dashboard placeholder per peran | typecheck OK \| lint OK \| test OK \| build OK | Autentikasi Sanctum cookie berbasis memori terverifikasi |
 | 2026-11-24 | S3 / S3-01 s.d. S3-06 | Halaman publik: mock GET /jobs & /jobs/:id, hook data fetching + polling, JobCard, katalog /jobs sinkron query params & pagination, detail pekerjaan /jobs/:id dengan panel dinamis per peran (mobile PriceTag di atas), Beranda lengkap (hero, tumpukan bid animasi, pain points, cara kerja, kategori, pekerjaan terbaru, skema pembayaran, FAQ, CTA), dan halaman 404 | typecheck OK \| lint OK \| test OK \| build OK | Tidak ada kontak privat terekspos ke publik |
+| 2026-11-24 | S4 / S4-01 s.d. S4-06 | Pencari Jasa (Pekerjaan): mock CRUD /jobs, publish, cancel (alasan min 10 karakter), GET /jobs?mine=1, JobForm lengkap (validasi Zod floor > 0 & budget_max >= floor, hint per kategori, MoneyInput, file upload), halaman buat baru, edit draft, daftar tab status, serta detail pemilik dengan aksi publikasi dan pembatalan | typecheck OK \| lint OK \| test OK \| build OK | T-04 dan aturan batas harga terverifikasi |
 
 ## 4. Keputusan Teknis
 

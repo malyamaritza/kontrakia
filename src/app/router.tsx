@@ -11,6 +11,10 @@ import { JobDetailPage } from '@/pages/public/JobDetailPage'
 import { NotFoundPage } from '@/pages/public/NotFoundPage'
 import { ProfilePage } from '@/pages/shared/ProfilePage'
 import { RequesterDashboardPage } from '@/pages/requester/RequesterDashboardPage'
+import { RequesterJobsListPage } from '@/pages/requester/RequesterJobsListPage'
+import { RequesterJobCreatePage } from '@/pages/requester/RequesterJobCreatePage'
+import { RequesterJobEditPage } from '@/pages/requester/RequesterJobEditPage'
+import { RequesterJobDetailPage } from '@/pages/requester/RequesterJobDetailPage'
 import { VendorDashboardPage } from '@/pages/vendor/VendorDashboardPage'
 import { RequireAuth, RequireRole, GuestOnly } from '@/app/guards'
 
@@ -49,10 +53,10 @@ export const router = createBrowserRouter([
             element: <DashboardLayout role="requester" />,
             children: [
               { path: 'dashboard', element: <RequesterDashboardPage /> },
-              { path: 'jobs', element: <ComingSoon title="Pekerjaan Saya" route="/requester/jobs" /> },
-              { path: 'jobs/new', element: <ComingSoon title="Buat Pekerjaan Baru" route="/requester/jobs/new" /> },
-              { path: 'jobs/:id', element: <ComingSoon title="Detail & Evaluasi Pekerjaan" route="/requester/jobs/:id" /> },
-              { path: 'jobs/:id/edit', element: <ComingSoon title="Edit Draft Pekerjaan" route="/requester/jobs/:id/edit" /> },
+              { path: 'jobs', element: <RequesterJobsListPage /> },
+              { path: 'jobs/new', element: <RequesterJobCreatePage /> },
+              { path: 'jobs/:id', element: <RequesterJobDetailPage /> },
+              { path: 'jobs/:id/edit', element: <RequesterJobEditPage /> },
               { path: 'contracts', element: <ComingSoon title="Kontrak & Berjalan" route="/requester/contracts" /> },
               { path: 'contracts/:id', element: <ComingSoon title="Detail Kontrak" route="/requester/contracts/:id" /> },
               { path: 'payments', element: <ComingSoon title="Pembayaran" route="/requester/payments" /> },
