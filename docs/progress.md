@@ -5,8 +5,8 @@
 
 - Dibuat: 2026-11-24
 - Terakhir diperbarui: 2026-11-24
-- **Stage aktif:** S0 (Selesai)
-- **Task berikutnya:** S1-01 (Stage S1)
+- **Stage aktif:** S1 (Selesai)
+- **Task berikutnya:** S2-01 (Stage S2)
 - Mode data saat ini: `mock` _(ubah menjadi `backend` setelah S10-01)_
 
 **Status yang dipakai:** `TODO` · `DOING` · `DONE` · `DEFERRED` (sengaja ditunda/opsional) · `BLOCKED` (tulis alasan di bagian Blocker)
@@ -16,7 +16,7 @@
 | Stage | Nama | Status | Task selesai | Tanggal selesai |
 |---|---|---|---|---|
 | S0 | Setup & fondasi | DONE | 10/10 | 2026-11-24 |
-| S1 | Design system & layout | TODO | 0/6 | |
+| S1 | Design system & layout | DONE | 6/6 | 2026-11-24 |
 | S2 | Autentikasi & profil | TODO | 0/7 | |
 | S3 | Halaman publik | TODO | 0/6 | |
 | S4 | Pencari Jasa: pekerjaan | TODO | 0/6 | |
@@ -44,12 +44,12 @@ Cara memakai: ubah `[ ]` → `[x]` saat task **DONE** (quality gate lulus). Untu
 - [x] S0-10 Router: semua route placeholder
 
 ### S1 — Design system & layout
-- [ ] S1-01 Primitif UI
-- [ ] S1-02 Komponen shared (MoneyText, StatusBadge, Countdown, PriceTag, state components, dst.)
-- [ ] S1-03 ConfirmDialog, ReasonDialog, FileUpload, FileLink
-- [ ] S1-04 PublicLayout (Navbar + Footer)
-- [ ] S1-05 DashboardLayout (Sidebar, topbar, drawer)
-- [ ] S1-06 Halaman dev `/__styleguide`
+- [x] S1-01 Primitif UI
+- [x] S1-02 Komponen shared (MoneyText, StatusBadge, Countdown, PriceTag, state components, dst.)
+- [x] S1-03 ConfirmDialog, ReasonDialog, FileUpload, FileLink
+- [x] S1-04 PublicLayout (Navbar + Footer)
+- [x] S1-05 DashboardLayout (Sidebar, topbar, drawer)
+- [x] S1-06 Halaman dev `/__styleguide`
 
 ### S2 — Autentikasi & profil
 - [ ] S2-01 Mock auth & profil
@@ -136,6 +136,7 @@ Tambah satu baris **baru di bawah** setiap akhir sesi.
 | Tanggal | Stage / Task | Ringkasan yang dikerjakan | Quality gate | Catatan |
 |---|---|---|---|---|
 | 2026-11-24 | S0 / S0-01 s.d. S0-10 | Setup fondasi proyek (Vite, TS, Tailwind v4 + tokens, ESLint, Prettier, struktur folder, env/constants, http + errors, QueryClient, format util, MSW v2, router dengan placeholder untuk semua route) | typecheck OK \| lint OK \| test OK \| build OK | Seluruh acceptance criteria Stage S0 terpenuhi dan teruji |
+| 2026-11-24 | S1 / S1-01 s.d. S1-06 | Design system & layout: 15 primitif UI, komponen shared & PriceTag khas, modal & dialog alasan/konfirmasi, upload & link file, PublicLayout & DashboardLayout (sidebar/drawer per peran), serta halaman dev styleguide `/__styleguide` | typecheck OK \| lint OK \| test OK \| build OK | Responsif 360px & 1280px terverifikasi |
 
 ## 4. Keputusan Teknis
 
