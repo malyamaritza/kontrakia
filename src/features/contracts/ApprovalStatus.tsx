@@ -55,7 +55,7 @@ export function ApprovalStatus({
           <Button
             variant="primary"
             size="md"
-            className="flex items-center gap-1.5 self-start sm:self-auto bg-brand-600 hover:bg-brand-700 shadow-sm"
+            className="flex items-center gap-1.5 self-start sm:self-auto bg-brand-600 hover:bg-brand-700 shadow-sm print:hidden"
             onClick={() => setConfirmOpen(true)}
             isLoading={approveMutation.isPending}
           >

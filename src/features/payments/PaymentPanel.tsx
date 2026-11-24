@@ -179,7 +179,7 @@ export function PaymentPanel({
                       <Button
                         variant={p.status === 'rejected' ? 'secondary' : 'primary'}
                         size="sm"
-                        className="flex items-center gap-1.5 shadow-xs"
+                        className="flex items-center gap-1.5 shadow-xs print:hidden"
                         onClick={() => setRecordDialogPayment(p)}
                       >
                         {p.status === 'rejected' ? (
@@ -198,7 +198,7 @@ export function PaymentPanel({
 
                     {/* Aksi Vendor: Konfirmasi atau Tolak */}
                     {actions.canConfirm && (
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 print:hidden">
                         <Button
                           variant="secondary"
                           size="sm"

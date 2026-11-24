@@ -1,5 +1,4 @@
 import { createBrowserRouter } from 'react-router-dom'
-import { ComingSoon } from '@/pages/shared/ComingSoon'
 import { PublicLayout } from '@/components/layout/PublicLayout'
 import { DashboardLayout } from '@/components/layout/DashboardLayout'
 import { StyleguidePage } from '@/pages/shared/StyleguidePage'
@@ -22,6 +21,9 @@ import { VendorPaymentsPage } from '@/pages/vendor/VendorPaymentsPage'
 import { ContractDetailPage } from '@/pages/shared/ContractDetailPage'
 import { VendorDashboardPage } from '@/pages/vendor/VendorDashboardPage'
 import { VendorBidsPage } from '@/pages/vendor/VendorBidsPage'
+import { RequesterHistoryPage } from '@/pages/requester/RequesterHistoryPage'
+import { VendorHistoryPage } from '@/pages/vendor/VendorHistoryPage'
+import { NotificationsPage } from '@/pages/shared/NotificationsPage'
 import { RequireAuth, RequireRole, GuestOnly } from '@/app/guards'
 
 export const router = createBrowserRouter([
@@ -66,9 +68,9 @@ export const router = createBrowserRouter([
               { path: 'contracts', element: <RequesterContractsPage /> },
               { path: 'contracts/:id', element: <ContractDetailPage /> },
               { path: 'payments', element: <RequesterPaymentsPage /> },
-              { path: 'history', element: <ComingSoon title="Riwayat Kerja Sama" route="/requester/history" /> },
+              { path: 'history', element: <RequesterHistoryPage /> },
               { path: 'profile', element: <ProfilePage /> },
-              { path: 'notifications', element: <ComingSoon title="Notifikasi Pencari Jasa" route="/requester/notifications" /> },
+              { path: 'notifications', element: <NotificationsPage /> },
             ],
           },
         ],
@@ -87,9 +89,9 @@ export const router = createBrowserRouter([
               { path: 'contracts', element: <VendorContractsPage /> },
               { path: 'contracts/:id', element: <ContractDetailPage /> },
               { path: 'payments', element: <VendorPaymentsPage /> },
-              { path: 'history', element: <ComingSoon title="Riwayat Pekerjaan Vendor" route="/vendor/history" /> },
+              { path: 'history', element: <VendorHistoryPage /> },
               { path: 'profile', element: <ProfilePage /> },
-              { path: 'notifications', element: <ComingSoon title="Notifikasi Vendor" route="/vendor/notifications" /> },
+              { path: 'notifications', element: <NotificationsPage /> },
             ],
           },
         ],

@@ -27,6 +27,7 @@ import {
   Briefcase,
   AlertCircle,
   RotateCcw,
+  Printer,
 } from 'lucide-react'
 
 export function ContractDetailPage() {
@@ -112,7 +113,7 @@ export function ContractDetailPage() {
     <div className="space-y-6">
       <Link
         to={backUrl}
-        className="inline-flex items-center gap-2 text-sm font-semibold text-ink-soft hover:text-brand-600 transition-colors"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-ink-soft hover:text-brand-600 transition-colors print:hidden"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Kembali ke daftar kontrak saya</span>
@@ -123,13 +124,24 @@ export function ContractDetailPage() {
         description={`Tenggat: ${contract.deadline} • Dibuat pada ${contract.created_at}`}
         badge={<StatusBadge status={contract.status} domain="contract" />}
         action={
-          <div className="text-right">
-            <span className="text-2xs font-semibold uppercase tracking-wider text-ink-soft block">
-              Nilai Kontrak
-            </span>
-            <span className="font-mono font-bold text-lg text-brand-700">
-              <MoneyText amount={contract.total_price} />
-            </span>
+          <div className="flex items-center gap-3">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => window.print()}
+              className="gap-1.5 print:hidden"
+            >
+              <Printer className="w-4 h-4 text-ink-soft" />
+              <span>Cetak Ringkasan</span>
+            </Button>
+            <div className="text-right">
+              <span className="text-2xs font-semibold uppercase tracking-wider text-ink-soft block">
+                Nilai Kontrak
+              </span>
+              <span className="font-mono font-bold text-lg text-brand-700">
+                <MoneyText amount={contract.total_price} />
+              </span>
+            </div>
           </div>
         }
       />
@@ -187,7 +199,7 @@ export function ContractDetailPage() {
 
           {/* Aksi Terima Hasil / Minta Perbaikan untuk Pencari Jasa saat awaiting_acceptance */}
           {actions.canAcceptOrRevise && (
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-2 flex-wrap print:hidden">
               <Button
                 variant="secondary"
                 size="sm"
@@ -259,11 +271,13 @@ export function ContractDetailPage() {
 
         {/* Form Pengiriman Progres / Hasil untuk Vendor */}
         {(actions.canSubmitProgress || actions.canSubmitCompletion) && (
-          <WorkSubmissionForm
-            contractId={contract.id}
-            status={contract.status}
-            onSuccess={() => refetch()}
-          />
+          <div className="print:hidden">
+            <WorkSubmissionForm
+              contractId={contract.id}
+              status={contract.status}
+              onSuccess={() => refetch()}
+            />
+          </div>
         )}
 
         {/* Timeline Log Pembaruan Pekerjaan */}

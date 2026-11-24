@@ -5,6 +5,7 @@ import { jobsHandlers } from '@/mocks/handlers/jobs'
 import { bidsHandlers } from '@/mocks/handlers/bids'
 import { contractsHandlers } from '@/mocks/handlers/contracts'
 import { paymentsHandlers } from '@/mocks/handlers/payments'
+import { dashboardHandlers } from '@/mocks/handlers/dashboard'
 
 export const worker = setupWorker(
   ...generalHandlers,
@@ -12,5 +13,6 @@ export const worker = setupWorker(
   ...jobsHandlers,
   ...bidsHandlers,
   ...contractsHandlers,
-  ...paymentsHandlers
+  ...paymentsHandlers,
+  ...dashboardHandlers
 )

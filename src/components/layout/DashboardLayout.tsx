@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { Outlet, Link, useNavigate } from 'react-router-dom'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { useMe, useLogout } from '@/features/auth/hooks'
+import { useNotifications } from '@/features/dashboard/hooks'
 import type { Role } from '@/types/api'
-import { Menu, X, User as UserIcon, LogOut } from 'lucide-react'
+import { Menu, X, User as UserIcon, LogOut, Bell } from 'lucide-react'
 import { toast } from 'sonner'
 
 export interface DashboardLayoutProps {
@@ -13,8 +14,11 @@ export interface DashboardLayoutProps {
 export function DashboardLayout({ role }: DashboardLayoutProps) {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false)
   const { data: user } = useMe()
+  const { data: notifications } = useNotifications()
   const logoutMutation = useLogout()
   const navigate = useNavigate()
+
+  const unreadCount = notifications?.filter((n) => !n.read_at).length || 0
 
   const handleLogout = async () => {
     try {
@@ -27,17 +31,18 @@ export function DashboardLayout({ role }: DashboardLayoutProps) {
   }
 
   const profileRoute = role === 'requester' ? '/requester/profile' : '/vendor/profile'
+  const notificationsRoute = role === 'requester' ? '/requester/notifications' : '/vendor/notifications'
 
   return (
     <div className="min-h-screen flex bg-paper text-ink">
       {/* Desktop Sidebar */}
-      <div className="hidden lg:block h-screen sticky top-0">
+      <div className="hidden lg:block h-screen sticky top-0 print:hidden">
         <Sidebar role={role} />
       </div>
 
       {/* Mobile Drawer */}
       {mobileDrawerOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-50 lg:hidden flex print:hidden">
           <div
             className="fixed inset-0 bg-ink/40 backdrop-blur-xs transition-opacity"
             onClick={() => setMobileDrawerOpen(false)}
@@ -61,7 +66,7 @@ export function DashboardLayout({ role }: DashboardLayoutProps) {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Topbar */}
-        <header className="h-16 border-b border-line bg-surface px-5 md:px-8 flex items-center justify-between sticky top-0 z-30">
+        <header className="h-16 border-b border-line bg-surface px-5 md:px-8 flex items-center justify-between sticky top-0 z-30 print:hidden">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -76,8 +81,22 @@ export function DashboardLayout({ role }: DashboardLayoutProps) {
             </span>
           </div>
 
-          {/* User profile dropdown / preview */}
-          <div className="flex items-center gap-3">
+          {/* User actions: Notifications + profile preview */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              to={notificationsRoute}
+              className="relative p-2 rounded-field text-ink-soft hover:text-ink hover:bg-paper transition-colors"
+              title="Notifikasi"
+              aria-label="Lihat Notifikasi"
+            >
+              <Bell className="w-5 h-5" />
+              {unreadCount > 0 && (
+                <span className="absolute top-1 right-1 flex items-center justify-center min-w-[18px] h-[18px] px-1 text-2xs font-bold font-mono text-white bg-danger-fg rounded-full">
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </span>
+              )}
+            </Link>
+
             <Link
               to={profileRoute}
               className="flex items-center gap-2 px-3 py-1.5 rounded-field hover:bg-paper text-sm text-ink transition-colors"
@@ -102,7 +121,7 @@ export function DashboardLayout({ role }: DashboardLayoutProps) {
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 p-5 md:p-8 max-w-[1200px] w-full mx-auto">
+        <main className="flex-1 p-5 md:p-8 max-w-[1200px] w-full mx-auto print:p-0 print:max-w-none">
           <Outlet />
         </main>
       </div>

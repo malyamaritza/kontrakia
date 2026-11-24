@@ -209,11 +209,24 @@ export interface Payment {
 }
 
 // Dashboard
+export interface DashboardActionItem {
+  id: string | number
+  title: string
+  description: string
+  action_url: string
+  action_label: string
+  type: 'approval' | 'acceptance' | 'payment' | 'revision' | 'auction'
+  badge_tone: 'warning' | 'danger' | 'info' | 'brand'
+}
+
 export interface RequesterDashboard {
   active_jobs_count: number
   awaiting_evaluation_count: number
   active_contracts_count: number
   action_needed_count: number
+  action_items?: DashboardActionItem[]
+  active_contracts?: Contract[]
+  closing_soon_jobs?: Job[]
 }
 
 export interface VendorDashboard {
@@ -221,13 +234,25 @@ export interface VendorDashboard {
   winning_bids_count: number
   active_contracts_count: number
   action_needed_count: number
+  action_items?: DashboardActionItem[]
+  active_contracts?: Contract[]
+  leading_bids?: {
+    bid_id: number
+    job_id: number
+    job_title: string
+    my_amount: number
+    current_lowest_amount: number | null
+    is_lowest: boolean
+    ends_at: string
+  }[]
 }
 
 export interface AppNotification {
-  id: string
+  id: number | string
+  user_id?: number
   title: string
   body: string
-  action_url: string
+  action_url?: string
   read_at: string | null
   created_at: string
 }
