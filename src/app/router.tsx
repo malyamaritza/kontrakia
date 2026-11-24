@@ -5,6 +5,10 @@ import { DashboardLayout } from '@/components/layout/DashboardLayout'
 import { StyleguidePage } from '@/pages/shared/StyleguidePage'
 import { LoginPage } from '@/pages/public/LoginPage'
 import { RegisterPage } from '@/pages/public/RegisterPage'
+import { HomePage } from '@/pages/public/HomePage'
+import { JobsPage } from '@/pages/public/JobsPage'
+import { JobDetailPage } from '@/pages/public/JobDetailPage'
+import { NotFoundPage } from '@/pages/public/NotFoundPage'
 import { ProfilePage } from '@/pages/shared/ProfilePage'
 import { RequesterDashboardPage } from '@/pages/requester/RequesterDashboardPage'
 import { VendorDashboardPage } from '@/pages/vendor/VendorDashboardPage'
@@ -15,9 +19,9 @@ export const router = createBrowserRouter([
   {
     element: <PublicLayout />,
     children: [
-      { path: '/', element: <ComingSoon title="Beranda" route="/" /> },
-      { path: '/jobs', element: <ComingSoon title="Katalog Pekerjaan" route="/jobs" /> },
-      { path: '/jobs/:id', element: <ComingSoon title="Detail Pekerjaan" route="/jobs/:id" /> },
+      { path: '/', element: <HomePage /> },
+      { path: '/jobs', element: <JobsPage /> },
+      { path: '/jobs/:id', element: <JobDetailPage /> },
 
       // Guest only routes
       {
@@ -28,7 +32,7 @@ export const router = createBrowserRouter([
         ],
       },
 
-      { path: '*', element: <ComingSoon title="Halaman Tidak Ditemukan" route="*" /> },
+      { path: '*', element: <NotFoundPage /> },
     ],
   },
 
