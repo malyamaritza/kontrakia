@@ -1,12 +1,17 @@
 import { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { APP_NAME } from '@/config/constants'
 import { Button } from '@/components/ui/Button'
-import { Menu, X, ArrowUpRight } from 'lucide-react'
+import { useMe, useLogout } from '@/features/auth/hooks'
+import { Menu, X, ArrowUpRight, User, LogOut, LayoutDashboard } from 'lucide-react'
+import { toast } from 'sonner'
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
+  const { data: user } = useMe()
+  const logoutMutation = useLogout()
 
   const navLinks = [
     { label: 'Cara kerja', href: '/#cara-kerja' },
@@ -14,6 +19,19 @@ export function Navbar() {
     { label: 'Pekerjaan', href: '/jobs' },
     { label: 'FAQ', href: '/#faq' },
   ]
+
+  const handleLogout = async () => {
+    try {
+      await logoutMutation.mutateAsync()
+      toast.success('Berhasil keluar dari akun.')
+      navigate('/', { replace: true })
+    } catch {
+      toast.error('Gagal keluar.')
+    }
+  }
+
+  const dashboardRoute = user?.role === 'requester' ? '/requester/dashboard' : '/vendor/dashboard'
+  const profileRoute = user?.role === 'requester' ? '/requester/profile' : '/vendor/profile'
 
   return (
     <header className="sticky top-0 z-40 w-full h-16 border-b border-line bg-paper/90 backdrop-blur-md">
@@ -38,18 +56,44 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Desktop Auth Buttons */}
+        {/* Desktop Auth Section */}
         <div className="hidden md:flex items-center gap-3">
-          <Link to="/login">
-            <Button variant="ghost" size="sm">
-              Masuk
-            </Button>
-          </Link>
-          <Link to="/register">
-            <Button variant="primary" size="sm">
-              Daftar
-            </Button>
-          </Link>
+          {user ? (
+            <div className="flex items-center gap-2">
+              <Link to={dashboardRoute}>
+                <Button variant="secondary" size="sm" className="flex items-center gap-1.5">
+                  <LayoutDashboard className="w-4 h-4 text-brand-600" />
+                  <span>Dashboard</span>
+                </Button>
+              </Link>
+              <Link to={profileRoute} className="flex items-center gap-2 px-3 py-1.5 rounded-field hover:bg-neutral-bg/60 text-sm font-medium text-ink transition-colors">
+                <User className="w-4 h-4 text-ink-soft" />
+                <span>{user.profile.display_name}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="p-2 rounded-field text-ink-soft hover:text-danger-fg hover:bg-danger-bg/20 transition-colors"
+                title="Keluar"
+                aria-label="Keluar"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <>
+              <Link to="/login">
+                <Button variant="ghost" size="sm">
+                  Masuk
+                </Button>
+              </Link>
+              <Link to="/register">
+                <Button variant="primary" size="sm">
+                  Daftar
+                </Button>
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
@@ -82,16 +126,39 @@ export function Navbar() {
             ))}
           </nav>
           <div className="pt-4 border-t border-line flex flex-col gap-2">
-            <Link to={`/login?redirect=${encodeURIComponent(location.pathname)}`} onClick={() => setMobileMenuOpen(false)}>
-              <Button variant="secondary" size="md" className="w-full">
-                Masuk
-              </Button>
-            </Link>
-            <Link to="/register" onClick={() => setMobileMenuOpen(false)}>
-              <Button variant="primary" size="md" className="w-full">
-                Daftar sekarang
-              </Button>
-            </Link>
+            {user ? (
+              <>
+                <Link to={dashboardRoute} onClick={() => setMobileMenuOpen(false)}>
+                  <Button variant="primary" size="md" className="w-full">
+                    Buka Dashboard
+                  </Button>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    handleLogout()
+                  }}
+                  className="w-full py-2.5 px-4 rounded-full border border-danger-fg/30 text-danger-fg hover:bg-danger-bg/20 text-sm font-semibold transition-colors flex items-center justify-center gap-2"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span>Keluar Akun</span>
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to={`/login?redirect=${encodeURIComponent(location.pathname)}`} onClick={() => setMobileMenuOpen(false)}>
+                  <Button variant="secondary" size="md" className="w-full">
+                    Masuk
+                  </Button>
+                </Link>
+                <Link to="/register" onClick={() => setMobileMenuOpen(false)}>
+                  <Button variant="primary" size="md" className="w-full">
+                    Daftar sekarang
+                  </Button>
+                </Link>
+              </>
+            )}
           </div>
         </div>
       )}

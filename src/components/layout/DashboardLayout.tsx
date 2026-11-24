@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import { Outlet, Link } from 'react-router-dom'
+import { Outlet, Link, useNavigate } from 'react-router-dom'
 import { Sidebar } from '@/components/layout/Sidebar'
+import { useMe, useLogout } from '@/features/auth/hooks'
 import type { Role } from '@/types/api'
 import { Menu, X, User as UserIcon, LogOut } from 'lucide-react'
+import { toast } from 'sonner'
 
 export interface DashboardLayoutProps {
   role: Role
@@ -10,6 +12,21 @@ export interface DashboardLayoutProps {
 
 export function DashboardLayout({ role }: DashboardLayoutProps) {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false)
+  const { data: user } = useMe()
+  const logoutMutation = useLogout()
+  const navigate = useNavigate()
+
+  const handleLogout = async () => {
+    try {
+      await logoutMutation.mutateAsync()
+      toast.success('Berhasil keluar.')
+      navigate('/', { replace: true })
+    } catch {
+      toast.error('Gagal keluar.')
+    }
+  }
+
+  const profileRoute = role === 'requester' ? '/requester/profile' : '/vendor/profile'
 
   return (
     <div className="min-h-screen flex bg-paper text-ink">
@@ -62,22 +79,25 @@ export function DashboardLayout({ role }: DashboardLayoutProps) {
           {/* User profile dropdown / preview */}
           <div className="flex items-center gap-3">
             <Link
-              to={role === 'requester' ? '/requester/profile' : '/vendor/profile'}
+              to={profileRoute}
               className="flex items-center gap-2 px-3 py-1.5 rounded-field hover:bg-paper text-sm text-ink transition-colors"
             >
               <div className="w-8 h-8 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center font-bold text-xs">
                 <UserIcon className="w-4 h-4" />
               </div>
-              <span className="font-medium hidden sm:inline">Profil Pengguna</span>
+              <span className="font-medium hidden sm:inline">
+                {user?.profile.display_name || user?.name || 'Profil Pengguna'}
+              </span>
             </Link>
-            <Link
-              to="/login"
+            <button
+              type="button"
+              onClick={handleLogout}
               className="p-2 rounded-field text-ink-soft hover:text-danger-fg hover:bg-danger-bg/20 transition-colors"
               title="Keluar"
               aria-label="Keluar"
             >
               <LogOut className="w-4 h-4" />
-            </Link>
+            </button>
           </div>
         </header>
 
