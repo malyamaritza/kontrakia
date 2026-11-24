@@ -6,9 +6,9 @@ import { PriceTag } from '@/components/shared/PriceTag'
 import { DateText } from '@/components/shared/DateText'
 import { FileLink } from '@/components/shared/FileLink'
 import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
 import { Spinner } from '@/components/ui/Spinner'
 import { NotFoundState } from '@/components/shared/StateComponents'
+import { BidPanel } from '@/features/bids/BidPanel'
 import { ArrowLeft, MapPin, Calendar, Tag, ShieldCheck, User } from 'lucide-react'
 
 export function JobDetailPage() {
@@ -38,7 +38,6 @@ export function JobDetailPage() {
   }
 
   const isOwner = user?.role === 'requester' && user.id === job.requester_id
-  const isVendor = user?.role === 'vendor'
 
   return (
     <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-8 space-y-6">
@@ -96,48 +95,8 @@ export function JobDetailPage() {
             endsAt={job.ends_at}
           />
 
-          {/* Action / Bid Panel */}
-          <Card className="p-6 space-y-4">
-            <h3 className="font-display font-bold text-base text-ink">Status Penawaran</h3>
-
-            {job.status !== 'open' ? (
-              <p className="text-sm text-ink-soft">
-                Lelang ini telah ditutup. Tidak lagi menerima penawaran baru.
-              </p>
-            ) : isOwner ? (
-              <div className="p-3 bg-paper rounded-field text-xs text-ink-soft space-y-2">
-                <p>Anda adalah pemilik pekerjaan ini.</p>
-                <Link to={`/requester/jobs/${job.id}`}>
-                  <Button variant="secondary" size="sm" className="w-full">
-                    Lihat Evaluasi Penawaran
-                  </Button>
-                </Link>
-              </div>
-            ) : isVendor ? (
-              <div className="space-y-4">
-                <div className="p-3 bg-brand-50 text-brand-700 rounded-field text-xs">
-                  <p className="font-semibold">Panel Penawaran Vendor</p>
-                  <p className="mt-1">
-                    Form pengajuan penawaran lengkap akan diaktifkan penuh pada Stage 5 (Lelang & Penawaran).
-                  </p>
-                </div>
-                <Button variant="primary" size="md" className="w-full" disabled>
-                  Ajukan Penawaran
-                </Button>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                <p className="text-sm text-ink-soft">
-                  Masuk sebagai akun Vendor untuk mengajukan penawaran harga pada pekerjaan ini.
-                </p>
-                <Link to={`/login?redirect=/jobs/${job.id}`}>
-                  <Button variant="primary" size="md" className="w-full">
-                    Masuk untuk Menawar
-                  </Button>
-                </Link>
-              </div>
-            )}
-          </Card>
+          {/* Interactive BidPanel */}
+          <BidPanel job={job} />
         </div>
 
         {/* Left side details (Cols 8) */}

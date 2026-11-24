@@ -124,9 +124,20 @@ export interface Bid {
   status: BidStatus
   submitted_at: string
   vendor?: PublicParty
+  job?: Pick<Job, 'id' | 'title' | 'status' | 'ends_at' | 'current_lowest_amount'>
+  is_winner?: boolean
 }
 
 // Kontrak
+export interface ScopeSnapshot {
+  title: string
+  category: string
+  description: string
+  scope_of_work: string
+  quantity: number | null
+  location: string
+}
+
 export interface Contract {
   id: number
   job_id: number
@@ -137,15 +148,31 @@ export interface Contract {
   payment_scheme: PaymentScheme
   dp_amount: number | null
   final_amount: number
+  start_date?: string | null
   deadline: string
+  scope_snapshot?: ScopeSnapshot
   status: ContractStatus
   requester_approved_at: string | null
   vendor_approved_at: string | null
-  cancellation_reason: string | null
+  cancellation_reason?: string | null
+  cancel_reason?: string | null
   created_at: string
-  job?: Pick<Job, 'id' | 'title' | 'location'>
+  updated_at?: string
+  job?: Pick<Job, 'id' | 'title' | 'location' | 'status'>
   requester?: ContractParty
   vendor?: ContractParty
+  work_updates?: WorkUpdate[]
+  payments_summary?: {
+    confirmed_total: number
+    outstanding: number
+    next_payment_stage: PaymentStage | null
+  }
+}
+
+export interface AwardBody {
+  bid_id: number
+  payment_scheme: PaymentScheme
+  skip_reason?: string
 }
 
 // Pembaruan kerja

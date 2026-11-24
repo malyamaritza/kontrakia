@@ -5,8 +5,8 @@
 
 - Dibuat: 2026-11-24
 - Terakhir diperbarui: 2026-11-24
-- **Stage aktif:** S4 (Selesai)
-- **Task berikutnya:** S5-01 (Stage S5)
+- **Stage aktif:** S6 (Selesai)
+- **Task berikutnya:** S7-01 (Stage S7)
 - Mode data saat ini: `mock` _(ubah menjadi `backend` setelah S10-01)_
 
 **Status yang dipakai:** `TODO` · `DOING` · `DONE` · `DEFERRED` (sengaja ditunda/opsional) · `BLOCKED` (tulis alasan di bagian Blocker)
@@ -20,8 +20,8 @@
 | S2 | Autentikasi & profil | DONE | 7/7 | 2026-11-24 |
 | S3 | Halaman publik | DONE | 6/6 | 2026-11-24 |
 | S4 | Pencari Jasa: pekerjaan | DONE | 6/6 | 2026-11-24 |
-| S5 | Vendor: lelang & penawaran | TODO | 0/6 | |
-| S6 | Evaluasi & kontrak | TODO | 0/7 | |
+| S5 | Vendor: lelang & penawaran | DONE | 6/6 | 2026-11-24 |
+| S6 | Evaluasi & kontrak | DONE | 7/7 | 2026-11-24 |
 | S7 | Pelaksanaan pekerjaan | TODO | 0/6 | |
 | S8 | Pembayaran manual | TODO | 0/8 | |
 | S9 | Dashboard, riwayat & polish | TODO | 0/8 | |
@@ -77,21 +77,21 @@ Cara memakai: ubah `[ ]` → `[x]` saat task **DONE** (quality gate lulus). Untu
 - [x] S4-06 Detail pemilik + batalkan
 
 ### S5 — Vendor: lelang & penawaran
-- [ ] S5-01 Mock bid (aturan lengkap) + `my/bids`
-- [ ] S5-02 BidPanel + BidForm + hint + mapping error
-- [ ] S5-03 Penutupan lelang di UI
-- [ ] S5-04 Panel "Penawaran Anda"
-- [ ] S5-05 Halaman `/vendor/bids`
-- [ ] S5-06 Requester tidak melihat form bid
+- [x] S5-01 Mock bid (aturan lengkap) + `my/bids`
+- [x] S5-02 BidPanel + BidForm + hint + mapping error
+- [x] S5-03 Penutupan lelang di UI
+- [x] S5-04 Panel "Penawaran Anda"
+- [x] S5-05 Halaman `/vendor/bids`
+- [x] S5-06 Requester tidak melihat form bid
 
 ### S6 — Evaluasi & kontrak
-- [ ] S6-01 Mock bids pemilik, award, contracts, approve
-- [ ] S6-02 BidList evaluasi
-- [ ] S6-03 AwardDialog
-- [ ] S6-04 Daftar kontrak
-- [ ] S6-05 Detail kontrak + persetujuan + stepper
-- [ ] S6-06 UI `no_award` / `awarded` / `contracted`
-- [ ] S6-07 `permissions.ts` (+ unit test opsional)
+- [x] S6-01 Mock bids pemilik, award, contracts, approve
+- [x] S6-02 BidList evaluasi
+- [x] S6-03 AwardDialog
+- [x] S6-04 Daftar kontrak
+- [x] S6-05 Detail kontrak + persetujuan + stepper
+- [x] S6-06 UI `no_award` / `awarded` / `contracted`
+- [x] S6-07 `permissions.ts` (+ unit test opsional)
 
 ### S7 — Pelaksanaan pekerjaan
 - [ ] S7-01 Mock updates, request-revision, accept-completion
@@ -140,6 +140,8 @@ Tambah satu baris **baru di bawah** setiap akhir sesi.
 | 2026-11-24 | S2 / S2-01 s.d. S2-07 | Autentikasi & profil: mock handler (login/register/logout/me/profile), service & hooks, guard (RequireAuth, RequireRole, GuestOnly), halaman Register, Login + Logout, ProfilePage bersama, dan Dashboard placeholder per peran | typecheck OK \| lint OK \| test OK \| build OK | Autentikasi Sanctum cookie berbasis memori terverifikasi |
 | 2026-11-24 | S3 / S3-01 s.d. S3-06 | Halaman publik: mock GET /jobs & /jobs/:id, hook data fetching + polling, JobCard, katalog /jobs sinkron query params & pagination, detail pekerjaan /jobs/:id dengan panel dinamis per peran (mobile PriceTag di atas), Beranda lengkap (hero, tumpukan bid animasi, pain points, cara kerja, kategori, pekerjaan terbaru, skema pembayaran, FAQ, CTA), dan halaman 404 | typecheck OK \| lint OK \| test OK \| build OK | Tidak ada kontak privat terekspos ke publik |
 | 2026-11-24 | S4 / S4-01 s.d. S4-06 | Pencari Jasa (Pekerjaan): mock CRUD /jobs, publish, cancel (alasan min 10 karakter), GET /jobs?mine=1, JobForm lengkap (validasi Zod floor > 0 & budget_max >= floor, hint per kategori, MoneyInput, file upload), halaman buat baru, edit draft, daftar tab status, serta detail pemilik dengan aksi publikasi dan pembatalan | typecheck OK \| lint OK \| test OK \| build OK | T-04 dan aturan batas harga terverifikasi |
+| 2026-11-24 | S5 / S5-01 s.d. S5-06 | Vendor (Lelang & Penawaran): penegakan aturan lelang lengkap di mock (floor, max, strictly lower, pencegahan bid pekerjaan sendiri, lelang tertutup), BidPanel + BidForm di detail pekerjaan dengan getBidHints & mapping error 422, penutupan lelang otomatis di UI, panel status penawaran Anda (Memimpin/Terlampaui), halaman /vendor/bids dengan pagination, dan proteksi form bid untuk peran Pencari Jasa | typecheck OK \| lint OK \| test OK \| build OK | T-05 sampai T-07 terverifikasi |
+| 2026-11-24 | S6 / S6-01 s.d. S6-07 | Evaluasi & Kontrak: mock award (/jobs/:id/award), no-award (/jobs/:id/no-award), GET & detail kontrak (/contracts, /contracts/:id), persetujuan (/contracts/:id/approve), evaluasi penawaran BidList dengan pemeringkatan harga & highlight termurah, AwardDialog dengan 2 skema pembayaran (DP 50% vs Pelunasan 100%) & validasi alasan jika bukan termurah, daftar kontrak kedua peran (RequesterContractsPage & VendorContractsPage dengan tab status), detail kontrak dengan ContractStepper (5 tahap), ApprovalStatus kedua pihak, ContractSummary (pihak, ruang lingkup, jadwal, nilai kontrak), banner no-award/awarded/contracted, serta permissions.ts terpusat (+ unit test) | typecheck OK \| lint OK \| test OK \| build OK | Alur award -> persetujuan dua pihak -> status kontrak active terverifikasi |
 
 ## 4. Keputusan Teknis
 

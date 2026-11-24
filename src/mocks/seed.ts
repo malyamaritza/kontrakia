@@ -213,6 +213,7 @@ export const SEED_CONTRACTS: Contract[] = [
       id: 101,
       title: 'Penyediaan 50 nasi kotak untuk rapat',
       location: 'Bandung',
+      status: 'awarded',
     },
     requester: {
       id: 1,

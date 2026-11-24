@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useJob, usePublishJob, useCancelJob } from '@/features/jobs/hooks'
+import { useContracts } from '@/features/contracts/hooks'
+import { BidList } from '@/features/bids/BidList'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { StatusBadge } from '@/components/shared/StatusBadge'
 import { MoneyText } from '@/components/shared/MoneyText'
@@ -13,12 +15,13 @@ import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
 import { ReasonDialog } from '@/components/shared/ReasonDialog'
 import { NotFoundState } from '@/components/shared/StateComponents'
 import { toast } from 'sonner'
-import { ArrowLeft, Edit, Send, XCircle, FileText } from 'lucide-react'
+import { ArrowLeft, Edit, Send, XCircle, FileText, CheckCircle2, ArrowRight, PlusCircle } from 'lucide-react'
 
 export function RequesterJobDetailPage() {
   const { id } = useParams<{ id: string }>()
   const jobId = parseInt(id || '0', 10)
   const { data: job, isLoading, isError, refetch } = useJob(jobId)
+  const { data: contractsData } = useContracts()
 
   const publishMutation = usePublishJob()
   const cancelMutation = useCancelJob()
@@ -44,6 +47,8 @@ export function RequesterJobDetailPage() {
     )
   }
 
+  const linkedContract = contractsData?.data.find((c) => c.job_id === job.id)
+
   const handlePublish = async () => {
     try {
       await publishMutation.mutateAsync(job.id)
@@ -66,6 +71,8 @@ export function RequesterJobDetailPage() {
     }
   }
 
+  const canCancel = job.status === 'open' || job.status === 'draft'
+
   return (
     <div className="space-y-6">
       <Link
@@ -78,7 +85,7 @@ export function RequesterJobDetailPage() {
 
       <PageHeader
         title={job.title}
-        description={`Kategori: ${job.category?.name} • Lokasi: ${job.location}`}
+        description={`Kategori: ${job.category?.name || 'Umum'} • Lokasi: ${job.location}`}
         badge={<StatusBadge status={job.status} domain="job" />}
         action={
           <div className="flex items-center gap-3">
@@ -103,7 +110,7 @@ export function RequesterJobDetailPage() {
               </>
             )}
 
-            {job.status !== 'contracted' && job.status !== 'cancelled' && (
+            {canCancel && (
               <Button
                 variant="danger"
                 size="md"
@@ -119,6 +126,53 @@ export function RequesterJobDetailPage() {
         }
       />
 
+      {/* Banner status: awarded / contracted */}
+      {(job.status === 'awarded' || job.status === 'contracted') && (
+        <div className="p-4 rounded-card bg-emerald-50 border border-emerald-200 text-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-bold text-sm">
+                {job.status === 'contracted'
+                  ? 'Pekerjaan Telah Dikontrakkan & Aktif Berjalan'
+                  : 'Pemenang Telah Dipilih (Menunggu Persetujuan Kontrak)'}
+              </p>
+              <p className="text-xs text-emerald-700 mt-0.5">
+                Proses pengadaan telah menghasilkan vendor terpilih. Silakan pantau perkembangan
+                kontrak, pembayaran, dan hasil kerja di halaman detail kontrak.
+              </p>
+            </div>
+          </div>
+          {linkedContract && (
+            <Link to={`/requester/contracts/${linkedContract.id}`} className="shrink-0">
+              <Button variant="primary" size="sm" className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700">
+                <span>Buka Kontrak</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Button>
+            </Link>
+          )}
+        </div>
+      )}
+
+      {/* Banner status: no_award */}
+      {job.status === 'no_award' && (
+        <div className="p-4 rounded-card bg-paper-sunken border border-line text-ink flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <p className="font-bold text-sm text-ink">Lelang Ditutup Tanpa Pemenang</p>
+            <p className="text-xs text-ink-soft">
+              {job.cancellation_reason || 'Tidak ada penawaran vendor yang dipilih untuk pekerjaan ini.'}
+            </p>
+          </div>
+          <Link to="/requester/jobs/new" className="shrink-0">
+            <Button variant="primary" size="sm" className="flex items-center gap-1.5">
+              <PlusCircle className="w-4 h-4" />
+              <span>Buat Pekerjaan Baru</span>
+            </Button>
+          </Link>
+        </div>
+      )}
+
+      {/* Banner status: cancelled */}
       {job.status === 'cancelled' && job.cancellation_reason && (
         <div className="p-4 rounded-card bg-danger-bg/40 border border-danger-fg/30 text-danger-fg text-sm space-y-1">
           <p className="font-bold">Pekerjaan Dibatalkan</p>
@@ -160,16 +214,10 @@ export function RequesterJobDetailPage() {
             </div>
           </Card>
 
-          {/* Evaluasi Penawaran Box */}
-          <Card className="p-6 space-y-3">
-            <h3 className="font-display font-bold text-base text-ink">Evaluasi Penawaran Masuk</h3>
-            <p className="text-sm text-ink-soft">
-              Fitur evaluasi mendalam, pemeringkatan, dan pemilihan pemenang lelang (Awarding) akan dihubungkan penuh pada Stage 6.
-            </p>
-            <div className="p-3 bg-paper rounded-field text-xs text-ink-soft">
-              Total Penawaran Masuk: <strong>{job.bids_count || 0} penawaran</strong>
-            </div>
-          </Card>
+          {/* Evaluasi Penawaran Masuk */}
+          {job.status !== 'draft' && job.status !== 'no_award' && (
+            <BidList jobId={job.id} jobStatus={job.status} />
+          )}
         </div>
 
         {/* Right Info Column */}
