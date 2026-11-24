@@ -195,14 +195,17 @@ export interface Payment {
   contract_id: number
   stage: PaymentStage
   amount: number
-  method: string
-  transaction_reference: string
-  paid_at: string
-  proof_url: string
+  method: string | null
+  transaction_reference: string | null
+  paid_at: string | null
+  proof_url: string | null
   status: PaymentStatus
-  rejection_reason: string | null
+  rejection_reason?: string | null
+  reject_reason?: string | null
   confirmed_at: string | null
   created_at: string
+  updated_at?: string
+  contract?: Pick<Contract, 'id' | 'job_id' | 'total_price' | 'status' | 'job' | 'requester' | 'vendor' | 'payments_summary'>
 }
 
 // Dashboard

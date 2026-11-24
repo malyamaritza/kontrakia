@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/Button'
 import { ContractStepper } from '@/features/contracts/ContractStepper'
 import { ApprovalStatus } from '@/features/contracts/ApprovalStatus'
 import { ContractSummary } from '@/features/contracts/ContractSummary'
+import { PaymentPanel } from '@/features/payments/PaymentPanel'
 import { WorkUpdateTimeline } from '@/features/work/WorkUpdateTimeline'
 import { WorkSubmissionForm } from '@/features/work/WorkSubmissionForm'
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
@@ -23,7 +24,6 @@ import {
   CheckCircle2,
   AlertTriangle,
   ShieldCheck,
-  CreditCard,
   Briefcase,
   AlertCircle,
   RotateCcw,
@@ -275,90 +275,12 @@ export function ContractDetailPage() {
         </div>
       </Card>
 
-      {/* 4. Panel Ringkasan Pembayaran (Preview / Penyiapan Stage 8) */}
-      <Card className="p-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-line pb-3">
-          <h3 className="font-display font-bold text-base text-ink flex items-center gap-2">
-            <CreditCard className="w-4 h-4 text-brand-600" />
-            <span>Jadwal & Status Pembayaran Manual</span>
-          </h3>
-          <span className="text-2xs font-semibold bg-paper-sunken px-2.5 py-1 rounded text-ink-soft">
-            Transfer Langsung di Luar Aplikasi
-          </span>
-        </div>
-
-        <div className="p-3 bg-amber-50 border border-amber-200 rounded-field text-xs text-amber-800 flex items-start gap-2">
-          <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-          <span>
-            <strong>Perhatian Pembayaran Manual:</strong> Seluruh pembayaran dilakukan melalui
-            transfer bank langsung antar pihak di luar aplikasi. Pencari Jasa mengunggah bukti
-            transfer, dan Vendor wajib memverifikasi serta mengonfirmasi penerimaan dana.
-          </span>
-        </div>
-
-        <div className="space-y-3 pt-2">
-          {contract.payment_scheme === 'dp_50_50' ? (
-            <>
-              <div className="p-3 rounded-field bg-paper-sunken border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                <div>
-                  <span className="font-bold text-ink block">Tahap 1: Uang Muka (DP 50%)</span>
-                  <span className="text-2xs text-ink-soft">
-                    Dibayarkan sebelum pengerjaan dimulai
-                  </span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="font-mono font-bold text-sm text-ink">
-                    <MoneyText amount={contract.dp_amount} />
-                  </span>
-                  <span className="px-2 py-0.5 rounded bg-paper text-ink-soft border border-line text-2xs font-semibold">
-                    {contract.status === 'awaiting_approval'
-                      ? 'Menunggu Persetujuan'
-                      : 'Tahap 1'}
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-3 rounded-field bg-paper-sunken border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                <div>
-                  <span className="font-bold text-ink block">Tahap 2: Pelunasan Akhir (50%)</span>
-                  <span className="text-2xs text-ink-soft">
-                    Dibayarkan setelah hasil pekerjaan selesai dan diterima
-                  </span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="font-mono font-bold text-sm text-ink">
-                    <MoneyText amount={contract.final_amount} />
-                  </span>
-                  <span className="px-2 py-0.5 rounded bg-paper text-ink-soft border border-line text-2xs font-semibold">
-                    {contract.status === 'completed'
-                      ? 'Siap Dibayarkan'
-                      : 'Setelah Selesai Diterima'}
-                  </span>
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className="p-3 rounded-field bg-paper-sunken border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-              <div>
-                <span className="font-bold text-ink block">Pelunasan Penuh (100%)</span>
-                <span className="text-2xs text-ink-soft">
-                  Dibayarkan satu kali setelah seluruh hasil pekerjaan selesai dan diterima
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="font-mono font-bold text-sm text-ink">
-                  <MoneyText amount={contract.total_price} />
-                </span>
-                <span className="px-2 py-0.5 rounded bg-paper text-ink-soft border border-line text-2xs font-semibold">
-                  {contract.status === 'completed'
-                    ? 'Siap Dibayarkan'
-                    : 'Setelah Selesai Diterima'}
-                </span>
-              </div>
-            </div>
-          )}
-        </div>
-      </Card>
+      {/* 4. Panel Pembayaran Manual (Stage 8) */}
+      <PaymentPanel
+        contract={contract}
+        role={role}
+        onRefetchContract={() => refetch()}
+      />
 
       {/* Dialog Terima Hasil */}
       <ConfirmDialog

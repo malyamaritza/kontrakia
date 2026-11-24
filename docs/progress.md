@@ -5,8 +5,8 @@
 
 - Dibuat: 2026-11-24
 - Terakhir diperbarui: 2026-11-24
-- **Stage aktif:** S7 (Selesai)
-- **Task berikutnya:** S8-01 (Stage S8)
+- **Stage aktif:** S8 (Selesai)
+- **Task berikutnya:** S9-01 (Stage S9)
 - Mode data saat ini: `mock` _(ubah menjadi `backend` setelah S10-01)_
 
 **Status yang dipakai:** `TODO` · `DOING` · `DONE` · `DEFERRED` (sengaja ditunda/opsional) · `BLOCKED` (tulis alasan di bagian Blocker)
@@ -23,7 +23,7 @@
 | S5 | Vendor: lelang & penawaran | DONE | 6/6 | 2026-11-24 |
 | S6 | Evaluasi & kontrak | DONE | 7/7 | 2026-11-24 |
 | S7 | Pelaksanaan pekerjaan | DONE | 6/6 | 2026-11-24 |
-| S8 | Pembayaran manual | TODO | 0/8 | |
+| S8 | Pembayaran manual | DONE | 8/8 | 2026-11-24 |
 | S9 | Dashboard, riwayat & polish | TODO | 0/8 | |
 | S10 | Integrasi backend & QA | TODO | 0/6 | |
 
@@ -102,14 +102,14 @@ Cara memakai: ubah `[ ]` → `[x]` saat task **DONE** (quality gate lulus). Untu
 - [x] S7-06 Tampilan revisi & kirim ulang
 
 ### S8 — Pembayaran manual
-- [ ] S8-01 Mock payments (nominal dari backend/mock) + auto-close
-- [ ] S8-02 PaymentPanel
-- [ ] S8-03 RecordPaymentDialog
-- [ ] S8-04 Konfirmasi / tolak (vendor)
-- [ ] S8-05 Alur rejected → catat ulang
-- [ ] S8-06 Banner `closed` + stepper selesai
-- [ ] S8-07 Halaman pembayaran kedua peran
-- [ ] S8-08 Verifikasi dua skema end-to-end
+- [x] S8-01 Mock payments (nominal dari backend/mock) + auto-close
+- [x] S8-02 PaymentPanel
+- [x] S8-03 RecordPaymentDialog
+- [x] S8-04 Konfirmasi / tolak (vendor)
+- [x] S8-05 Alur rejected → catat ulang
+- [x] S8-06 Banner `closed` + stepper selesai
+- [x] S8-07 Halaman pembayaran kedua peran
+- [x] S8-08 Verifikasi dua skema end-to-end
 
 ### S9 — Dashboard, riwayat & polish
 - [ ] S9-01 Dashboard Pencari Jasa
@@ -143,6 +143,7 @@ Tambah satu baris **baru di bawah** setiap akhir sesi.
 | 2026-11-24 | S5 / S5-01 s.d. S5-06 | Vendor (Lelang & Penawaran): penegakan aturan lelang lengkap di mock (floor, max, strictly lower, pencegahan bid pekerjaan sendiri, lelang tertutup), BidPanel + BidForm di detail pekerjaan dengan getBidHints & mapping error 422, penutupan lelang otomatis di UI, panel status penawaran Anda (Memimpin/Terlampaui), halaman /vendor/bids dengan pagination, dan proteksi form bid untuk peran Pencari Jasa | typecheck OK \| lint OK \| test OK \| build OK | T-05 sampai T-07 terverifikasi |
 | 2026-11-24 | S6 / S6-01 s.d. S6-07 | Evaluasi & Kontrak: mock award (/jobs/:id/award), no-award (/jobs/:id/no-award), GET & detail kontrak (/contracts, /contracts/:id), persetujuan (/contracts/:id/approve), evaluasi penawaran BidList dengan pemeringkatan harga & highlight termurah, AwardDialog dengan 2 skema pembayaran (DP 50% vs Pelunasan 100%) & validasi alasan jika bukan termurah, daftar kontrak kedua peran (RequesterContractsPage & VendorContractsPage dengan tab status), detail kontrak dengan ContractStepper (5 tahap), ApprovalStatus kedua pihak, ContractSummary (pihak, ruang lingkup, jadwal, nilai kontrak), banner no-award/awarded/contracted, serta permissions.ts terpusat (+ unit test) | typecheck OK \| lint OK \| test OK \| build OK | Alur award -> persetujuan dua pihak -> status kontrak active terverifikasi |
 | 2026-11-24 | S7 / S7-01 s.d. S7-06 | Pelaksanaan Pekerjaan: mock updates (/contracts/:id/updates), request-revision (/contracts/:id/request-revision), accept-completion (/contracts/:id/accept-completion), WorkUpdateTimeline riwayat pengerjaan terbaru di atas, WorkSubmissionForm (kirim progres berkala & serah terima hasil dengan validasi lampiran berkas wajib), penegakan Gerbang DP (banner tunggu konfirmasi DP sebelum bekerja), aksi Pencari Jasa (Terima Hasil dengan ConfirmDialog & Minta Perbaikan dengan ReasonDialog saat awaiting_acceptance), serta visualisasi permintaan revisi aktif | typecheck OK \| lint OK \| test OK \| build OK | Alur pelaksanaan -> serah terima hasil -> minta revisi -> kirim ulang -> terima hasil (status completed) terverifikasi |
+| 2026-11-24 | S8 / S8-01 s.d. S8-08 | Pembayaran Manual: mock payments (GET/POST /contracts/:id/payments, /payments/:id/confirm, /payments/:id/reject dengan nominal dihitung mock dan auto-close saat seluruh pembayaran confirmed), PaymentPanel pada detail kontrak (tahap, nominal, status, tautan bukti transfer, pengingat transfer manual di luar aplikasi), RecordPaymentDialog untuk Pencari Jasa (metode transfer bank tetap, referensi, tanggal, bukti wajib tanpa input nominal), aksi Vendor konfirmasi penerimaan dana (ConfirmDialog menampilkan nominal) & tolak (ReasonDialog alasan wajib), penanganan rejected dengan banner catatan & catat ulang, banner closed saat kontrak tuntas, serta halaman ringkasan pembayaran per kontrak kedua peran (/requester/payments & /vendor/payments) | typecheck OK \| lint OK \| test OK \| build OK | Verifikasi end-to-end dua skema (DP 50-50 & full) sampai kontrak closed berhasil |
 
 ## 4. Keputusan Teknis
 

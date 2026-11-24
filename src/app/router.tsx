@@ -16,7 +16,9 @@ import { RequesterJobCreatePage } from '@/pages/requester/RequesterJobCreatePage
 import { RequesterJobEditPage } from '@/pages/requester/RequesterJobEditPage'
 import { RequesterJobDetailPage } from '@/pages/requester/RequesterJobDetailPage'
 import { RequesterContractsPage } from '@/pages/requester/RequesterContractsPage'
+import { RequesterPaymentsPage } from '@/pages/requester/RequesterPaymentsPage'
 import { VendorContractsPage } from '@/pages/vendor/VendorContractsPage'
+import { VendorPaymentsPage } from '@/pages/vendor/VendorPaymentsPage'
 import { ContractDetailPage } from '@/pages/shared/ContractDetailPage'
 import { VendorDashboardPage } from '@/pages/vendor/VendorDashboardPage'
 import { VendorBidsPage } from '@/pages/vendor/VendorBidsPage'
@@ -63,7 +65,7 @@ export const router = createBrowserRouter([
               { path: 'jobs/:id/edit', element: <RequesterJobEditPage /> },
               { path: 'contracts', element: <RequesterContractsPage /> },
               { path: 'contracts/:id', element: <ContractDetailPage /> },
-              { path: 'payments', element: <ComingSoon title="Pembayaran" route="/requester/payments" /> },
+              { path: 'payments', element: <RequesterPaymentsPage /> },
               { path: 'history', element: <ComingSoon title="Riwayat Kerja Sama" route="/requester/history" /> },
               { path: 'profile', element: <ProfilePage /> },
               { path: 'notifications', element: <ComingSoon title="Notifikasi Pencari Jasa" route="/requester/notifications" /> },
@@ -84,7 +86,7 @@ export const router = createBrowserRouter([
               { path: 'bids', element: <VendorBidsPage /> },
               { path: 'contracts', element: <VendorContractsPage /> },
               { path: 'contracts/:id', element: <ContractDetailPage /> },
-              { path: 'payments', element: <ComingSoon title="Pembayaran Vendor" route="/vendor/payments" /> },
+              { path: 'payments', element: <VendorPaymentsPage /> },
               { path: 'history', element: <ComingSoon title="Riwayat Pekerjaan Vendor" route="/vendor/history" /> },
               { path: 'profile', element: <ProfilePage /> },
               { path: 'notifications', element: <ComingSoon title="Notifikasi Vendor" route="/vendor/notifications" /> },
