@@ -1,0 +1,160 @@
+# Progress Tracker
+
+> **Satu-satunya tempat status proyek.** Agent wajib memperbarui file ini di akhir setiap task dan setiap sesi.
+> Detail tiap task: `docs/roadmap.md` (ID sama).
+
+- Dibuat: 2026-11-24
+- Terakhir diperbarui: 2026-11-24
+- **Stage aktif:** S0 (Selesai)
+- **Task berikutnya:** S1-01 (Stage S1)
+- Mode data saat ini: `mock` _(ubah menjadi `backend` setelah S10-01)_
+
+**Status yang dipakai:** `TODO` · `DOING` · `DONE` · `DEFERRED` (sengaja ditunda/opsional) · `BLOCKED` (tulis alasan di bagian Blocker)
+
+## 1. Ringkasan Stage
+
+| Stage | Nama | Status | Task selesai | Tanggal selesai |
+|---|---|---|---|---|
+| S0 | Setup & fondasi | DONE | 10/10 | 2026-11-24 |
+| S1 | Design system & layout | TODO | 0/6 | |
+| S2 | Autentikasi & profil | TODO | 0/7 | |
+| S3 | Halaman publik | TODO | 0/6 | |
+| S4 | Pencari Jasa: pekerjaan | TODO | 0/6 | |
+| S5 | Vendor: lelang & penawaran | TODO | 0/6 | |
+| S6 | Evaluasi & kontrak | TODO | 0/7 | |
+| S7 | Pelaksanaan pekerjaan | TODO | 0/6 | |
+| S8 | Pembayaran manual | TODO | 0/8 | |
+| S9 | Dashboard, riwayat & polish | TODO | 0/8 | |
+| S10 | Integrasi backend & QA | TODO | 0/6 | |
+
+## 2. Checklist Task
+
+Cara memakai: ubah `[ ]` → `[x]` saat task **DONE** (quality gate lulus). Untuk `DEFERRED`/`BLOCKED`, tulis di kolom catatan di samping.
+
+### S0 — Setup & fondasi
+- [x] S0-01 Proyek Vite + React + TS, salin AGENTS.md & docs
+- [x] S0-02 Dependency + script (`typecheck`, `lint`, `test`)
+- [x] S0-03 Tailwind v4 + token + font + alias `@`
+- [x] S0-04 ESLint + Prettier + struktur folder
+- [x] S0-05 Env & constants
+- [x] S0-06 `lib/http.ts` (Axios, interceptor, waktu server) + `lib/errors.ts`
+- [x] S0-07 QueryClient + `qk` + providers
+- [x] S0-08 `types/api.ts` + `lib/format.ts`
+- [x] S0-09 MSW + db + seed + handler categories/csrf
+- [x] S0-10 Router: semua route placeholder
+
+### S1 — Design system & layout
+- [ ] S1-01 Primitif UI
+- [ ] S1-02 Komponen shared (MoneyText, StatusBadge, Countdown, PriceTag, state components, dst.)
+- [ ] S1-03 ConfirmDialog, ReasonDialog, FileUpload, FileLink
+- [ ] S1-04 PublicLayout (Navbar + Footer)
+- [ ] S1-05 DashboardLayout (Sidebar, topbar, drawer)
+- [ ] S1-06 Halaman dev `/__styleguide`
+
+### S2 — Autentikasi & profil
+- [ ] S2-01 Mock auth & profil
+- [ ] S2-02 Service + hook auth
+- [ ] S2-03 Guard (RequireAuth, RequireRole, GuestOnly)
+- [ ] S2-04 Halaman Register
+- [ ] S2-05 Halaman Login + Logout
+- [ ] S2-06 ProfilePage bersama
+- [ ] S2-07 Dashboard placeholder per peran
+
+### S3 — Halaman publik
+- [ ] S3-01 Mock + hook jobs (daftar & detail)
+- [ ] S3-02 JobCard
+- [ ] S3-03 Katalog `/jobs` (filter + query string + pagination)
+- [ ] S3-04 Detail `/jobs/:id` (panel per peran, polling)
+- [ ] S3-05 Beranda
+- [ ] S3-06 Halaman 404
+
+### S4 — Pencari Jasa: pekerjaan
+- [ ] S4-01 Mock + hook CRUD/publish/cancel
+- [ ] S4-02 JobForm + validasi
+- [ ] S4-03 Halaman buat (draft & publikasi)
+- [ ] S4-04 Halaman edit draft
+- [ ] S4-05 Daftar pekerjaan saya (tab)
+- [ ] S4-06 Detail pemilik + batalkan
+
+### S5 — Vendor: lelang & penawaran
+- [ ] S5-01 Mock bid (aturan lengkap) + `my/bids`
+- [ ] S5-02 BidPanel + BidForm + hint + mapping error
+- [ ] S5-03 Penutupan lelang di UI
+- [ ] S5-04 Panel "Penawaran Anda"
+- [ ] S5-05 Halaman `/vendor/bids`
+- [ ] S5-06 Requester tidak melihat form bid
+
+### S6 — Evaluasi & kontrak
+- [ ] S6-01 Mock bids pemilik, award, contracts, approve
+- [ ] S6-02 BidList evaluasi
+- [ ] S6-03 AwardDialog
+- [ ] S6-04 Daftar kontrak
+- [ ] S6-05 Detail kontrak + persetujuan + stepper
+- [ ] S6-06 UI `no_award` / `awarded` / `contracted`
+- [ ] S6-07 `permissions.ts` (+ unit test opsional)
+
+### S7 — Pelaksanaan pekerjaan
+- [ ] S7-01 Mock updates, request-revision, accept-completion
+- [ ] S7-02 WorkUpdateTimeline
+- [ ] S7-03 Form pembaruan & hasil (vendor)
+- [ ] S7-04 Gerbang DP + banner
+- [ ] S7-05 Terima hasil / minta perbaikan (Pencari Jasa)
+- [ ] S7-06 Tampilan revisi & kirim ulang
+
+### S8 — Pembayaran manual
+- [ ] S8-01 Mock payments (nominal dari backend/mock) + auto-close
+- [ ] S8-02 PaymentPanel
+- [ ] S8-03 RecordPaymentDialog
+- [ ] S8-04 Konfirmasi / tolak (vendor)
+- [ ] S8-05 Alur rejected → catat ulang
+- [ ] S8-06 Banner `closed` + stepper selesai
+- [ ] S8-07 Halaman pembayaran kedua peran
+- [ ] S8-08 Verifikasi dua skema end-to-end
+
+### S9 — Dashboard, riwayat & polish
+- [ ] S9-01 Dashboard Pencari Jasa
+- [ ] S9-02 Dashboard Vendor
+- [ ] S9-03 Riwayat kedua peran
+- [ ] S9-04 *(opsional)* Notifikasi
+- [ ] S9-05 Audit responsif
+- [ ] S9-06 Audit state & aksesibilitas
+- [ ] S9-07 Rapikan copywriting
+- [ ] S9-08 *(opsional)* Cetak ringkasan kontrak
+
+### S10 — Integrasi backend & QA
+- [ ] S10-01 Sambung backend nyata (proxy, CSRF, login)
+- [ ] S10-02 Rekonsiliasi kontrak API
+- [ ] S10-03 Jalankan checklist `testing.md`
+- [ ] S10-04 Perbaikan bug temuan
+- [ ] S10-05 README + build final
+- [ ] S10-06 Persiapan demo
+
+## 3. Log Sesi
+
+Tambah satu baris **baru di bawah** setiap akhir sesi.
+
+| Tanggal | Stage / Task | Ringkasan yang dikerjakan | Quality gate | Catatan |
+|---|---|---|---|---|
+| 2026-11-24 | S0 / S0-01 s.d. S0-10 | Setup fondasi proyek (Vite, TS, Tailwind v4 + tokens, ESLint, Prettier, struktur folder, env/constants, http + errors, QueryClient, format util, MSW v2, router dengan placeholder untuk semua route) | typecheck OK \| lint OK \| test OK \| build OK | Seluruh acceptance criteria Stage S0 terpenuhi dan teruji |
+
+## 4. Keputusan Teknis
+
+Catat keputusan yang menyimpang atau menambah dari `architecture.md` (mis. versi Tailwind, dependency tambahan).
+
+| Tanggal | Keputusan | Alasan |
+|---|---|---|
+| 2026-11-24 | `paths` di `tsconfig.app.json` tanpa `baseUrl` | Opsi `baseUrl` deprecated di TypeScript 6+; pemetaan `@/*: ["./src/*"]` langsung didukung bundler |
+
+## 5. Deviasi & Pertanyaan
+
+Hal yang ambigu di dokumen, pilihan sederhana yang diambil, dan pertanyaan untuk pemilik proyek/tim backend. Jika berkaitan dengan API, salin juga ke `docs/backend-sync.md`.
+
+| # | Tanggal | Stage/Task | Deviasi / Pertanyaan | Pilihan sementara | Status |
+|---|---|---|---|---|---|
+| | | | | | |
+
+## 6. Blocker
+
+| Tanggal | Task | Blocker | Tindakan |
+|---|---|---|---|
+| | | | |

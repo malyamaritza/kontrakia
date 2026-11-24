@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #F6F7F4;
+  --color-surface: #FFFFFF;
+  --color-ink: #10241A;
+  --color-ink-soft: #4F5F56;
+  --color-line: #DDE3DC;
+
+  --color-brand-50: #E7F3EC;
+  --color-brand-100: #CFE7D8;
+  --color-brand-600: #1F7A4D;
+  --color-brand-700: #166039;
+
+  --color-signal: #F2C14E;
+  --color-signal-soft: #FFF3D1;
+
+  --color-success-bg: #DDF3E4;  --color-success-fg: #14532D;
+  --color-warning-bg: #FFF3D1;  --color-warning-fg: #7A4B00;
+  --color-danger-bg:  #FDE8E6;  --color-danger-fg:  #A3211A;
+  --color-info-bg:    #E6EEFB;  --color-info-fg:    #1E4A94;
+  --color-neutral-bg: #EBEEEA;  --color-neutral-fg: #4F5F56;
+
+  --radius-chip: 0.5rem;
+  --radius-field: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-hero: 2rem;
+
+  --shadow-float: 0 12px 32px rgb(16 36 26 / 0.16);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
