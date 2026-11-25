@@ -9,7 +9,8 @@ const baseContract: Contract = {
   vendor_id: 4,
   selected_bid_id: 201,
   total_price: 1000000,
-  payment_scheme: 'dp_50_50',
+  payment_scheme: 'dp_percentage',
+  dp_percent: 50,
   dp_amount: 500000,
   final_amount: 500000,
   deadline: '2026-12-30',
@@ -35,7 +36,7 @@ describe('getContractActions', () => {
     expect(actions.canApprove).toBe(false)
   })
 
-  it('marks waitingForDp for vendor if scheme is dp_50_50 and dp is not yet confirmed', () => {
+  it('marks waitingForDp for vendor if scheme is dp_percentage and dp is not yet confirmed', () => {
     const activeContract: Contract = {
       ...baseContract,
       status: 'active',
@@ -51,7 +52,7 @@ describe('getContractActions', () => {
     expect(actions.canSubmitProgress).toBe(false)
   })
 
-  it('allows vendor progress submission once dp is confirmed in dp_50_50', () => {
+  it('allows vendor progress submission once dp is confirmed in dp_percentage', () => {
     const dpConfirmedContract: Contract = {
       ...baseContract,
       status: 'active',

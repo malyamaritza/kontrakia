@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw'
 import { db } from '@/mocks/db'
+import { calcDpAmounts, isValidDpPercent } from '@/lib/payment'
 import type { ApiResponse, Contract, AwardBody, ContractParty, Payment, WorkUpdate } from '@/types/api'
 
 export const contractsHandlers = [
@@ -89,10 +90,27 @@ export const contractsHandlers = [
       description: vendorUser?.profile.description,
     }
 
-    const scheme = body.payment_scheme
+    const isDp = body.payment_scheme === 'dp_percentage' || (body.payment_scheme as string) === 'dp_50_50'
+    const dpPercent = isDp ? (body.dp_percent ?? 50) : null
+
+    if (isDp && !isValidDpPercent(dpPercent)) {
+      return HttpResponse.json(
+        {
+          message: 'Persentase DP harus bilangan bulat antara 10 dan 90.',
+          error_code: 'DP_PERCENT_INVALID',
+          errors: {
+            dp_percent: ['Persentase DP harus bilangan bulat antara 10 dan 90.'],
+          },
+        },
+        { status: 422 }
+      )
+    }
+
+    const scheme: Contract['payment_scheme'] = isDp ? 'dp_percentage' : 'full_after_completion'
     const totalPrice = selectedBid.amount
-    const dpAmount = scheme === 'dp_50_50' ? Math.floor(totalPrice / 2) : null
-    const finalAmount = scheme === 'dp_50_50' ? totalPrice - (dpAmount || 0) : totalPrice
+    const { dpAmount, finalAmount } = isDp
+      ? calcDpAmounts(totalPrice, dpPercent!)
+      : { dpAmount: null, finalAmount: totalPrice }
 
     const contractId = db.contracts.length ? Math.max(...db.contracts.map((c) => c.id)) + 1 : 301
 
@@ -104,6 +122,7 @@ export const contractsHandlers = [
       selected_bid_id: selectedBid.id,
       total_price: totalPrice,
       payment_scheme: scheme,
+      dp_percent: dpPercent,
       dp_amount: dpAmount,
       final_amount: finalAmount,
       deadline: job.deadline,
@@ -131,7 +150,7 @@ export const contractsHandlers = [
       payments_summary: {
         confirmed_total: 0,
         outstanding: totalPrice,
-        next_payment_stage: scheme === 'dp_50_50' ? 'dp' : 'full',
+        next_payment_stage: isDp ? 'dp' : 'full',
       },
     }
 
@@ -145,7 +164,7 @@ export const contractsHandlers = [
 
     // Generate payments in db
     let nextPaymentId = db.payments.length ? Math.max(...db.payments.map((p) => p.id)) + 1 : 401
-    if (scheme === 'dp_50_50' && dpAmount) {
+    if (isDp && dpAmount) {
       const dpPayment: Payment = {
         id: nextPaymentId++,
         contract_id: contractId,
@@ -379,7 +398,7 @@ export const contractsHandlers = [
       }
 
       // If dp scheme, ensure dp payment is awaiting_payment
-      if (contract.payment_scheme === 'dp_50_50') {
+      if (contract.payment_scheme === 'dp_percentage' || (contract.payment_scheme as string) === 'dp_50_50') {
         const dpPayment = db.payments.find(
           (p) => p.contract_id === contract.id && p.stage === 'dp'
         )

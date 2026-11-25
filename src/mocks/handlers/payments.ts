@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw'
 import { db } from '@/mocks/db'
+import { calcDpAmounts } from '@/lib/payment'
 import type { ApiResponse, Payment } from '@/types/api'
 
 export const paymentsHandlers = [
@@ -126,9 +127,13 @@ export const paymentsHandlers = [
     } else {
       // Calculate amount from contract scheme (NEVER from client request!)
       let calculatedAmount = contract.total_price
-      if (contract.payment_scheme === 'dp_50_50') {
-        const dp = Math.floor(contract.total_price / 2)
-        calculatedAmount = stage === 'dp' ? dp : contract.total_price - dp
+      const isDp =
+        contract.payment_scheme === 'dp_percentage' ||
+        (contract.payment_scheme as string) === 'dp_50_50'
+      if (isDp) {
+        const percent = contract.dp_percent ?? 50
+        const { dpAmount, finalAmount } = calcDpAmounts(contract.total_price, percent)
+        calculatedAmount = stage === 'dp' ? dpAmount : finalAmount
       }
 
       const nextId = db.payments.length ? Math.max(...db.payments.map((p) => p.id)) + 1 : 401
@@ -211,8 +216,10 @@ export const paymentsHandlers = [
 
     // Auto-close check:
     // If contract is completed (work accepted) and all required payments are confirmed:
-    const requiredStages =
-      contract.payment_scheme === 'dp_50_50' ? ['dp', 'final'] : ['full']
+    const isDp =
+      contract.payment_scheme === 'dp_percentage' ||
+      (contract.payment_scheme as string) === 'dp_50_50'
+    const requiredStages = isDp ? ['dp', 'final'] : ['full']
     const allRequiredConfirmed = requiredStages.every((st) =>
       allContractPayments.some((p) => p.stage === st && p.status === 'confirmed')
     )
