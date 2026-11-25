@@ -50,10 +50,10 @@ Daftar/Login → pilih peran (Pencari Jasa / Vendor)
 → Lelang ditutup (waktu server)
 → Pencari Jasa: evaluasi, pilih satu vendor + skema pembayaran
 → Kedua pihak menyetujui kontrak
-→ [skema DP] Pencari Jasa bayar DP 50% → Vendor konfirmasi
+→ [skema DP] Pencari Jasa bayar DP sesuai persentase → Vendor konfirmasi
 → Vendor mengerjakan & mengirim pembaruan/bukti selesai
 → Pencari Jasa terima hasil ATAU minta perbaikan (alasan wajib)
-→ Pencari Jasa bayar pelunasan (100% atau 50% sisa) & unggah bukti
+→ Pencari Jasa bayar pelunasan (100% atau sisa persentase) & unggah bukti
 → Vendor konfirmasi penerimaan dana
 → Kontrak ditutup (hasil diterima + semua pembayaran wajib confirmed)
 ```
@@ -70,9 +70,9 @@ Alur alternatif yang harus punya tampilan:
 | Kode | Label UI | Rincian |
 |---|---|---|
 | `full_after_completion` | Pelunasan 100% setelah selesai | 1 pembayaran (`stage=full`) = 100% nilai kontrak, dibuka setelah hasil diterima |
-| `dp_50_50` | DP 50% + pelunasan 50% | DP (`stage=dp`) 50% dibuka setelah kontrak aktif; pelunasan (`stage=final`) 50% dibuka setelah hasil diterima. Vendor mulai bekerja setelah DP `confirmed` |
+| `dp_percentage` | Uang Muka (DP) + Pelunasan | DP (`stage=dp`) ditentukan persentasenya (10%–90%) oleh Pencari Jasa saat pemilihan vendor, dibuka setelah kontrak aktif; pelunasan (`stage=final`) sisanya dibuka setelah hasil diterima. Vendor mulai bekerja setelah DP `confirmed` |
 
-Persentase lain, termin, retensi, cicilan, reimbursable **tidak ada**.
+Termin lebih dari dua tahap, retensi, cicilan, reimbursable **tidak ada**.
 
 ## 7. Ruang Lingkup Frontend
 

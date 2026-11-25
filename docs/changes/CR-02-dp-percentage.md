@@ -78,7 +78,7 @@ Error baru (422): `DP_PERCENT_INVALID` — "Persentase DP harus bilangan bulat a
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
 | CR2-01 | **Analisis dampak**: `grep` semua pemakaian (lihat §8) dan tulis daftar file di bagian *Hasil Analisis Dampak* di bawah | Daftar lengkap, belum ada kode diubah | DONE |
-| CR2-02 | Perbarui semua dokumen di §5 | Dokumen konsisten satu sama lain | TODO |
+| CR2-02 | Perbarui semua dokumen di §5 | Dokumen konsisten satu sama lain | DONE |
 | CR2-03 | `types/api.ts`: enum, `dp_percent`, `AwardBody`; konstanta `MIN_DP_PERCENT`, `MAX_DP_PERCENT` | Typecheck lulus | TODO |
 | CR2-04 | Util murni `lib/payment.ts`: `calcDpAmounts(total, percent)`, `isValidDpPercent`, `getStageLabel(stage, contract)`, `getSchemeLabel(contract)`; hapus `estimateDp/estimateFinal` lama | Unit test lulus (total genap/ganjil, batas 10 & 90) | TODO |
 | CR2-05 | Mock: `award` menerima `dp_percent`, validasi 10–90 bulat (`DP_PERCENT_INVALID`), hitung `dp_amount`/`final_amount`, buat catatan `payments`; seed: ubah kontrak lama ke `dp_percentage` (50) + tambah satu kontrak 30% | Mock mengikuti kontrak baru | TODO |

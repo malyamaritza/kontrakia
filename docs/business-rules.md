@@ -77,21 +77,21 @@ Aturan form: `amount` integer > 0, tidak lebih dari `upper` (jika ada), tidak ku
 | `rejected` | Ditolak | danger |
 
 ### Label tahap & skema
-- `stage`: `full` → "Pelunasan 100%", `dp` → "DP 50%", `final` → "Pelunasan 50%".
-- `payment_scheme`: `full_after_completion` → "Pelunasan 100% setelah selesai", `dp_50_50` → "DP 50% + pelunasan 50%".
+- `stage`: `full` → "Pelunasan 100%", `dp` → dinamis mengikuti persentase (mis. "DP 30%"), `final` → dinamis mengikuti sisa (mis. "Pelunasan 70%").
+- `payment_scheme`: `full_after_completion` → "Pelunasan 100% setelah selesai", `dp_percentage` → dinamis (mis. "DP 30% + pelunasan 70%").
 
 ## 3. Perhitungan Pembayaran
 
 - Nilai kontrak `total_price` = harga bid terpilih.
 - `full_after_completion`: 1 pembayaran = `total_price`.
-- `dp_50_50`: DP = 50%, pelunasan = 50%. Contoh Rp1.250.000 → DP Rp625.000 + pelunasan Rp625.000.
+- `dp_percentage`: DP = `dp_percent`% (10..90), pelunasan = `(100 - dp_percent)`%.
+  Rumus pembulatan integer Rupiah:
+  `dp_amount = Math.floor(total_price * dp_percent / 100)`
+  `final_amount = total_price - dp_amount`
+  Contoh Rp1.000.000 dengan DP 30% → DP Rp300.000 + pelunasan Rp700.000.
+  Contoh ganjil Rp1.000.001 dengan DP 33% → DP Rp330.000 + pelunasan Rp670.001 (jumlah tepat = `total_price`).
 - **Frontend menampilkan angka dari API** (`payment.amount`, `contract.dp_amount`, `contract.final_amount`).
-- Preview "perkiraan" di dialog pemilihan pemenang (sebelum kontrak ada):
-  ```ts
-  export const estimateDp = (total: number) => Math.floor(total / 2);
-  export const estimateFinal = (total: number) => total - Math.floor(total / 2);
-  ```
-  Beri label "perkiraan". Pembulatan untuk total ganjil menunggu konfirmasi backend (`backend-sync.md` Q-04).
+- Preview "perkiraan" di dialog pemilihan pemenang dihitung via `calcDpAmounts(total_price, dp_percent)` dan diberi label "perkiraan".
 - Total `confirmed` tidak boleh melebihi nilai kontrak (dijaga backend; UI cukup menampilkan sisa tagihan).
 
 ## 4. Kapan Setiap Pembayaran "Terbuka"
@@ -99,8 +99,8 @@ Aturan form: `amount` integer > 0, tidak lebih dari `upper` (jika ada), tidak ku
 | Skema | Pembayaran | Menjadi `awaiting_payment` saat |
 |---|---|---|
 | `full_after_completion` | `full` | kontrak `completed` |
-| `dp_50_50` | `dp` | kontrak `active` (kedua pihak setuju) |
-| `dp_50_50` | `final` | kontrak `completed` |
+| `dp_percentage` | `dp` | kontrak `active` (kedua pihak setuju) |
+| `dp_percentage` | `final` | kontrak `completed` |
 
 Kontrak menjadi `closed` otomatis (oleh backend) saat hasil diterima dan semua pembayaran wajib `confirmed`.
 

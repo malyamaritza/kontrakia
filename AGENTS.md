@@ -63,7 +63,7 @@ Jika ada yang bertentangan atau ambigu: **jangan menebak diam-diam**. Pilih opsi
 ### DILARANG
 - Payment gateway, escrow, rekening bersama, integrasi bank, transfer otomatis, tanda tangan elektronik.
 - Auto-bid, anti-sniping, WebSocket/real-time khusus (cukup **polling** TanStack Query), chat, review/rating.
-- Milestone, retensi, termin bertahap, DP selain 50%, invoice, amendment kontrak, multi-pemenang, multi-lot.
+- Milestone, retensi, termin lebih dari dua tahap, invoice, amendment kontrak, multi-pemenang, multi-lot.
 - Panel admin platform, verifikasi badan usaha kompleks.
 - Menyimpan token/sesi/password di `localStorage`/`sessionStorage`. Auth memakai **cookie Sanctum** (lihat `architecture.md` §6).
 - Menambah library di luar daftar `architecture.md` §2 tanpa mencatatnya di `progress.md` → *Keputusan Teknis*.

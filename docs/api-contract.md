@@ -32,7 +32,7 @@ export type BidStatus = 'valid' | 'superseded' | 'rejected';
 export type ContractStatus =
   | 'awaiting_approval' | 'active' | 'in_progress' | 'awaiting_acceptance'
   | 'revision_requested' | 'completed' | 'closed' | 'cancelled';
-export type PaymentScheme = 'full_after_completion' | 'dp_50_50';
+export type PaymentScheme = 'full_after_completion' | 'dp_percentage';
 export type PaymentStage = 'full' | 'dp' | 'final';
 export type PaymentStatus =
   | 'not_due' | 'awaiting_payment' | 'awaiting_confirmation' | 'confirmed' | 'rejected';
@@ -140,6 +140,7 @@ export interface Contract {
   selected_bid_id: number;
   total_price: number;
   payment_scheme: PaymentScheme;
+  dp_percent: number | null;            // [BARU CR-02] bilangan bulat 10..90; null untuk full_after_completion
   dp_amount: number | null;            // [DOC contoh A.3] null untuk full_after_completion
   final_amount: number;                // [DOC contoh A.3]
   start_date: string | null;
@@ -293,6 +294,7 @@ interface JobBody {
 interface AwardBody {
   bid_id: number;
   payment_scheme: PaymentScheme;   // dipilih Pencari Jasa saat memilih vendor (Q-03)
+  dp_percent?: number;             // wajib jika payment_scheme = 'dp_percentage' (bilangan bulat 10..90)
   skip_reason?: string;            // wajib jika bid yang dipilih bukan valid termurah
 }
 ```
@@ -370,6 +372,7 @@ Dua kode pertama berasal dari dokumen [DOC]; sisanya [USULAN]. **Selalu fallback
 | `BID_BELOW_PRICE_FLOOR` | Penawaran di bawah harga batas bawah. |
 | `BID_ABOVE_BUDGET_MAX` | Penawaran melebihi batas harga maksimum. |
 | `AUCTION_CLOSED` | Lelang sudah ditutup. |
+| `DP_PERCENT_INVALID` | Persentase DP harus bilangan bulat antara 10 dan 90. |
 | `OWN_JOB_FORBIDDEN` | Anda tidak dapat menawar pekerjaan sendiri. |
 | `INVALID_STATE` | Status data sudah berubah. Muat ulang halaman. |
 
@@ -406,7 +409,7 @@ Seed minimal: 9 kategori; ≥8 pekerjaan dengan status berbeda (`draft`, `open` 
 
 // Contract (A.3)
 { "job_id": 125, "requester_id": 15, "vendor_id": 42, "selected_bid_id": 882, "total_price": 1250000,
-  "payment_scheme": "dp_50_50", "dp_amount": 625000, "final_amount": 625000,
+  "payment_scheme": "dp_percentage", "dp_percent": 50, "dp_amount": 625000, "final_amount": 625000,
   "deadline": "2026-12-10", "status": "awaiting_approval" }
 
 // Payment (A.4)

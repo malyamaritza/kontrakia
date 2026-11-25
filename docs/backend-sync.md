@@ -44,7 +44,7 @@ Status: `OPEN` / `DISEPAKATI` / `DITOLAK`. Saat disepakati, perbarui `api-contra
 | Q-01 | Bentuk request/response, `PUT` multipart, filter `mine` | Dokumen hanya mendaftar endpoint, tidak bentuk body. Update job dengan file via PUT multipart tak terbaca Laravel; "Pekerjaan saya" butuh filter milik sendiri | Pakai kontrak di `api-contract.md`; `POST /jobs/{id}` + `_method=PUT`; `GET /jobs?mine=1` | OPEN | |
 | Q-02 | Register → auto-login? | Apakah `POST /auth/register` langsung membuat sesi? | Ya; frontend langsung `GET /me` | OPEN | |
 | Q-03 | Pemilihan skema pembayaran | Dokumen: kontrak memuat `payment_scheme` tetapi form pekerjaan tak punya field skema | Dipilih Pencari Jasa saat award (`AwardBody.payment_scheme`) | OPEN | |
-| Q-04 | Pembulatan DP total ganjil | 50% dari total ganjil tidak bulat | Preview `floor(total/2)` + sisa di pelunasan; tampil "perkiraan" | OPEN | |
+| Q-04 | Pembulatan DP total ganjil & rumus persentase | Rumus pembulatan DP persentase bebas | `dp_amount = floor(total * dp_percent / 100)`; `final_amount = total - dp_amount` | DISEPAKATI | Rumus floor integer Rupiah dipakai konsisten |
 | Q-05 | Akses file privat | Dokumen: file diakses lewat endpoint ber-izin, namun tak ada di katalog | Resource mengembalikan `*_url` siap pakai (ber-izin, cookie sesi) | OPEN | |
 | Q-06 | Detail kontrak | Tidak ada `GET` untuk `work_updates`; daftar kontrak butuh ringkasan bayar | `GET /contracts/{id}` menyertakan `work_updates`; daftar & detail menyertakan `payments_summary` | OPEN | |
 | Q-07 | Tolak/batal kontrak | Dokumen menyebut kontrak batal jika Vendor tak setuju & pembatalan setelah aktif, tanpa endpoint | Tidak ada tombol; info arahan buat pekerjaan baru | OPEN | |
@@ -61,6 +61,9 @@ Status: `OPEN` / `DISEPAKATI` / `DITOLAK`. Saat disepakati, perbarui `api-contra
 | Q-18 | Field ringkasan lelang | `bid_count`, `current_lowest_amount`, `my_lowest_bid`, `is_winner` | Diasumsikan ada (kontrak §2) | OPEN | |
 | Q-19 | Notifikasi | Opsional di dokumen | Dibangun hanya jika waktu ada (S9-04) | OPEN | |
 | Q-20 | Catat ulang setelah `rejected` | Satu stage unik per kontrak: apakah POST ulang memperbarui catatan yang sama? | Ya; POST ulang dengan `stage` yang sama | OPEN | |
+| Q-21 | Migrasi kolom `contracts.dp_percent` (CR-02) | Kolom baru `dp_percent` (smallint, nullable) pada tabel `contracts`, rename enum `dp_50_50` → `dp_percentage` | Data lama diset `dp_percent = 50`. Check constraint 10..90 saat `dp_percentage`, `NULL` saat `full_after_completion` | OPEN | Usulan CR-02 |
+| Q-22 | Validasi persentase DP backend (CR-02) | Validasi nilai persentase DP harus bilangan bulat 10..90 | Backend memvalidasi dan mengembalikan 422 `DP_PERCENT_INVALID` bila di luar 10..90 | OPEN | Usulan CR-02 |
+| Q-23 | Nilai `payments.amount` skema DP (CR-02) | Pembuatan catatan pembayaran awal `dp` dan `final` | Dihitung dengan rumus D3; `dp` + `final` selalu tepat sama dengan `total_price` | OPEN | Usulan CR-02 |
 
 ## 5. Rekonsiliasi Saat Integrasi (S10-02)
 

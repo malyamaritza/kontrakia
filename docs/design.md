@@ -12,7 +12,7 @@ Dokumen ini adalah **satu-satunya acuan tampilan**. Perilaku & alur tetap mengik
 | Hero: headline besar + 1 kalimat penjelas + 1 CTA + lencana jaminan | Hero beranda: headline + penjelas + 2 CTA + 3 lencana singkat |
 | Bagian "Sound familiar?" berisi keluhan pelanggan | "Pernah begini?" — keluhan mencari jasa (lihat §7.1) |
 | Proses 3 langkah bernomor (Sign up / We design / Go live) | "Cara kerja" 3 langkah (ini memang urutan, penomoran sah dipakai) |
-| Satu kartu harga besar + add-on | **Dua kartu skema pembayaran** (Pelunasan 100% / DP 50% + 50%) |
+| Satu kartu harga besar + add-on | **Dua kartu skema pembayaran** (Pelunasan 100% / DP dengan persentase bebas) |
 | Tabel perbandingan, kolom sendiri disorot | "Cara lama vs lewat lelang" (opsional) |
 | Angka-angka pencapaian | Fakta nyata saja (9 kategori, 2 skema pembayaran) — **jangan mengarang statistik** |
 | Akordeon FAQ | `Accordion` FAQ |
@@ -207,7 +207,7 @@ Urutan bagian & isi:
 4. **Cara kerja** — 3 langkah (bernomor, ini urutan sungguhan): *Tulis pekerjaan* → *Vendor saling menawar* → *Pilih, kerjakan, selesaikan*. Satu kalimat per langkah.
 5. **Kategori** — 9 kategori sebagai grid ikon + nama, tautan ke `/jobs?category_id=…`.
 6. **Pekerjaan terbaru** — 3–6 `JobCard` dari `GET /jobs` + tautan "Lihat semua pekerjaan".
-7. **Dua cara membayar** — dua kartu besar bersisian (gaya kartu harga referensi): *Pelunasan 100% setelah selesai* dan *DP 50% + pelunasan 50%*, masing-masing dengan contoh hitungan (Rp1.000.000 → Rp500.000 + Rp500.000). Catatan di bawah: *"Pembayaran dilakukan langsung antara Anda dan vendor. Aplikasi hanya mencatat bukti dan konfirmasinya."*
+7. **Dua cara membayar** — dua kartu besar bersisian (gaya kartu harga referensi): *Pelunasan 100% setelah selesai* dan *Uang Muka (DP) + pelunasan* (persentase DP 10%–90% ditentukan Pencari Jasa saat pemilihan vendor), masing-masing dengan contoh hitungan (Rp1.000.000 dengan DP 30% → Rp300.000 + Rp700.000). Catatan di bawah: *"Pembayaran dilakukan langsung antara Anda dan vendor. Aplikasi hanya mencatat bukti dan konfirmasinya."*
 8. **Untuk siapa** — dua kolom: *Pencari Jasa* dan *Vendor*; masing-masing 3 butir manfaat + tombol daftar. Catatan: keduanya bisa perorangan atau badan usaha.
 9. **FAQ** — 5–6 pertanyaan (lihat §9.4).
 10. **CTA penutup** — blok `hero` radius 32px latar `brand-600`, teks putih, tombol putih "Daftar sekarang".
@@ -261,11 +261,11 @@ ContractStepper: Persetujuan ● ─ Dikerjakan ○ ─ Diterima ○ ─ Pembaya
 ┌ Ringkasan kontrak ─────────────┐ ┌ Persetujuan ───────────────────┐
 │ Pihak · Pekerjaan · Jadwal     │ │ Pencari Jasa ✔ 5 Des 10.12     │
 │ Nilai Rp1.250.000              │ │ Vendor       ⏳ menunggu        │
-│ Skema: DP 50% + pelunasan 50%  │ │ [Setujui kontrak]              │
+│ Skema: DP 30% + pelunasan 70%  │ │ [Setujui kontrak]              │
 └────────────────────────────────┘ └────────────────────────────────┘
 ┌ Pembayaran ───────────────────────────────────────────────────────┐
-│ DP 50%       Rp625.000    [Terkonfirmasi]  bukti ▸ lihat          │
-│ Pelunasan 50% Rp625.000   [Belum jatuh tempo]                     │
+│ DP 30%       Rp375.000    [Terkonfirmasi]  bukti ▸ lihat          │
+│ Pelunasan 70% Rp875.000   [Belum jatuh tempo]                     │
 │ ⓘ Pembayaran dilakukan langsung di luar aplikasi; aplikasi hanya  │
 │   mencatat bukti dan konfirmasi.                                  │
 └───────────────────────────────────────────────────────────────────┘
@@ -316,7 +316,7 @@ Bahasa Indonesia sehari-hari yang sopan, kalimat pendek, kata kerja aktif, **sen
 1. Apakah pembayaran lewat aplikasi? — Tidak. Anda transfer langsung ke vendor; aplikasi mencatat bukti dan konfirmasi.
 2. Apa itu lelang harga terendah? — Vendor menawar, setiap penawaran baru harus lebih rendah dari yang sebelumnya.
 3. Apakah saya harus memilih penawaran termurah? — Tidak wajib; jika memilih yang lain, Anda mencatat alasannya.
-4. Apa bedanya DP 50% dan pelunasan 100%? — Contoh hitungan singkat.
+4. Apa bedanya skema DP dan pelunasan 100%? — Penjelasan pilihan persentase DP 10%–90% dan pelunasan penuh.
 5. Bisakah perorangan mendaftar? — Bisa, sebagai Pencari Jasa maupun Vendor.
 6. Pekerjaan apa saja yang cocok? — Katering, jahit, laundry, desain, percetakan, kebersihan, dokumentasi, dan sejenisnya; bukan proyek konstruksi besar.
 
