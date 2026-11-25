@@ -77,7 +77,7 @@ Error baru (422): `DP_PERCENT_INVALID` — "Persentase DP harus bilangan bulat a
 
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR2-01 | **Analisis dampak**: `grep` semua pemakaian (lihat §8) dan tulis daftar file di bagian *Hasil Analisis Dampak* di bawah | Daftar lengkap, belum ada kode diubah | TODO |
+| CR2-01 | **Analisis dampak**: `grep` semua pemakaian (lihat §8) dan tulis daftar file di bagian *Hasil Analisis Dampak* di bawah | Daftar lengkap, belum ada kode diubah | DONE |
 | CR2-02 | Perbarui semua dokumen di §5 | Dokumen konsisten satu sama lain | TODO |
 | CR2-03 | `types/api.ts`: enum, `dp_percent`, `AwardBody`; konstanta `MIN_DP_PERCENT`, `MAX_DP_PERCENT` | Typecheck lulus | TODO |
 | CR2-04 | Util murni `lib/payment.ts`: `calcDpAmounts(total, percent)`, `isValidDpPercent`, `getStageLabel(stage, contract)`, `getSchemeLabel(contract)`; hapus `estimateDp/estimateFinal` lama | Unit test lulus (total genap/ganjil, batas 10 & 90) | TODO |
@@ -110,7 +110,48 @@ Setiap temuan harus: dihapus, diganti, atau dibenarkan (mis. contoh hitungan yan
 
 ## 9. Hasil Analisis Dampak (diisi agent di CR2-01)
 
-_Daftar file & fungsi yang terdampak: …_
+Daftar file, fungsi, dan komponen terdampak hasil audit grep:
+
+1. **Dokumentasi & Panduan Aturan:**
+   - `AGENTS.md`: Hapus batasan "DP selain 50%" di §5 Aturan Keras, sesuaikan dengan termin maksimal 2 tahap.
+   - `README.md`: Bagian 1 (penjelasan skema pembayaran) dan bagian 6 (skenario demo pemilihan persentase DP).
+   - `docs/prd.md`: §6 Penjelasan skema `dp_percentage` dan fleksibilitas persentase bagi Pencari Jasa.
+   - `docs/business-rules.md`: §2 label dinamis, §3 rumus integer Rupiah `calcDpAmounts`, §4, §6.2-§6.3 matriks aksi.
+   - `docs/api-contract.md`: §2 tipe enum `PaymentScheme`, interface `Contract` (`dp_percent`), §3.3 `AwardBody` (`dp_percent`), §6 error `DP_PERCENT_INVALID`, §8 seed mock, §9 contoh respons JSON.
+   - `docs/pages-and-routes.md`: §3.8 interaksi `AwardDialog`, §3.11 ringkasan kontrak, §3.13 alur pembayaran.
+   - `docs/design.md`: §7.1 butir 7 kartu skema, §7.3, §7.4, §9.4 FAQ nomor 4.
+   - `docs/testing.md`: Skenario uji T-15 dan sub-skenario T-15a sampai T-15f.
+   - `docs/backend-sync.md`: Update Q-04, penambahan Q-21 (migrasi kolom `dp_percent`), Q-22 (rumus pembulatan integer), Q-23 (tahap pembayaran).
+
+2. **Types, Skema & Konstanta:**
+   - `src/types/api.ts`: Enum `PaymentScheme` ('full_after_completion' | 'dp_percentage'), field `dp_percent: number | null` di `Contract`, `dp_percent?: number` di `AwardBody`.
+   - `src/config/constants.ts`: Penambahan `MIN_DP_PERCENT = 10`, `MAX_DP_PERCENT = 90`, `DEFAULT_DP_PERCENT = 50`.
+   - `src/features/jobs/schemas.ts`: Skema validasi pembuatan pekerjaan untuk `payment_scheme`.
+   - `src/services/jobs.ts`: Tipe `payment_scheme`.
+
+3. **Utilitas & Unit Testing:**
+   - `src/lib/format.ts`: Penghapusan fungsi lama `estimateDp`.
+   - `src/lib/format.test.ts`: Penghapusan tes `estimateDp`.
+   - `src/lib/payment.ts`: Pembuatan utilitas murni `calcDpAmounts(total, percent)`, `isValidDpPercent(percent)`, `getStageLabel(stage, contract)`, `getSchemeLabel(contract)`.
+   - `src/lib/payment.test.ts`: Pengujian unit lengkap untuk kasus total ganjil/genap, batas min 10% dan maks 90%, serta pelabelan dinamis.
+   - `src/features/contracts/permissions.test.ts`: Penyesuaian mock contract object ke `dp_percentage`.
+
+4. **Mock Backend & Data Seed:**
+   - `src/mocks/handlers/contracts.ts`: Handler `POST /jobs/:id/award` memvalidasi `dp_percent` (10..90 bulat), menghitung `dp_amount` dan `final_amount`, serta inisialisasi `payments`.
+   - `src/mocks/handlers/jobs.ts`: Penyesuaian tipe skema pekerjaan.
+   - `src/mocks/handlers/payments.ts`: Pengecekan skema `dp_percentage`.
+   - `src/mocks/seed.ts`: Pembaruan kontrak seed `payment_scheme: 'dp_percentage'` dengan `dp_percent: 50` dan kontrak tambahan `dp_percent: 30`.
+
+5. **Komponen Antarmuka Pengguna (UI):**
+   - `src/features/bids/AwardDialog.tsx`: Input persentase DP interaktif, chip pilihan cepat 30%, 50%, 70%, validasi pesan error inline dan mapping error 422 `DP_PERCENT_INVALID`.
+   - `src/features/contracts/ContractSummary.tsx`: Menggunakan `getSchemeLabel` dan `getStageLabel` untuk label dinamis.
+   - `src/features/contracts/ContractsListPage.tsx`: Label skema dinamis di kartu daftar kontrak.
+   - `src/features/payments/PaymentPanel.tsx`: Menampilkan persentase dinamis pada badge tahap pembayaran (misal: "Tahap 1: Uang Muka (DP 30%)").
+   - `src/features/payments/PaymentsSummaryPage.tsx`: Label dinamis pada ringkasan pembayaran dan tahap berikutnya.
+   - `src/features/payments/RecordPaymentDialog.tsx`: Judul dialog tahap dinamis.
+   - `src/pages/shared/ContractDetailPage.tsx`: Banner peringatan gerbang DP dinamis.
+   - `src/pages/public/HomePage.tsx`: Kartu skema di landing page dan jawaban FAQ disesuaikan dengan contoh persentase bebas.
+   - `src/pages/public/JobDetailPage.tsx` & `src/pages/requester/RequesterJobDetailPage.tsx`: Label skema pada detail pekerjaan.
 
 ## 10. Catatan Pelaksanaan (diisi agent)
 

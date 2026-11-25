@@ -162,6 +162,7 @@ Hal yang ambigu di dokumen, pilihan sederhana yang diambil, dan pertanyaan untuk
 | # | Tanggal | Stage/Task | Deviasi / Pertanyaan | Pilihan sementara | Status |
 |---|---|---|---|---|---|
 | 1 | 2026-11-25 | S10 / S10-01, S10-02 | Backend nyata Laravel belum tersedia saat fase pengerjaan | S10-01 dan S10-02 ditunda (DEFERRED); verifikasi QA, checklist testing.md, README, dan skrip demo difokuskan dan diselesaikan penuh pada mode mock (`VITE_USE_MOCK=true`) | DEFERRED |
+| 2 | 2026-11-25 | CR-02 / CR2-01 | Spesifikasi §10.3 semula menyatakan persentase DP bebas tidak didukung | Sengaja diubah oleh CR-02 agar Pencari Jasa dapat menentukan persentase DP bebas (10% - 90%) | DISEPAKATI |
 
 ## 6. Blocker
 
@@ -174,7 +175,7 @@ Hal yang ambigu di dokumen, pilihan sederhana yang diambil, dan pertanyaan untuk
 | CR | Judul | Status | Branch | Task selesai | Tanggal selesai |
 |---|---|---|---|---|---|
 | CR-01 | Rebrand Kontarkia + logo | TODO | cr/01-rebrand-kontarkia | 0/8 | |
-| CR-02 | DP persentase bebas | TODO | cr/02-dp-percentage | 0/11 | |
+| CR-02 | DP persentase bebas | DOING | cr/02-dp-percentage | 1/11 | |
 | CR-03 | Vendor melihat penawar lain | TODO | cr/03-vendor-sees-bidders | 0/8 | |
 | CR-04 | Landing page interaktif & beranimasi | TODO | cr/04-landing-interactive | 0/16 | |
 | CR-05 | Identitas peran, urgensi, badge notifikasi | TODO | cr/05-role-identity-priority-badges | 0/11 | |
