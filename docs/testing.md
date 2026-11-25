@@ -101,14 +101,15 @@ Selaras dokumen §14.2:
 Hanya fungsi murni (Vitest):
 - `formatRupiah` (mis. `1250000` → `Rp1.250.000`).
 - `getBidHints` dan validator bid.
-- `estimateDp/estimateFinal` (total genap & ganjil).
+- `calcDpAmounts` (total genap & ganjil, pembulatan floor Rupiah integer).
+- `isValidDpPercent` (batas 10..90, penolakan bilangan desimal dan non-angka).
 - `getContractActions` / `getPaymentActions` untuk setiap kombinasi status × peran (tabel di `business-rules.md` §6).
 
 ## 8. Skrip Demo 5 Menit (untuk presentasi)
 
 1. Pencari Jasa (usaha) membuat pekerjaan "50 nasi kotak" dan mempublikasikannya.
 2. Vendor A menawar Rp1.300.000, Vendor B menawar Rp1.250.000 → tunjukkan bid yang tidak lebih rendah ditolak.
-3. Lelang ditutup (gunakan pekerjaan seed yang sudah `closed`) → Pencari Jasa memilih vendor, skema DP 50%.
+3. Lelang ditutup (gunakan pekerjaan seed yang sudah `closed`) → Pencari Jasa memilih vendor, skema DP (misal tentukan 30% atau 50%).
 4. Kedua pihak menyetujui kontrak → Pencari Jasa mencatat DP + bukti → Vendor mengonfirmasi.
 5. Vendor mengirim hasil → Pencari Jasa meminta perbaikan sekali → Vendor kirim ulang → hasil diterima.
-6. Pelunasan 50% dicatat & dikonfirmasi → kontrak `closed`.
+6. Pelunasan dicatat & dikonfirmasi → kontrak `closed`.

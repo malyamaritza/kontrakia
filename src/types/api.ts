@@ -20,7 +20,7 @@ export type ContractStatus =
   | 'completed'
   | 'closed'
   | 'cancelled'
-export type PaymentScheme = 'full_after_completion' | 'dp_percentage' | 'dp_50_50'
+export type PaymentScheme = 'full_after_completion' | 'dp_percentage'
 export type PaymentStage = 'full' | 'dp' | 'final'
 export type PaymentStatus =
   | 'not_due'

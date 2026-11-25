@@ -86,7 +86,7 @@ Error baru (422): `DP_PERCENT_INVALID` — "Persentase DP harus bilangan bulat a
 | CR2-07 | Ganti semua label statis "DP 50%"/"Pelunasan 50%"/"50:50" memakai `getStageLabel` & `getSchemeLabel`: ringkasan kontrak, `PaymentPanel`, daftar kontrak, halaman pembayaran, dashboard | Tidak ada "50" yang tersisa kecuali data | DONE |
 | CR2-08 | Beranda: kartu skema & contoh hitungan (mis. Rp1.000.000, DP 30% → Rp300.000 + Rp700.000) dan FAQ nomor 4 | Teks akurat | DONE |
 | CR2-09 | Perbarui `testing.md` + jalankan skenario §7 di mock | Semua OK | DONE |
-| CR2-10 | Audit sisa referensi lama (§8) + quality gate | `grep` bersih; typecheck/lint/build lulus | TODO |
+| CR2-10 | Audit sisa referensi lama (§8) + quality gate | `grep` bersih; typecheck/lint/build lulus | DONE |
 | CR2-11 | Isi `docs/changelog.md`, `progress.md` §7, bagian *Hasil* di bawah; **berhenti** dan lapor | Terisi | TODO |
 
 ## 7. Skenario Uji Tambahan

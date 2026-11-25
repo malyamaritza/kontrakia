@@ -134,7 +134,7 @@ export const jobsHandlers = [
         budget_max: formData.get('budget_max') ? parseInt(formData.get('budget_max') as string, 10) : null,
         price_floor: parseInt(formData.get('price_floor') as string, 10),
         ends_at: formData.get('ends_at') as string,
-        payment_scheme: (formData.get('payment_scheme') as 'full_after_completion' | 'dp_percentage' | 'dp_50_50') || 'full_after_completion',
+        payment_scheme: (formData.get('payment_scheme') as 'full_after_completion' | 'dp_percentage') || 'full_after_completion',
       }
     } else {
       payload = (await request.json()) as Partial<Job>

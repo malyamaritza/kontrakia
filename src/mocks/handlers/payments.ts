@@ -127,9 +127,7 @@ export const paymentsHandlers = [
     } else {
       // Calculate amount from contract scheme (NEVER from client request!)
       let calculatedAmount = contract.total_price
-      const isDp =
-        contract.payment_scheme === 'dp_percentage' ||
-        (contract.payment_scheme as string) === 'dp_50_50'
+      const isDp = contract.payment_scheme === 'dp_percentage'
       if (isDp) {
         const percent = contract.dp_percent ?? 50
         const { dpAmount, finalAmount } = calcDpAmounts(contract.total_price, percent)
@@ -216,9 +214,7 @@ export const paymentsHandlers = [
 
     // Auto-close check:
     // If contract is completed (work accepted) and all required payments are confirmed:
-    const isDp =
-      contract.payment_scheme === 'dp_percentage' ||
-      (contract.payment_scheme as string) === 'dp_50_50'
+    const isDp = contract.payment_scheme === 'dp_percentage'
     const requiredStages = isDp ? ['dp', 'final'] : ['full']
     const allRequiredConfirmed = requiredStages.every((st) =>
       allContractPayments.some((p) => p.stage === st && p.status === 'confirmed')

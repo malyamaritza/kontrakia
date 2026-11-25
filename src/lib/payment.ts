@@ -62,7 +62,7 @@ export function getSchemeLabel(
     return 'Pelunasan 100% setelah selesai'
   }
 
-  if (scheme === 'dp_percentage' || (scheme as string) === 'dp_50_50') {
+  if (scheme === 'dp_percentage') {
     if (percent && percent > 0 && percent < 100) {
       return `DP ${percent}% + Pelunasan ${100 - percent}%`
     }

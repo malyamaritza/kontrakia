@@ -90,7 +90,7 @@ export const contractsHandlers = [
       description: vendorUser?.profile.description,
     }
 
-    const isDp = body.payment_scheme === 'dp_percentage' || (body.payment_scheme as string) === 'dp_50_50'
+    const isDp = body.payment_scheme === 'dp_percentage'
     const dpPercent = isDp ? (body.dp_percent ?? 50) : null
 
     if (isDp && !isValidDpPercent(dpPercent)) {
@@ -398,7 +398,7 @@ export const contractsHandlers = [
       }
 
       // If dp scheme, ensure dp payment is awaiting_payment
-      if (contract.payment_scheme === 'dp_percentage' || (contract.payment_scheme as string) === 'dp_50_50') {
+      if (contract.payment_scheme === 'dp_percentage') {
         const dpPayment = db.payments.find(
           (p) => p.contract_id === contract.id && p.stage === 'dp'
         )
