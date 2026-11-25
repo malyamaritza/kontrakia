@@ -5,12 +5,6 @@ export function formatRupiah(amount: number): string {
   return `Rp${amount.toLocaleString('id-ID')}`
 }
 
-export function estimateDp(total: number): { dp: number; final: number } {
-  const dp = Math.floor(total / 2)
-  const final = total - dp
-  return { dp, final }
-}
-
 export function formatDate(dateString: string): string {
   try {
     const date = typeof dateString === 'string' && dateString.includes('T')
