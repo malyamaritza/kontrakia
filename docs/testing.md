@@ -42,12 +42,12 @@ Tips: gunakan dua jendela (satu normal, satu incognito) agar bisa login sebagai 
 | T-13 | Tinggi | Terima hasil | Vendor kirim ulang → Pencari Jasa Terima hasil | Kontrak `completed`; pembayaran akhir menjadi `awaiting_payment` | OK (2026-11-25) | - (tertunda) |
 | T-14 | **Kritis** | Skema `full_after_completion` | Selesaikan alur dengan skema ini | Hanya 1 pembayaran 100%, terbuka setelah hasil diterima; kontrak `closed` setelah `confirmed` | OK (2026-11-25) | - (tertunda) |
 | T-15 | **Kritis** | Skema `dp_percentage` | Selesaikan alur dengan skema DP (persentase bebas 10%–90%) | DP terbuka setelah kontrak aktif; Vendor baru bisa kirim pembaruan setelah DP `confirmed`; pelunasan terbuka setelah hasil diterima; `closed` setelah keduanya `confirmed` | OK (2026-11-25) | - (tertunda) |
-| T-15a | **Kritis** | DP 50% total Rp1.250.000 | Masukkan 50% pada award dialog | DP Rp625.000, pelunasan Rp625.000 | TODO | - (tertunda) |
-| T-15b | **Kritis** | DP 30% total Rp1.000.000 | Masukkan 30% pada award dialog | DP Rp300.000, pelunasan Rp700.000; label "DP 30%" dan "Pelunasan 70%" | TODO | - (tertunda) |
-| T-15c | **Kritis** | DP 33% total Rp1.000.001 (ganjil) | Masukkan 33% pada total ganjil | DP = floor → Rp330.000; pelunasan Rp670.001; jumlah tepat = total | TODO | - (tertunda) |
-| T-15d | **Kritis** | Validasi persentase DP di luar 10..90 | Input 0, 5, 9, 91, 95, 100, 12.5, kosong | Ditolak di form; request langsung ditolak 422 `DP_PERCENT_INVALID` | TODO | - (tertunda) |
-| T-15e | Tinggi | Vendor melihat persentase di kontrak | Login vendor → buka detail kontrak | Tampil persentase DP & pelunasan dinamis, tidak dapat diubah | TODO | - (tertunda) |
-| T-15f | **Kritis** | Gerbang DP untuk persentase dinamis | Vendor mencoba kirim progres sebelum DP confirmed | Gerbang DP tetap aktif dan bekerja untuk persentase berapa pun | TODO | - (tertunda) |
+| T-15a | **Kritis** | DP 50% total Rp1.250.000 | Masukkan 50% pada award dialog | DP Rp625.000, pelunasan Rp625.000 | OK (2026-11-25) | - (tertunda) |
+| T-15b | **Kritis** | DP 30% total Rp1.000.000 | Masukkan 30% pada award dialog | DP Rp300.000, pelunasan Rp700.000; label "DP 30%" dan "Pelunasan 70%" | OK (2026-11-25) | - (tertunda) |
+| T-15c | **Kritis** | DP 33% total Rp1.000.001 (ganjil) | Masukkan 33% pada total ganjil | DP = floor → Rp330.000; pelunasan Rp670.001; jumlah tepat = total | OK (2026-11-25) | - (tertunda) |
+| T-15d | **Kritis** | Validasi persentase DP di luar 10..90 | Input 0, 5, 9, 91, 95, 100, 12.5, kosong | Ditolak di form; request langsung ditolak 422 `DP_PERCENT_INVALID` | OK (2026-11-25) | - (tertunda) |
+| T-15e | Tinggi | Vendor melihat persentase di kontrak | Login vendor → buka detail kontrak | Tampil persentase DP & pelunasan dinamis, tidak dapat diubah | OK (2026-11-25) | - (tertunda) |
+| T-15f | **Kritis** | Gerbang DP untuk persentase dinamis | Vendor mencoba kirim progres sebelum DP confirmed | Gerbang DP tetap aktif dan bekerja untuk persentase berapa pun | OK (2026-11-25) | - (tertunda) |
 | T-16 | **Kritis** | Vendor konfirmasi bukti pembayaran | Pencari Jasa catat pembayaran + bukti → Vendor Konfirmasi | Payment `confirmed`; ringkasan (terkonfirmasi/sisa) berubah | OK (2026-11-25) | - (tertunda) |
 | T-17 | **Kritis** | Pembayaran melebihi nilai kontrak | Coba catat pembayaran untuk tahap yang sudah `confirmed` / manipulasi lewat devtools | Server menolak; UI tidak menyediakan input nominal | OK (2026-11-25) | - (tertunda) |
 | T-18 | Sedang | Upload file tak diizinkan | Pilih `.exe`/`.docx` atau file > 5 MB | Ditolak di UI dengan pesan jelas; jika lolos ke server, error server tampil | OK (2026-11-25) | - (tertunda) |

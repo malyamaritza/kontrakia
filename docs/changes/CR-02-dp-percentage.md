@@ -85,7 +85,7 @@ Error baru (422): `DP_PERCENT_INVALID` — "Persentase DP harus bilangan bulat a
 | CR2-06 | `AwardDialog`: kartu skema DP memuat input persentase (angka + simbol %, chip cepat 30 / 50 / 70), preview "perkiraan" DP dan pelunasan secara langsung, pesan validasi, error 422 dipetakan ke field | T-15 varian lolos | DONE |
 | CR2-07 | Ganti semua label statis "DP 50%"/"Pelunasan 50%"/"50:50" memakai `getStageLabel` & `getSchemeLabel`: ringkasan kontrak, `PaymentPanel`, daftar kontrak, halaman pembayaran, dashboard | Tidak ada "50" yang tersisa kecuali data | DONE |
 | CR2-08 | Beranda: kartu skema & contoh hitungan (mis. Rp1.000.000, DP 30% → Rp300.000 + Rp700.000) dan FAQ nomor 4 | Teks akurat | DONE |
-| CR2-09 | Perbarui `testing.md` + jalankan skenario §7 di mock | Semua OK | TODO |
+| CR2-09 | Perbarui `testing.md` + jalankan skenario §7 di mock | Semua OK | DONE |
 | CR2-10 | Audit sisa referensi lama (§8) + quality gate | `grep` bersih; typecheck/lint/build lulus | TODO |
 | CR2-11 | Isi `docs/changelog.md`, `progress.md` §7, bagian *Hasil* di bawah; **berhenti** dan lapor | Terisi | TODO |
 
@@ -93,13 +93,13 @@ Error baru (422): `DP_PERCENT_INVALID` — "Persentase DP harus bilangan bulat a
 
 | ID | Skenario | Hasil |
 |---|---|---|
-| T-15a | DP 50% total Rp1.250.000 | DP Rp625.000, pelunasan Rp625.000 |
-| T-15b | DP 30% total Rp1.000.000 | DP Rp300.000, pelunasan Rp700.000; label "DP 30%" dan "Pelunasan 70%" |
-| T-15c | DP 33% total Rp1.000.001 (ganjil) | DP = floor → Rp330.000; pelunasan Rp670.001; jumlah = total |
-| T-15d | Input 0, 5, 9, 91, 95, 100, 12.5, kosong | Ditolak di form; request langsung ke mock/backend ditolak 422 `DP_PERCENT_INVALID` |
-| T-15e | Vendor melihat persentase di kontrak | Tampil dan tidak dapat diubah |
-| T-15f | Skema DP: vendor belum boleh mengirim pembaruan sebelum DP `confirmed` | Gerbang DP tetap bekerja untuk persentase mana pun |
-| T-14 | Skema `full_after_completion` | Tidak berubah; `dp_percent` null, tidak ada baris DP |
+| T-15a | DP 50% total Rp1.250.000 | OK (2026-11-25) — DP Rp625.000, pelunasan Rp625.000 |
+| T-15b | DP 30% total Rp1.000.000 | OK (2026-11-25) — DP Rp300.000, pelunasan Rp700.000; label "DP 30%" dan "Pelunasan 70%" |
+| T-15c | DP 33% total Rp1.000.001 (ganjil) | OK (2026-11-25) — DP = floor → Rp330.000; pelunasan Rp670.001; jumlah = total |
+| T-15d | Input 0, 5, 9, 91, 95, 100, 12.5, kosong | OK (2026-11-25) — Ditolak di form; request langsung ke mock/backend ditolak 422 `DP_PERCENT_INVALID` |
+| T-15e | Vendor melihat persentase di kontrak | OK (2026-11-25) — Tampil dan tidak dapat diubah |
+| T-15f | Skema DP: vendor belum boleh mengirim pembaruan sebelum DP `confirmed` | OK (2026-11-25) — Gerbang DP tetap bekerja untuk persentase mana pun |
+| T-14 | Skema `full_after_completion` | OK (2026-11-25) — Tidak berubah; `dp_percent` null, tidak ada baris DP |
 
 ## 8. Audit Sisa Referensi (jalankan di akhir)
 
