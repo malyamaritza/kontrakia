@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Modal } from '@/components/ui/Modal'
 import { Button } from '@/components/ui/Button'
 import { MoneyText } from '@/components/shared/MoneyText'
+import { estimateDp } from '@/lib/format'
 import { useAwardJob } from '@/features/contracts/hooks'
 import { toast } from 'sonner'
 import type { Bid, PaymentScheme } from '@/types/api'
@@ -36,8 +37,7 @@ export function AwardDialog({
   const isNotLowest =
     lowestBidAmount !== null && selectedBid.amount > lowestBidAmount
 
-  const dpEstimate = Math.floor(selectedBid.amount / 2)
-  const finalEstimate = selectedBid.amount - dpEstimate
+  const { dp: dpEstimate, final: finalEstimate } = estimateDp(selectedBid.amount)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()

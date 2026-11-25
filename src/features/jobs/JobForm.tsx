@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useForm, Controller } from 'react-hook-form'
+import { useForm, Controller, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { jobFormSchema, type JobFormData } from '@/features/jobs/schemas'
 import { getCategoryHint } from '@/features/jobs/categoryHints'
@@ -38,7 +38,6 @@ export function JobForm({
     register,
     control,
     handleSubmit,
-    watch,
     formState: { errors },
   } = useForm<JobFormData>({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -60,7 +59,8 @@ export function JobForm({
     },
   })
 
-  const selectedCategory = watch('category_id')
+  const selectedCategory = useWatch({ control, name: 'category_id' })
+  const paymentScheme = useWatch({ control, name: 'payment_scheme' })
   const categoryHint = getCategoryHint(selectedCategory)
 
   const onDraftClick = (data: JobFormData) => {
@@ -234,7 +234,7 @@ export function JobForm({
               <label
                 className={cn(
                   'flex items-start gap-3 p-4 rounded-field border cursor-pointer transition-colors',
-                  watch('payment_scheme') === 'full_after_completion'
+                  paymentScheme === 'full_after_completion'
                     ? 'border-brand-600 bg-brand-50/50'
                     : 'border-line bg-surface hover:bg-paper'
                 )}
@@ -256,7 +256,7 @@ export function JobForm({
               <label
                 className={cn(
                   'flex items-start gap-3 p-4 rounded-field border cursor-pointer transition-colors',
-                  watch('payment_scheme') === 'dp_50_50'
+                  paymentScheme === 'dp_50_50'
                     ? 'border-brand-600 bg-brand-50/50'
                     : 'border-line bg-surface hover:bg-paper'
                 )}
