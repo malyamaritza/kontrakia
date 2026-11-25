@@ -23,7 +23,7 @@ export const jobFormSchema = z
       .number({ message: 'Harga batas bawah wajib diisi.' })
       .min(1, 'Harga batas bawah harus lebih besar dari Rp0.'),
     ends_at: z.string().min(1, 'Batas waktu lelang wajib diisi.'),
-    payment_scheme: z.enum(['full_after_completion', 'dp_50_50'], {
+    payment_scheme: z.enum(['full_after_completion', 'dp_percentage'], {
       message: 'Skema pembayaran wajib dipilih.',
     }),
   })

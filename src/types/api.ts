@@ -20,7 +20,7 @@ export type ContractStatus =
   | 'completed'
   | 'closed'
   | 'cancelled'
-export type PaymentScheme = 'full_after_completion' | 'dp_50_50'
+export type PaymentScheme = 'full_after_completion' | 'dp_percentage' | 'dp_50_50'
 export type PaymentStage = 'full' | 'dp' | 'final'
 export type PaymentStatus =
   | 'not_due'
@@ -146,6 +146,7 @@ export interface Contract {
   selected_bid_id: number
   total_price: number
   payment_scheme: PaymentScheme
+  dp_percent?: number | null
   dp_amount: number | null
   final_amount: number
   start_date?: string | null
@@ -172,6 +173,7 @@ export interface Contract {
 export interface AwardBody {
   bid_id: number
   payment_scheme: PaymentScheme
+  dp_percent?: number
   skip_reason?: string
 }
 

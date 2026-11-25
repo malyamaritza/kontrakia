@@ -23,7 +23,7 @@ export interface CreateJobPayload {
   budget_max?: number | null
   price_floor: number
   ends_at: string
-  payment_scheme: 'full_after_completion' | 'dp_50_50'
+  payment_scheme: 'full_after_completion' | 'dp_percentage'
   reference_file?: File | null
 }
 

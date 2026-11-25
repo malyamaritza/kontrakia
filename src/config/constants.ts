@@ -47,11 +47,15 @@ export const PAYMENT_STATUS_LABEL: Record<string, string> = {
 
 export const PAYMENT_STAGE_LABEL: Record<string, string> = {
   full: 'Pelunasan 100%',
-  dp: 'DP 50%',
-  final: 'Pelunasan 50%',
+  dp: 'Uang Muka (DP)',
+  final: 'Pelunasan',
 }
 
 export const PAYMENT_SCHEME_LABEL: Record<string, string> = {
   full_after_completion: 'Pelunasan 100% setelah selesai',
-  dp_50_50: 'DP 50% + pelunasan 50%',
+  dp_percentage: 'Uang Muka (DP) + Pelunasan',
 }
+
+export const MIN_DP_PERCENT = 10
+export const MAX_DP_PERCENT = 90
+export const DEFAULT_DP_PERCENT = 50

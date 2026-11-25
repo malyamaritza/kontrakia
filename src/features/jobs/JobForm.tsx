@@ -55,7 +55,10 @@ export function JobForm({
       ends_at: initialJob?.ends_at
         ? new Date(initialJob.ends_at).toISOString().slice(0, 16)
         : '',
-      payment_scheme: initialJob?.payment_scheme || 'full_after_completion',
+      payment_scheme:
+        initialJob?.payment_scheme === 'dp_percentage' || (initialJob?.payment_scheme as string) === 'dp_50_50'
+          ? 'dp_percentage'
+          : 'full_after_completion',
     },
   })
 
@@ -256,21 +259,21 @@ export function JobForm({
               <label
                 className={cn(
                   'flex items-start gap-3 p-4 rounded-field border cursor-pointer transition-colors',
-                  paymentScheme === 'dp_50_50'
+                  paymentScheme === 'dp_percentage'
                     ? 'border-brand-600 bg-brand-50/50'
                     : 'border-line bg-surface hover:bg-paper'
                 )}
               >
                 <input
                   type="radio"
-                  value="dp_50_50"
+                  value="dp_percentage"
                   className="mt-1"
                   {...register('payment_scheme')}
                 />
                 <div>
-                  <h4 className="font-bold text-sm text-ink">DP 50% + Pelunasan 50%</h4>
+                  <h4 className="font-bold text-sm text-ink">Uang Muka (DP) + Pelunasan</h4>
                   <p className="text-xs text-ink-soft mt-0.5">
-                    DP 50% sebelum mulai dikerjakan, pelunasan 50% setelah hasil diterima.
+                    DP ditentukan saat memilih vendor, pelunasan sisanya setelah hasil diterima.
                   </p>
                 </div>
               </label>
