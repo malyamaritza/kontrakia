@@ -1,0 +1,117 @@
+# CR-02 — DP dengan Persentase Bebas
+
+- **Status:** TODO
+- **Dibuat:** 2026-11-25
+- **Branch:** `cr/02-dp-percentage` · **Tag rollback:** `pre-cr-02`
+- **Jenis:** perubahan aturan bisnis + kontrak API (berdampak ke backend)
+- **Menimpa spesifikasi awal:** dokumen §10.3 menyatakan persentase DP bebas *tidak didukung*. CR ini **sengaja mengubahnya**. Catat sebagai deviasi resmi di `progress.md` §5.
+
+## 1. Ringkasan Perubahan
+
+Skema DP tidak lagi tetap 50:50. **Pencari Jasa menentukan persentase DP** saat memilih vendor (di `AwardDialog`). Sisanya menjadi pelunasan.
+
+| Sebelum | Sesudah |
+|---|---|
+| `payment_scheme`: `full_after_completion` \| `dp_50_50` | `full_after_completion` \| `dp_percentage` |
+| DP selalu 50%, pelunasan 50% | DP = `dp_percent`%, pelunasan = `100 − dp_percent`% |
+| Tahap pembayaran: `dp`, `final` | **Tetap** `dp`, `final` (hanya dua tahap) |
+| Label "DP 50%" / "Pelunasan 50%" tetap | Label **dinamis** mengikuti persentase |
+
+**Tetap dilarang:** termin lebih dari dua tahap, retensi, cicilan, reimbursable, DP per milestone. Hanya satu DP + satu pelunasan.
+
+## 2. Keputusan (asumsi, boleh diubah sebelum dikerjakan)
+
+| # | Keputusan | Nilai |
+|---|---|---|
+| D1 | Rentang persentase | Bilangan **bulat** `MIN_DP_PERCENT = 10` sampai `MAX_DP_PERCENT = 90` (konstanta di `config/constants.ts`) |
+| D2 | Nilai awal di form | 50 |
+| D3 | Rumus | `dp_amount = floor(total_price × dp_percent / 100)`; `final_amount = total_price − dp_amount` (integer Rupiah, tanpa float) |
+| D4 | Siapa menentukan & kapan | Pencari Jasa, saat award. Tidak bisa diubah setelah kontrak dibuat (kontrak tidak diedit diam-diam) |
+| D5 | Vendor | Melihat persentase di detail kontrak lalu menyetujui atau tidak; tidak bisa mengubah |
+| D6 | Kode enum | Ganti `dp_50_50` → `dp_percentage`; tambah field `dp_percent` |
+| D7 | Persentase 0 atau 100 | Tidak diperbolehkan (0 = pakai `full_after_completion`) |
+
+## 3. Perubahan Kontrak API (`docs/api-contract.md`)
+
+```ts
+export type PaymentScheme = 'full_after_completion' | 'dp_percentage';
+
+interface Contract {
+  // ...
+  payment_scheme: PaymentScheme;
+  dp_percent: number | null;   // BARU: bilangan bulat; null untuk full_after_completion
+  dp_amount: number | null;
+  final_amount: number;
+}
+
+interface AwardBody {
+  bid_id: number;
+  payment_scheme: PaymentScheme;
+  dp_percent?: number;          // BARU: wajib jika payment_scheme = 'dp_percentage'
+  skip_reason?: string;
+}
+```
+
+Error baru (422): `DP_PERCENT_INVALID` — "Persentase DP harus bilangan bulat antara 10 dan 90." Kode ini ditambah ke peta error di `api-contract.md` §6.
+
+## 4. Dampak ke Backend (salin ke `docs/backend-sync.md` sebagai Q-21 s.d. Q-23)
+
+- **Q-21** Migrasi: `contracts.dp_percent` (smallint, nullable); rename nilai `dp_50_50` → `dp_percentage`; data lama diisi `dp_percent = 50`. Check constraint 10..90 saat skema `dp_percentage`, `NULL` saat `full_after_completion`.
+- **Q-22** Rumus & pembulatan harus identik dengan frontend (D3). Validasi di backend, bukan hanya di UI.
+- **Q-23** Catatan `payments` awal dibuat dengan nominal hasil rumus; `dp` + `final` selalu berjumlah tepat `total_price`.
+
+## 5. Dokumen yang Harus Diperbarui (docs-first, sebelum kode)
+
+| File | Bagian |
+|---|---|
+| `AGENTS.md` | §5 DILARANG: hapus "DP selain 50%", ganti "termin lebih dari dua tahap" |
+| `docs/prd.md` | §6 Dua skema pembayaran |
+| `docs/business-rules.md` | §2 label, §3 perhitungan (ganti `estimateDp` ke rumus D3), §4, §6.2–§6.3 |
+| `docs/api-contract.md` | §2 enum & tipe, §3.3 `AwardBody`, §6 kode error, §8 seed mock, §9 contoh |
+| `docs/pages-and-routes.md` | §3.8 `AwardDialog`, §3.11, §3.13 |
+| `docs/design.md` | §7.1 butir 7 (dua kartu skema), §7.3, §7.4, §9.4 FAQ nomor 4 |
+| `docs/testing.md` | T-15 diperbarui + skenario baru (§7 CR ini) |
+| `docs/backend-sync.md` | Q-04 menjadi DISEPAKATI (floor), tambah Q-21–Q-23 |
+
+## 6. Task (tracking)
+
+| ID | Tugas | Acceptance | Status |
+|---|---|---|---|
+| CR2-01 | **Analisis dampak**: `grep` semua pemakaian (lihat §8) dan tulis daftar file di bagian *Hasil Analisis Dampak* di bawah | Daftar lengkap, belum ada kode diubah | TODO |
+| CR2-02 | Perbarui semua dokumen di §5 | Dokumen konsisten satu sama lain | TODO |
+| CR2-03 | `types/api.ts`: enum, `dp_percent`, `AwardBody`; konstanta `MIN_DP_PERCENT`, `MAX_DP_PERCENT` | Typecheck lulus | TODO |
+| CR2-04 | Util murni `lib/payment.ts`: `calcDpAmounts(total, percent)`, `isValidDpPercent`, `getStageLabel(stage, contract)`, `getSchemeLabel(contract)`; hapus `estimateDp/estimateFinal` lama | Unit test lulus (total genap/ganjil, batas 10 & 90) | TODO |
+| CR2-05 | Mock: `award` menerima `dp_percent`, validasi 10–90 bulat (`DP_PERCENT_INVALID`), hitung `dp_amount`/`final_amount`, buat catatan `payments`; seed: ubah kontrak lama ke `dp_percentage` (50) + tambah satu kontrak 30% | Mock mengikuti kontrak baru | TODO |
+| CR2-06 | `AwardDialog`: kartu skema DP memuat input persentase (angka + simbol %, chip cepat 30 / 50 / 70), preview "perkiraan" DP dan pelunasan secara langsung, pesan validasi, error 422 dipetakan ke field | T-15 varian lolos | TODO |
+| CR2-07 | Ganti semua label statis "DP 50%"/"Pelunasan 50%"/"50:50" memakai `getStageLabel` & `getSchemeLabel`: ringkasan kontrak, `PaymentPanel`, daftar kontrak, halaman pembayaran, dashboard | Tidak ada "50" yang tersisa kecuali data | TODO |
+| CR2-08 | Beranda: kartu skema & contoh hitungan (mis. Rp1.000.000, DP 30% → Rp300.000 + Rp700.000) dan FAQ nomor 4 | Teks akurat | TODO |
+| CR2-09 | Perbarui `testing.md` + jalankan skenario §7 di mock | Semua OK | TODO |
+| CR2-10 | Audit sisa referensi lama (§8) + quality gate | `grep` bersih; typecheck/lint/build lulus | TODO |
+| CR2-11 | Isi `docs/changelog.md`, `progress.md` §7, bagian *Hasil* di bawah; **berhenti** dan lapor | Terisi | TODO |
+
+## 7. Skenario Uji Tambahan
+
+| ID | Skenario | Hasil |
+|---|---|---|
+| T-15a | DP 50% total Rp1.250.000 | DP Rp625.000, pelunasan Rp625.000 |
+| T-15b | DP 30% total Rp1.000.000 | DP Rp300.000, pelunasan Rp700.000; label "DP 30%" dan "Pelunasan 70%" |
+| T-15c | DP 33% total Rp1.000.001 (ganjil) | DP = floor → Rp330.000; pelunasan Rp670.001; jumlah = total |
+| T-15d | Input 0, 5, 9, 91, 95, 100, 12.5, kosong | Ditolak di form; request langsung ke mock/backend ditolak 422 `DP_PERCENT_INVALID` |
+| T-15e | Vendor melihat persentase di kontrak | Tampil dan tidak dapat diubah |
+| T-15f | Skema DP: vendor belum boleh mengirim pembaruan sebelum DP `confirmed` | Gerbang DP tetap bekerja untuk persentase mana pun |
+| T-14 | Skema `full_after_completion` | Tidak berubah; `dp_percent` null, tidak ada baris DP |
+
+## 8. Audit Sisa Referensi (jalankan di akhir)
+
+```bash
+grep -rniE "dp_50_50|50 ?[:/%] ?50|dp 50|pelunasan 50|estimateDp|estimateFinal" src docs AGENTS.md README.md
+```
+Setiap temuan harus: dihapus, diganti, atau dibenarkan (mis. contoh hitungan yang memang bernilai 50).
+
+## 9. Hasil Analisis Dampak (diisi agent di CR2-01)
+
+_Daftar file & fungsi yang terdampak: …_
+
+## 10. Catatan Pelaksanaan (diisi agent)
+
+_Keputusan tambahan, masalah, dan penyimpangan: …_

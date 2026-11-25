@@ -1,0 +1,70 @@
+# Changelog & Pelacakan Perubahan
+
+Mencatat perubahan **setelah Stage 10 selesai**. Setiap perubahan = satu **Change Request (CR)** di `docs/changes/CR-xx-*.md`. Agent wajib mengikuti aturan di bawah agar perubahan bisa dilacak, ditinjau, dan dibatalkan.
+
+## Aturan Pelacakan (berlaku untuk semua CR)
+
+1. **Satu CR = satu branch** `cr/NN-nama` dan satu tag rollback `pre-cr-NN` yang dibuat **sebelum** mengubah apa pun.
+2. **Docs-first:** analisis dampak → perbarui dokumen → baru ubah kode.
+3. **Satu task = satu commit**, awalan `crNN-XX:`; contoh `cr2-06: AwardDialog dengan input persentase DP`.
+4. Tiap task selesai: quality gate (`typecheck`, `lint`, `build`), lalu ubah status di file CR **dan** di `progress.md` §7.
+5. Perubahan yang menyentuh API: tambahkan Q-xx di `backend-sync.md`, ubah `api-contract.md`, `types/api.ts`, dan mock dalam commit yang sama.
+6. Akhir CR: audit `grep` sisa referensi lama, isi bagian *Hasil* di file CR, tambah entri di changelog ini, lalu **berhenti** dan lapor.
+7. Jangan mengerjakan CR lain atau fitur baru di branch yang sama.
+
+## Tambahan untuk `progress.md`
+
+Tambahkan bagian berikut (agent membuatnya saat CR pertama dimulai):
+
+```markdown
+## 7. Change Requests
+
+| CR | Judul | Status | Branch | Task selesai | Tanggal selesai |
+|---|---|---|---|---|---|
+| CR-01 | Rebrand Kontarkia + logo | TODO | cr/01-rebrand-kontarkia | 0/8 | |
+| CR-02 | DP persentase bebas | TODO | cr/02-dp-percentage | 0/11 | |
+| CR-03 | Vendor melihat penawar lain | TODO | cr/03-vendor-sees-bidders | 0/8 | |
+| CR-04 | Landing page interaktif & beranimasi | TODO | cr/04-landing-interactive | 0/16 | |
+| CR-05 | Identitas peran, urgensi, badge notifikasi | TODO | cr/05-role-identity-priority-badges | 0/11 | |
+| CR-06 | Validasi ketik (terima vendor/kontrak) | TODO | cr/06-typed-confirmation | 0/8 | |
+```
+
+## Urutan Pengerjaan & Ketergantungan
+
+Satu CR per sesi. Gabungkan (merge) ke branch utama sebelum memulai CR berikutnya.
+
+| Urutan | CR | Alasan |
+|---|---|---|
+| 1 | CR-02 DP persentase | Mengubah aturan & kontrak inti; dipakai CR-04 (slider) dan CR-06 (ringkasan dialog) |
+| 2 | CR-03 Penawar lain | Mandiri; endpoint baru untuk backend |
+| 3 | CR-06 Validasi ketik | Memakai `AwardDialog` hasil CR-02 |
+| 4 | CR-01 Rebrand + logo | Logo disiapkan paralel; tahap awal tidak menunggu logo |
+| 5 | CR-05 Identitas peran, urgensi, badge | Menyentuh dashboard & navigasi; menyediakan warna peran untuk CR-04 |
+| 6 | CR-04 Landing interaktif | Terakhir: butuh nama/logo (CR-01), slider DP (CR-02), warna peran (CR-05), aset gambar |
+
+**Skill desain:** salin `.claude/skills/design-craft/` ke root proyek sebelum CR-04/05 (dan berlaku untuk semua pekerjaan visual). Untuk agent selain Claude Code, minta agent membaca `.claude/skills/design-craft/SKILL.md` secara eksplisit; CR-04 menambahkan aturan ini ke `AGENTS.md`.
+
+**Catatan backend:** CR-02 (Q-21–23), CR-03 (Q-24–26), CR-05 (Q-27–29), CR-04 (Q-30) menambah usulan perubahan API. Kirim daftarnya ke tim backend sebelum CR bersangkutan dikerjakan.
+
+## Format Entri Changelog
+
+```markdown
+## [CR-xx] Judul — YYYY-MM-DD
+**Jenis:** fitur | perubahan aturan | tampilan | perbaikan
+**Ringkasan:** satu–dua kalimat.
+**Perubahan:**
+- Ditambah: …
+- Diubah: …
+- Dihapus: …
+**Dampak API/backend:** tidak ada | Q-xx
+**Dokumen yang diperbarui:** …
+**Commit:** <hash awal>..<hash akhir>
+**Verifikasi:** skenario uji yang dijalankan + hasil
+**Rollback:** `git revert` rentang commit atau `git reset --hard pre-cr-xx`
+```
+
+---
+
+## Riwayat
+
+_(Belum ada entri. Agent menambahkan entri terbaru di paling atas.)_
