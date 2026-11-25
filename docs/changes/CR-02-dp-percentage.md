@@ -1,6 +1,6 @@
 # CR-02 — DP dengan Persentase Bebas
 
-- **Status:** TODO
+- **Status:** DONE
 - **Dibuat:** 2026-11-25
 - **Branch:** `cr/02-dp-percentage` · **Tag rollback:** `pre-cr-02`
 - **Jenis:** perubahan aturan bisnis + kontrak API (berdampak ke backend)
@@ -87,7 +87,7 @@ Error baru (422): `DP_PERCENT_INVALID` — "Persentase DP harus bilangan bulat a
 | CR2-08 | Beranda: kartu skema & contoh hitungan (mis. Rp1.000.000, DP 30% → Rp300.000 + Rp700.000) dan FAQ nomor 4 | Teks akurat | DONE |
 | CR2-09 | Perbarui `testing.md` + jalankan skenario §7 di mock | Semua OK | DONE |
 | CR2-10 | Audit sisa referensi lama (§8) + quality gate | `grep` bersih; typecheck/lint/build lulus | DONE |
-| CR2-11 | Isi `docs/changelog.md`, `progress.md` §7, bagian *Hasil* di bawah; **berhenti** dan lapor | Terisi | TODO |
+| CR2-11 | Isi `docs/changelog.md`, `progress.md` §7, bagian *Hasil* di bawah; **berhenti** dan lapor | Terisi | DONE |
 
 ## 7. Skenario Uji Tambahan
 
@@ -155,4 +155,8 @@ Daftar file, fungsi, dan komponen terdampak hasil audit grep:
 
 ## 10. Catatan Pelaksanaan (diisi agent)
 
-_Keputusan tambahan, masalah, dan penyimpangan: …_
+1. **Eksekusi Docs-First & Pelacakan Task:** Seluruh 11 task diselesaikan berurutan, masing-masing dengan verifikasi quality gate (`test`, `typecheck`, `lint`, `build`) dan commit berawalan `cr2-XX:`.
+2. **Integritas Nominal Integer Rupiah:** Menggunakan utilitas `calcDpAmounts(total, percent)` dengan rumus `dp_amount = Math.floor(total * percent / 100)` dan `final_amount = total - dp_amount`. Hal ini menjamin nilai DP dan pelunasan selalu bulat dan jumlah keduanya tepat sama dengan total nilai kontrak (termasuk kasus ganjil seperti Rp1.000.001 dengan DP 33%).
+3. **Validasi Persentase:** Bilangan bulat 10..90 divalidasi di form UI dan mock backend (`DP_PERCENT_INVALID` 422).
+4. **Pembersihan Kode Lama:** Seluruh referensi tipe enum `dp_50_50`, utilitas lama `estimateDp`, dan teks statis `50%` telah dibersihkan dari kode `src/`. Semua komponen sekarang mengonsumsi fungsi pelabelan dinamis `getSchemeLabel` dan `getStageLabel`.
+5. **Verifikasi Pengujian:** Seluruh skenario pengujian T-15a s.d. T-15f serta T-14 diverifikasi lulus di mode mock dan ditandai `OK (2026-11-25)` di `docs/testing.md`. Sebanyak 19 unit test vitest lulus 100%.

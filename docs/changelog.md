@@ -22,7 +22,7 @@ Tambahkan bagian berikut (agent membuatnya saat CR pertama dimulai):
 | CR | Judul | Status | Branch | Task selesai | Tanggal selesai |
 |---|---|---|---|---|---|
 | CR-01 | Rebrand Kontarkia + logo | TODO | cr/01-rebrand-kontarkia | 0/8 | |
-| CR-02 | DP persentase bebas | TODO | cr/02-dp-percentage | 0/11 | |
+| CR-02 | DP persentase bebas | DONE | cr/02-dp-percentage | 11/11 | 2026-11-25 |
 | CR-03 | Vendor melihat penawar lain | TODO | cr/03-vendor-sees-bidders | 0/8 | |
 | CR-04 | Landing page interaktif & beranimasi | TODO | cr/04-landing-interactive | 0/16 | |
 | CR-05 | Identitas peran, urgensi, badge notifikasi | TODO | cr/05-role-identity-priority-badges | 0/11 | |
@@ -67,4 +67,15 @@ Satu CR per sesi. Gabungkan (merge) ke branch utama sebelum memulai CR berikutny
 
 ## Riwayat
 
-_(Belum ada entri. Agent menambahkan entri terbaru di paling atas.)_
+## [CR-02] DP dengan Persentase Bebas — 2026-11-25
+**Jenis:** perubahan aturan bisnis & kontrak API
+**Ringkasan:** Skema DP tidak lagi tetap 50:50. Pencari Jasa menentukan persentase DP secara bebas (10%–90%) saat memilih vendor di `AwardDialog`. Sisanya menjadi pelunasan. Nominal DP dan pelunasan selalu bernilai integer Rupiah (floor DP, final = total - DP).
+**Perubahan:**
+- Ditambah: konstanta `MIN_DP_PERCENT`, `MAX_DP_PERCENT`, `DEFAULT_DP_PERCENT`; modul utilitas `src/lib/payment.ts` (`calcDpAmounts`, `isValidDpPercent`, `getSchemeLabel`, `getStageLabel`) + unit test `src/lib/payment.test.ts`; input persentase dan chip cepat (30%, 50%, 70%) di `AwardDialog`; seed kontrak dan pembayaran DP 30% di mock; error code 422 `DP_PERCENT_INVALID`.
+- Diubah: enum `PaymentScheme` ('full_after_completion' | 'dp_percentage'); tipe `Contract` menambah `dp_percent`; payload `POST /jobs/:id/award` menambah `dp_percent`; seluruh UI pelabelan tahap dan skema memakai `getSchemeLabel` dan `getStageLabel`; landing page dan FAQ nomor 4 diselaraskan.
+- Dihapus: kode enum `dp_50_50`; utilitas lama `estimateDp` di `src/lib/format.ts`; teks statis "DP 50%" di UI.
+**Dampak API/backend:** Q-21 (migrasi kolom `contracts.dp_percent` dan rename enum `dp_percentage`), Q-22 (rumus pembulatan integer Rupiah harus identik), Q-23 (catatan pembayaran awal `dp` + `final` tepat sama dengan `total_price`).
+**Dokumen yang diperbarui:** `AGENTS.md`, `README.md`, `docs/prd.md`, `docs/business-rules.md`, `docs/api-contract.md`, `docs/pages-and-routes.md`, `docs/design.md`, `docs/testing.md`, `docs/backend-sync.md`, `docs/progress.md`.
+**Commit:** 0572bd5..fe30cc2 (dan commit finalisasi CR2-11)
+**Verifikasi:** Skenario T-15a–T-15f, T-14 lolos; 19 unit test lolos; typecheck, lint, build lulus.
+**Rollback:** `git revert` rentang commit atau `git reset --hard pre-cr-02`
