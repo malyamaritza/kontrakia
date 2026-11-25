@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { Modal } from '@/components/ui/Modal'
 import { Button } from '@/components/ui/Button'
 import { MoneyText } from '@/components/shared/MoneyText'
-import { calcDpAmounts } from '@/lib/payment'
+import { calcDpAmounts, isValidDpPercent } from '@/lib/payment'
+import { MIN_DP_PERCENT, MAX_DP_PERCENT, DEFAULT_DP_PERCENT } from '@/config/constants'
 import { useAwardJob } from '@/features/contracts/hooks'
 import { toast } from 'sonner'
 import type { Bid, PaymentScheme } from '@/types/api'
@@ -28,7 +29,9 @@ export function AwardDialog({
   const awardMutation = useAwardJob()
   const reasonId = useId()
 
-  const [paymentScheme, setPaymentScheme] = useState<PaymentScheme>('dp_50_50')
+  const [paymentScheme, setPaymentScheme] = useState<PaymentScheme>('dp_percentage')
+  const [dpPercent, setDpPercent] = useState<number | string>(DEFAULT_DP_PERCENT)
+  const [dpPercentError, setDpPercentError] = useState<string | null>(null)
   const [skipReason, setSkipReason] = useState('')
   const [reasonError, setReasonError] = useState<string | null>(null)
 
@@ -37,7 +40,11 @@ export function AwardDialog({
   const isNotLowest =
     lowestBidAmount !== null && selectedBid.amount > lowestBidAmount
 
-  const { dpAmount: dpEstimate, finalAmount: finalEstimate } = calcDpAmounts(selectedBid.amount, 50)
+  const numericDpPercent = Number(dpPercent)
+  const hasValidPercent = isValidDpPercent(numericDpPercent)
+  const { dpAmount: dpEstimate, finalAmount: finalEstimate } = hasValidPercent
+    ? calcDpAmounts(selectedBid.amount, numericDpPercent)
+    : { dpAmount: 0, finalAmount: 0 }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -46,8 +53,15 @@ export function AwardDialog({
       setReasonError('Alasan memilih bukan penawaran terendah wajib diisi minimal 10 karakter.')
       return
     }
-
     setReasonError(null)
+
+    if (paymentScheme === 'dp_percentage') {
+      if (!isValidDpPercent(numericDpPercent)) {
+        setDpPercentError('Persentase DP harus bilangan bulat antara 10 dan 90.')
+        return
+      }
+    }
+    setDpPercentError(null)
 
     try {
       const contract = await awardMutation.mutateAsync({
@@ -55,6 +69,7 @@ export function AwardDialog({
         body: {
           bid_id: selectedBid.id,
           payment_scheme: paymentScheme,
+          dp_percent: paymentScheme === 'dp_percentage' ? numericDpPercent : undefined,
           skip_reason: isNotLowest ? skipReason.trim() : undefined,
         },
       })
@@ -63,9 +78,25 @@ export function AwardDialog({
       onClose()
       navigate(`/requester/contracts/${contract.id}`)
     } catch (err: unknown) {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-        'Gagal memilih pemenang lelang.'
+      const data = (
+        err as {
+          response?: {
+            data?: {
+              message?: string
+              error_code?: string
+              errors?: Record<string, string[]>
+            }
+          }
+        }
+      )?.response?.data
+
+      if (data?.errors?.dp_percent?.[0]) {
+        setDpPercentError(data.errors.dp_percent[0])
+      } else if (data?.error_code === 'DP_PERCENT_INVALID') {
+        setDpPercentError(data.message || 'Persentase DP harus bilangan bulat antara 10 dan 90.')
+      }
+
+      const msg = data?.message || 'Gagal memilih pemenang lelang.'
       toast.error(msg)
     }
   }
@@ -163,36 +194,95 @@ export function AwardDialog({
             Pilih Skema Pembayaran
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {/* Opsi DP 50% + 50% */}
+            {/* Opsi DP Persentase Bebas */}
             <div
-              onClick={() => setPaymentScheme('dp_50_50')}
+              onClick={() => setPaymentScheme('dp_percentage')}
               className={`p-4 rounded-card border-2 cursor-pointer transition-all ${
-                paymentScheme === 'dp_50_50'
+                paymentScheme === 'dp_percentage'
                   ? 'border-brand-600 bg-brand-50/40'
                   : 'border-line hover:border-line-strong bg-paper'
               }`}
             >
               <div className="flex items-center justify-between mb-1.5">
-                <span className="font-bold text-sm text-ink">Uang Muka 50% + 50%</span>
-                {paymentScheme === 'dp_50_50' && (
+                <span className="font-bold text-sm text-ink">Uang Muka (DP) & Pelunasan</span>
+                {paymentScheme === 'dp_percentage' && (
                   <CheckCircle className="w-4 h-4 text-brand-600" />
                 )}
               </div>
               <p className="text-xs text-ink-soft mb-3">
-                Pembayaran dua tahap: DP 50% di awal dan pelunasan 50% setelah pekerjaan selesai &
+                Pembayaran dua tahap: DP di awal dan pelunasan setelah pekerjaan selesai &
                 disetujui.
               </p>
+
+              {paymentScheme === 'dp_percentage' && (
+                <div className="mb-3 pt-3 border-t border-line space-y-2" onClick={(e) => e.stopPropagation()}>
+                  <label className="block text-xs font-semibold text-ink">
+                    Tentukan Persentase DP ({MIN_DP_PERCENT}% – {MAX_DP_PERCENT}%):
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <div className="relative flex-1">
+                      <input
+                        type="number"
+                        min={MIN_DP_PERCENT}
+                        max={MAX_DP_PERCENT}
+                        step={1}
+                        value={dpPercent}
+                        onChange={(e) => {
+                          setDpPercent(e.target.value)
+                          setDpPercentError(null)
+                        }}
+                        className={`w-full text-xs p-2 pr-7 rounded-field border bg-paper text-ink font-mono focus:outline-none focus:ring-2 ${
+                          dpPercentError
+                            ? 'border-danger-fg focus:ring-danger-fg/20'
+                            : 'border-line focus:ring-brand-500/30'
+                        }`}
+                        placeholder="50"
+                      />
+                      <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-ink-soft">
+                        %
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {[30, 50, 70].map((quickVal) => (
+                        <button
+                          key={quickVal}
+                          type="button"
+                          onClick={() => {
+                            setDpPercent(quickVal)
+                            setDpPercentError(null)
+                          }}
+                          className={`px-2.5 py-1 text-xs font-semibold rounded-full border transition-colors ${
+                            Number(dpPercent) === quickVal
+                              ? 'bg-brand-600 text-white border-brand-600'
+                              : 'bg-paper text-ink-soft border-line hover:border-line-strong hover:text-ink'
+                          }`}
+                        >
+                          {quickVal}%
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  {dpPercentError && (
+                    <p className="text-xs text-danger-fg font-medium">{dpPercentError}</p>
+                  )}
+                </div>
+              )}
+
               <div className="pt-2 border-t border-line text-xs space-y-1">
                 <div className="flex justify-between text-ink-soft">
-                  <span>Perkiraan DP 50%:</span>
+                  <span>
+                    Perkiraan DP {hasValidPercent ? `(${numericDpPercent}%)` : ''}:
+                  </span>
                   <span className="font-mono font-semibold text-ink">
-                    <MoneyText amount={dpEstimate} />
+                    {hasValidPercent ? <MoneyText amount={dpEstimate} /> : '-'}
                   </span>
                 </div>
                 <div className="flex justify-between text-ink-soft">
-                  <span>Perkiraan Pelunasan:</span>
+                  <span>
+                    Perkiraan Pelunasan {hasValidPercent ? `(${100 - numericDpPercent}%)` : ''}:
+                  </span>
                   <span className="font-mono font-semibold text-ink">
-                    <MoneyText amount={finalEstimate} />
+                    {hasValidPercent ? <MoneyText amount={finalEstimate} /> : '-'}
                   </span>
                 </div>
               </div>
