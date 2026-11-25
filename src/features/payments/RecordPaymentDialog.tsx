@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button'
 import { MoneyText } from '@/components/shared/MoneyText'
 import { FileUpload } from '@/components/shared/FileUpload'
 import { useRecordPayment } from '@/features/payments/hooks'
+import { getStageLabel } from '@/lib/payment'
 import { toast } from 'sonner'
 import type { Payment } from '@/types/api'
 import { ShieldCheck, Send } from 'lucide-react'
@@ -13,6 +14,7 @@ interface RecordPaymentDialogProps {
   onClose: () => void
   contractId: number
   payment: Payment | null
+  dpPercent?: number | null
   onSuccess?: () => void
 }
 
@@ -21,6 +23,7 @@ export function RecordPaymentDialog({
   onClose,
   contractId,
   payment,
+  dpPercent,
   onSuccess,
 }: RecordPaymentDialogProps) {
   const recordMutation = useRecordPayment()
@@ -41,9 +44,9 @@ export function RecordPaymentDialog({
 
   const stageLabel =
     payment.stage === 'dp'
-      ? 'Tahap 1: Uang Muka (DP 50%)'
+      ? `Tahap 1: Uang Muka (${getStageLabel('dp', dpPercent)})`
       : payment.stage === 'final'
-      ? 'Tahap 2: Pelunasan Akhir (50%)'
+      ? `Tahap 2: Pelunasan Akhir (${getStageLabel('final', dpPercent)})`
       : 'Pelunasan Penuh (100%)'
 
   const handleSubmit = async (e: React.FormEvent) => {

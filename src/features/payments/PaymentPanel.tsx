@@ -10,6 +10,7 @@ import { ReasonDialog } from '@/components/shared/ReasonDialog'
 import { RecordPaymentDialog } from '@/features/payments/RecordPaymentDialog'
 import { useContractPayments, useConfirmPayment, useRejectPayment } from '@/features/payments/hooks'
 import { getPaymentActions } from '@/features/contracts/permissions'
+import { getStageLabel } from '@/lib/payment'
 import { toast } from 'sonner'
 import type { Contract, Payment, Role } from '@/types/api'
 import { CreditCard, ShieldCheck, Check, X, Send, AlertTriangle, RotateCcw } from 'lucide-react'
@@ -94,7 +95,7 @@ export function PaymentPanel({
       {isLoading ? (
         <div className="space-y-3 py-4">
           <div className="h-16 bg-paper-sunken animate-pulse rounded-card" />
-          {contract.payment_scheme === 'dp_50_50' && (
+          {contract.payment_scheme !== 'full_after_completion' && (
             <div className="h-16 bg-paper-sunken animate-pulse rounded-card" />
           )}
         </div>
@@ -104,9 +105,9 @@ export function PaymentPanel({
             const actions = getPaymentActions(p, role)
             const stageTitle =
               p.stage === 'dp'
-                ? 'Tahap 1: Uang Muka (DP 50%)'
+                ? `Tahap 1: Uang Muka (${getStageLabel('dp', contract)})`
                 : p.stage === 'final'
-                ? 'Tahap 2: Pelunasan Akhir (50%)'
+                ? `Tahap 2: Pelunasan Akhir (${getStageLabel('final', contract)})`
                 : 'Pelunasan Penuh (100%)'
 
             const stageTiming =
@@ -250,6 +251,7 @@ export function PaymentPanel({
         onClose={() => setRecordDialogPayment(null)}
         contractId={contract.id}
         payment={recordDialogPayment}
+        dpPercent={contract.dp_percent}
         onSuccess={() => {
           refetch()
           onRefetchContract?.()

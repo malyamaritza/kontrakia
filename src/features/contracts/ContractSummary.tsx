@@ -2,6 +2,7 @@ import { Card } from '@/components/ui/Card'
 import { MoneyText } from '@/components/shared/MoneyText'
 import { DateText } from '@/components/shared/DateText'
 import { Badge } from '@/components/ui/Badge'
+import { getSchemeLabel, getStageLabel } from '@/lib/payment'
 import type { Contract } from '@/types/api'
 import { Building2, User, Phone, MapPin, Calendar, FileText, Banknote } from 'lucide-react'
 
@@ -187,9 +188,7 @@ export function ContractSummary({ contract }: ContractSummaryProps) {
               Skema Pembayaran
             </span>
             <span className="font-semibold text-sm text-ink block mt-1">
-              {contract.payment_scheme === 'dp_50_50'
-                ? 'Uang Muka 50% + Pelunasan 50%'
-                : 'Pelunasan Penuh 100%'}
+              {getSchemeLabel(contract)}
             </span>
           </div>
 
@@ -197,16 +196,16 @@ export function ContractSummary({ contract }: ContractSummaryProps) {
             <span className="text-2xs font-bold uppercase tracking-wider text-ink-soft block">
               Rincian Tahapan
             </span>
-            {contract.payment_scheme === 'dp_50_50' ? (
+            {contract.payment_scheme !== 'full_after_completion' ? (
               <>
                 <div className="flex justify-between text-ink-soft">
-                  <span>DP 50%:</span>
+                  <span>{getStageLabel('dp', contract)}:</span>
                   <span className="font-mono font-semibold text-ink">
                     <MoneyText amount={contract.dp_amount} />
                   </span>
                 </div>
                 <div className="flex justify-between text-ink-soft">
-                  <span>Pelunasan:</span>
+                  <span>{getStageLabel('final', contract)}:</span>
                   <span className="font-mono font-semibold text-ink">
                     <MoneyText amount={contract.final_amount} />
                   </span>

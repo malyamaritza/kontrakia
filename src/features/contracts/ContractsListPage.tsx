@@ -11,6 +11,7 @@ import { Pagination } from '@/components/ui/Pagination'
 import { EmptyState, ErrorState } from '@/components/shared/StateComponents'
 import { Spinner } from '@/components/ui/Spinner'
 import { Button } from '@/components/ui/Button'
+import { getSchemeLabel } from '@/lib/payment'
 import type { Role } from '@/types/api'
 import { FileSignature, ArrowRight, ShieldCheck } from 'lucide-react'
 
@@ -155,9 +156,7 @@ export function ContractsListPage({ role }: ContractsListPageProps) {
                             Skema Pembayaran
                           </span>
                           <span className="font-medium text-ink">
-                            {contract.payment_scheme === 'dp_50_50'
-                              ? 'DP 50% + 50%'
-                              : 'Pelunasan 100%'}
+                            {getSchemeLabel(contract)}
                           </span>
                         </div>
                       </div>

@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Spinner } from '@/components/ui/Spinner'
 import { EmptyState, ErrorState } from '@/components/shared/StateComponents'
+import { getSchemeLabel, getStageLabel } from '@/lib/payment'
 import type { Role } from '@/types/api'
 import { CreditCard, ArrowRight, ShieldCheck, Banknote, CheckCircle2 } from 'lucide-react'
 
@@ -118,9 +119,9 @@ export function PaymentsSummaryPage({ role }: PaymentsSummaryPageProps) {
               let nextStageLabel = 'Semua Lunas'
               if (!isSettled) {
                 if (summary?.next_payment_stage === 'dp') {
-                  nextStageLabel = 'Menunggu Uang Muka (DP 50%)'
+                  nextStageLabel = `Menunggu Uang Muka (${getStageLabel('dp', contract)})`
                 } else if (summary?.next_payment_stage === 'final') {
-                  nextStageLabel = 'Menunggu Pelunasan Akhir'
+                  nextStageLabel = `Menunggu Pelunasan Akhir (${getStageLabel('final', contract)})`
                 } else if (summary?.next_payment_stage === 'full') {
                   nextStageLabel = 'Menunggu Pelunasan Penuh'
                 } else {
@@ -141,9 +142,7 @@ export function PaymentsSummaryPage({ role }: PaymentsSummaryPageProps) {
                         </span>
                         <StatusBadge status={contract.status} domain="contract" />
                         <span className="text-2xs font-semibold px-2 py-0.5 rounded bg-brand-50 text-brand-700">
-                          {contract.payment_scheme === 'dp_50_50'
-                            ? 'Skema DP 50% + 50%'
-                            : 'Pelunasan 100%'}
+                          {getSchemeLabel(contract)}
                         </span>
                       </div>
 

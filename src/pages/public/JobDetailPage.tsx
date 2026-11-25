@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button'
 import { Spinner } from '@/components/ui/Spinner'
 import { NotFoundState } from '@/components/shared/StateComponents'
 import { BidPanel } from '@/features/bids/BidPanel'
+import { getSchemeLabel } from '@/lib/payment'
 import { ArrowLeft, MapPin, Calendar, Tag, ShieldCheck, User } from 'lucide-react'
 
 export function JobDetailPage() {
@@ -124,7 +125,7 @@ export function JobDetailPage() {
               <div>
                 <span className="text-xs font-semibold text-ink-soft">Skema Pembayaran</span>
                 <p className="font-semibold text-ink">
-                  {job.payment_scheme === 'dp_50_50' ? 'DP 50% + Pelunasan 50%' : 'Pelunasan 100% setelah selesai'}
+                  {getSchemeLabel(job)}
                 </p>
               </div>
             </div>

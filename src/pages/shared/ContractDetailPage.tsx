@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useContract, useAcceptCompletion, useRequestRevision } from '@/features/contracts/hooks'
 import { getContractActions } from '@/features/contracts/permissions'
+import { getStageLabel } from '@/lib/payment'
 import { useMe } from '@/features/auth/hooks'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { StatusBadge } from '@/components/shared/StatusBadge'
@@ -229,7 +230,7 @@ export function ContractDetailPage() {
             <div>
               <p className="font-bold">Menunggu DP Dikonfirmasi Sebelum Bekerja</p>
               <p className="mt-0.5 leading-relaxed">
-                Kontrak ini menggunakan skema Uang Muka (DP 50%). Anda baru dapat memulai pengerjaan
+                Kontrak ini menggunakan skema Uang Muka ({getStageLabel('dp', contract)}). Anda baru dapat memulai pengerjaan
                 dan mengirimkan pembaruan setelah Pencari Jasa mencatat pembayaran DP serta Anda
                 mengonfirmasi penerimaan dananya.
               </p>

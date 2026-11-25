@@ -14,6 +14,7 @@ import { Spinner } from '@/components/ui/Spinner'
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
 import { ReasonDialog } from '@/components/shared/ReasonDialog'
 import { NotFoundState } from '@/components/shared/StateComponents'
+import { getSchemeLabel } from '@/lib/payment'
 import { toast } from 'sonner'
 import { ArrowLeft, Edit, Send, XCircle, FileText, CheckCircle2, ArrowRight, PlusCircle } from 'lucide-react'
 
@@ -208,7 +209,7 @@ export function RequesterJobDetailPage() {
               <div>
                 <span className="text-xs font-semibold text-ink-soft">Skema Pembayaran</span>
                 <p className="font-semibold text-ink">
-                  {job.payment_scheme === 'dp_50_50' ? 'DP 50% + 50%' : 'Pelunasan 100%'}
+                  {getSchemeLabel(job)}
                 </p>
               </div>
             </div>

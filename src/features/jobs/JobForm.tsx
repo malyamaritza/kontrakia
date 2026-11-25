@@ -56,7 +56,7 @@ export function JobForm({
         ? new Date(initialJob.ends_at).toISOString().slice(0, 16)
         : '',
       payment_scheme:
-        initialJob?.payment_scheme === 'dp_percentage' || (initialJob?.payment_scheme as string) === 'dp_50_50'
+        initialJob?.payment_scheme === 'dp_percentage'
           ? 'dp_percentage'
           : 'full_after_completion',
     },
