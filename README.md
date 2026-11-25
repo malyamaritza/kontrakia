@@ -13,7 +13,7 @@
 - **Aturan Penawaran (*Bidding*):** Setiap penawaran vendor harus bernilai positif, berada di atas batas bawah (*price floor*), dan **wajib lebih rendah** dari penawaran terendah saat ini.
 - **Dua Skema Pembayaran:**
   1. *Pelunasan Penuh (100%)*: Pembayaran dilakukan satu kali setelah seluruh pekerjaan selesai dan disetujui.
-  2. *Uang Muka 50% + Pelunasan 50%*: DP 50% dibayarkan di awal sebelum vendor memulai pekerjaan, dan pelunasan 50% dibayarkan setelah hasil kerja disetujui.
+  2. *Uang Muka (DP) & Pelunasan*: Persentase DP bebas ditentukan Pencari Jasa (10% hingga 90%) dan dibayarkan di awal sebelum vendor memulai pekerjaan. Sisa pelunasan dibayarkan setelah hasil kerja disetujui.
 - **Pembayaran Manual (Tanpa Payment Gateway):** Transfer dilakukan langsung antar-pihak di luar aplikasi. Aplikasi berfungsi sebagai pencatat transaksi, tempat mengunggah bukti transfer, dan sarana konfirmasi manual oleh vendor.
 - **Otentikasi Aman:** Menggunakan session cookie (Laravel Sanctum compliant) tanpa menyimpan token sensitif di `localStorage`/`sessionStorage`.
 
@@ -100,7 +100,7 @@ Ikuti alur berikut untuk demonstrasi lengkap dari awal hingga akhir kontrak sele
 4. **Evaluasi Penawaran & Pemilihan Pemenang (Menit 4):**
    - Kembali ke jendela Pencari Jasa, buka detail lelang pekerjaan yang berstatus selesai/telah ada penawaran (atau gunakan data seed contoh yang telah berakhir).
    - Klik **Pilih Sebagai Pemenang** pada vendor terpilih.
-   - Pilih skema pembayaran: **Uang Muka 50% + Pelunasan 50%**.
+   - Pilih skema pembayaran: **Uang Muka (DP) & Pelunasan** (misal tentukan DP 30% atau 50%).
    - Konfirmasi pemilihan → kontrak otomatis dibuat dengan status `awaiting_approval`.
 5. **Persetujuan Kontrak, Pelaksanaan & Pembayaran Manual (Menit 5):**
    - Kedua pihak menyetujui kontrak via tombol **Setujui Kontrak Ini** → status berubah menjadi `active`.
@@ -108,7 +108,7 @@ Ikuti alur berikut untuk demonstrasi lengkap dari awal hingga akhir kontrak sele
    - Vendor memeriksa bukti transfer dan menekan **Konfirmasi Diterima**.
    - Vendor mengirimkan hasil pekerjaan melalui formulir serah terima hasil.
    - Pencari Jasa meninjau berkas hasil kerja lalu menekan **Terima Hasil Pekerjaan**.
-   - Pencari Jasa mencatat pembayaran Pelunasan (50% sisa) → Vendor mengonfirmasi penerimaan dana.
+   - Pencari Jasa mencatat pembayaran Pelunasan sisa → Vendor mengonfirmasi penerimaan dana.
    - Kontrak otomatis berubah status menjadi `closed` (Tuntas Lunas) dan riwayat dapat dicetak via tombol **Cetak Ringkasan**.
 
 ---

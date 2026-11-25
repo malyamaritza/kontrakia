@@ -146,7 +146,7 @@ export function HomePage() {
             <CreditCard className="w-6 h-6 text-blue-600" />
             <h4 className="font-bold text-base text-ink">Bingung status pembayaran</h4>
             <p className="text-xs text-ink-soft leading-relaxed">
-              Ragu kapan harus transfer DP 50%, kapan melunasi, dan tidak ada pencatatan bukti yang rapi.
+              Ragu kapan harus transfer DP, kapan melunasi, dan tidak ada pencatatan bukti yang rapi.
             </p>
           </Card>
         </div>
@@ -272,13 +272,13 @@ export function HomePage() {
             <div className="w-10 h-10 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center">
               <CreditCard className="w-5 h-5" />
             </div>
-            <h3 className="font-display font-bold text-xl text-ink">DP 50% + Pelunasan 50%</h3>
+            <h3 className="font-display font-bold text-xl text-ink">Uang Muka (DP) + Pelunasan</h3>
             <p className="text-xs text-ink-soft leading-relaxed">
-              Pembayaran uang muka (DP) 50% sebelum pengerjaan dimulai, lalu sisa pelunasan 50% setelah hasil diterima.
+              Pembayaran dua tahap dengan persentase DP 10%–90% yang bebas ditentukan Pencari Jasa saat memilih vendor. DP dibayarkan sebelum pengerjaan dimulai, lalu sisa pelunasan setelah hasil disetujui.
             </p>
             <div className="p-3 bg-paper rounded-field font-mono text-xs text-ink space-y-1">
-              <p>Contoh Nilai Kontrak: Rp1.000.000</p>
-              <p className="font-bold text-brand-600">DP: Rp500.000 + Pelunasan: Rp500.000</p>
+              <p>Contoh Nilai Kontrak: Rp1.000.000 (DP 30%)</p>
+              <p className="font-bold text-brand-600">DP: Rp300.000 + Pelunasan: Rp700.000</p>
             </div>
           </Card>
         </div>
@@ -357,6 +357,11 @@ export function HomePage() {
             },
             {
               id: 'faq-4',
+              question: 'Apa bedanya skema DP dan pelunasan 100%?',
+              answer: 'Pada skema pelunasan 100%, seluruh pembayaran ditransfer setelah pekerjaan tuntas diterima. Pada skema DP, Pencari Jasa bebas menentukan besaran DP (10% hingga 90%) yang dibayarkan di awal sebelum vendor mulai bekerja, dan sisanya dilunasi setelah hasil pekerjaan disetujui.',
+            },
+            {
+              id: 'faq-5',
               question: 'Bagaimana jika hasil pekerjaan belum sesuai kesepakatan?',
               answer: 'Pencari Jasa dapat mengajukan permintaan perbaikan kepada Vendor dengan mencantumkan rincian perbaikan sebelum pekerjaan dinyatakan selesai.',
             },
