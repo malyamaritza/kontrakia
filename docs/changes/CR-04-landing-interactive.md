@@ -1,6 +1,6 @@
 # CR-04 — Landing Page Interaktif & Beranimasi
 
-- **Status:** TODO
+- **Status:** DOING (Fase A)
 - **Dibuat:** 2026-11-25
 - **Branch:** `cr/04-landing-interactive` · **Tag rollback:** `pre-cr-04`
 - **Jenis:** tampilan + interaksi (frontend; satu usulan field kecil ke backend)
@@ -101,7 +101,7 @@ Lihat `docs/landing-assets-guide.md`: gaya ilustrasi, prompt gambar 9 kategori, 
 ### Fase A
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR4-01 | **Analisis dampak + Rencana Desain** (sesuai skill: ide khas tiap bagian, palet, tipografi, daftar *slop* yang dihindari). Isi §12 | Rencana tertulis sebelum kode | TODO |
+| CR4-01 | **Analisis dampak + Rencana Desain** (sesuai skill: ide khas tiap bagian, palet, tipografi, daftar *slop* yang dihindari). Isi §12 | Rencana tertulis sebelum kode | DONE |
 | CR4-02 | Perbarui dokumen §9 | Konsisten | TODO |
 | CR4-03 | Infrastruktur gerak: `useInView`, `useScrollProgress`, `useReducedMotion`, `useCountUp`, token gerak CSS, `LandingSection`, garis progres scroll, scrollspy navbar | Dipakai semua bagian | TODO |
 | CR4-04 | Set **ikon unik 9 kategori** (SVG duotone, grid 48px, goresan konsisten) + ikon pendukung (gembok, bilah terbagi, jam, lonceng) di `components/icons/` | Sembilan ikon berbeda bentuk, satu keluarga gaya | TODO |
@@ -138,8 +138,26 @@ Lihat `docs/landing-assets-guide.md`: gaya ilustrasi, prompt gambar 9 kategori, 
 
 ## 12. Rencana Desain (diisi agent di CR4-01)
 
-_Ide khas tiap bagian · pemakaian palet · tipografi · daftar slop yang dihindari · risiko: …_
+1. **Ide khas tiap bagian:**
+   - **Navbar:** Mengecil halus (64px → 52px), scrollspy bagian aktif, garis progres scroll tipis di atas.
+   - **Hero ("Pasar jasa hidup"):** Ilustrasi SVG berlapis (kios pasar, label harga menggantung, 3 figur benda kerja) + chip kategori (Katering, Jahit, Laundry, Desain, Kebersihan) + **mini lelang interaktif** (ketik/geser tawaran di bawah harga saat ini → label harga turun real-time) + tombol "Jeda animasi" (WCAG 2.2.2).
+   - **Pernah begini?:** Gelembung chat berantakan (miring/tumpang tindih) yang menyatu menjadi tabel perbandingan rapi saat di-scroll.
+   - **Cara kerja:** Bagian pinned (kiri daftar langkah, kanan panel visual per langkah) + **saklar perspektif** ("Saya Pencari Jasa" aksen Hutan vs "Saya Vendor" aksen Anggur); mobile menjadi swipe + indikator titik.
+   - **Kategori bento:** Grid bento asimetris (Makanan & Katering besar, lainnya bervariasi) dengan **9 ikon SVG duotone unik** + `CategoryImage` + panel hover/tap menampilkan jumlah pekerjaan dibuka & harga terendah.
+2. **Momen berani:** Mini lelang interaktif di Hero (pengunjung langsung merasakan sensasi menawar harga turun) dan saklar perspektif Pencari Jasa vs Vendor di Cara Kerja.
+3. **Palet & tipografi:** Kertas `#F6F7F4`, Tinta `#10241A`, Hutan `#1F7A4D`, Label `#F2C14E` khusus harga terendah, Anggur `#6B3FA0` khusus perspektif Vendor. Font Bricolage Grotesque (judul & angka `tabular-nums`) + Figtree (isi).
+4. **Koreografi gerak:** `IntersectionObserver` (`useInView`, sekali) + `useScrollProgress` (rAF pasif). Setiap bagian punya gerak bermakna (bukan fade-up seragam). Semua gerak menghormati `prefers-reduced-motion` dan ambient berhenti saat di luar layar / dijeda.
+5. **Daftar slop yang dihindari:** Tanpa gradien ungu-biru/aurora, tanpa 3 kartu fitur identik, tanpa emoji/✨, tanpa glassmorphism, tanpa angka statistik palsu, tanpa efek angkat+bayangan seragam di setiap kartu.
 
 ## 13. Hasil Analisis Dampak & Catatan (diisi agent)
 
-_…_
+Daftar file terdampak (Fase A):
+- `src/index.css` (token gerak CSS)
+- `src/hooks/useInView.ts`, `src/hooks/useScrollProgress.ts`, `src/hooks/useReducedMotion.ts`, `src/hooks/useCountUp.ts` *(baru)*
+- `src/components/shared/LandingSection.tsx`, `src/components/layout/Navbar.tsx` (scrollspy, progress bar, shrink)
+- `src/components/icons/CategoryIcons.tsx` *(baru: 9 ikon kategori duotone + ikon pendukung)*
+- `src/components/shared/CategoryImage.tsx` *(baru: SVG editorial pengganti 4:3 tanpa CLS)*
+- `src/features/landing/*` *(baru: HeroLiveMarket, MessyToCleanSection, HowItWorksPinned, CategoryBento)*
+- `src/pages/public/HomePage.tsx`
+- `src/types/api.ts`, `src/mocks/handlers/jobs.ts` / `categories` (`open_jobs_count`, `lowest_current_amount`)
+- `AGENTS.md`, `docs/design.md`, `docs/pages-and-routes.md`, `docs/api-contract.md`, `docs/testing.md`, `docs/backend-sync.md`
