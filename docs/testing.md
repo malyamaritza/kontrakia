@@ -66,6 +66,14 @@ Tips: gunakan dua jendela (satu normal, satu incognito) agar bisa login sebagai 
 | T-16 | **Kritis** | Vendor konfirmasi bukti pembayaran | Pencari Jasa catat pembayaran + bukti → Vendor Konfirmasi | Payment `confirmed`; ringkasan (terkonfirmasi/sisa) berubah | OK (2026-11-25) | - (tertunda) |
 | T-17 | **Kritis** | Pembayaran melebihi nilai kontrak | Coba catat pembayaran untuk tahap yang sudah `confirmed` / manipulasi lewat devtools | Server menolak; UI tidak menyediakan input nominal | OK (2026-11-25) | - (tertunda) |
 | T-18 | Sedang | Upload file tak diizinkan | Pilih `.exe`/`.docx` atau file > 5 MB | Ditolak di UI dengan pesan jelas; jika lolos ke server, error server tampil | OK (2026-11-25) | - (tertunda) |
+| F-16 | Tinggi | Masuk sebagai Pencari Jasa lalu Vendor | Login masing-masing peran → cek dashboard | Aksen, chip peran, judul sidebar, dan pengelompokan menu jelas berbeda | OK (2026-11-27) | - |
+| F-17 | **Kritis** | Lelang yang ditutup dalam < 1 jam | Pekerjaan `open` sisa < 1 jam | Item "Segera" (`critical`) muncul paling atas di dashboard | OK (2026-11-27) | - |
+| F-18 | Tinggi | Pembayaran menunggu konfirmasi > 12 jam | Pembayaran `awaiting_confirmation` > 12 jam | Tampil "Hari ini" (`today`) + penanda "Menyangkut uang" (`money`) | OK (2026-11-27) | - |
+| F-19 | Tinggi | Dua item urgensi sama, kepentingan beda | Bandingkan `money`/`commitment` vs `progress`/`info` | `money`/`commitment` diurutkan di atas `progress`/`info` | OK (2026-11-27) | - |
+| F-20 | **Kritis** | Pencari Jasa kirim bukti bayar → notifikasi Vendor | Catat pembayaran → cek ruang Vendor | Badge `1` di menu Pembayaran Vendor + lonceng + judul tab | OK (2026-11-27) | - |
+| F-21 | Tinggi | Buka halaman kontrak terkait | Klik notifikasi atau buka detail kontrak | Notifikasi menjadi terbaca; badge turun/hilang | OK (2026-11-27) | - |
+| F-22 | **Kritis** | Detail kontrak pada tiap status | Buka detail kontrak di berbagai status | `NextStepBanner` menyebut dengan benar giliran siapa | OK (2026-11-27) | - |
+| F-23 | Sedang | Mode `prefers-reduced-motion` | Aktifkan reduced-motion di OS/browser | Tidak ada animasi denyut pada badge; informasi tetap lengkap | OK (2026-11-27) | - |
 
 ## 4. Skenario Tambahan Khusus Frontend
 

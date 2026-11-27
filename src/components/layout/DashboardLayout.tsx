@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Outlet, Link, useNavigate } from 'react-router-dom'
 import { Sidebar } from '@/components/layout/Sidebar'
+import { CountBadge } from '@/components/shared/CountBadge'
+import { APP_NAME } from '@/config/constants'
 import { useMe, useLogout } from '@/features/auth/hooks'
-import { useNotifications } from '@/features/dashboard/hooks'
+import { useUnreadSummary } from '@/features/notifications/hooks'
 import type { Role } from '@/types/api'
-import { Menu, X, User as UserIcon, LogOut, Bell } from 'lucide-react'
+import { Menu, X, User as UserIcon, LogOut, Bell, ClipboardList, Store } from 'lucide-react'
 import { toast } from 'sonner'
 
 export interface DashboardLayoutProps {
@@ -14,11 +16,18 @@ export interface DashboardLayoutProps {
 export function DashboardLayout({ role }: DashboardLayoutProps) {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false)
   const { data: user } = useMe()
-  const { data: notifications } = useNotifications()
+  const { data: unreadSummary } = useUnreadSummary()
   const logoutMutation = useLogout()
   const navigate = useNavigate()
 
-  const unreadCount = notifications?.filter((n) => !n.read_at).length || 0
+  const unreadCount = unreadSummary?.total ?? 0
+
+  useEffect(() => {
+    document.title = unreadCount > 0 ? `(${unreadCount}) ${APP_NAME}` : `${APP_NAME} — Lelang Pekerjaan & Jasa Sederhana`
+    return () => {
+      document.title = `${APP_NAME} — Lelang Pekerjaan & Jasa Sederhana`
+    }
+  }, [unreadCount])
 
   const handleLogout = async () => {
     try {
@@ -34,7 +43,7 @@ export function DashboardLayout({ role }: DashboardLayoutProps) {
   const notificationsRoute = role === 'requester' ? '/requester/notifications' : '/vendor/notifications'
 
   return (
-    <div className="min-h-screen flex bg-paper text-ink">
+    <div data-role={role} className="min-h-screen flex bg-paper text-ink">
       {/* Desktop Sidebar */}
       <div className="hidden lg:block h-screen sticky top-0 print:hidden">
         <Sidebar role={role} />
@@ -71,13 +80,24 @@ export function DashboardLayout({ role }: DashboardLayoutProps) {
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(true)}
-              className="lg:hidden p-2 rounded-field text-ink-soft hover:text-ink hover:bg-paper transition-colors"
+              className="relative lg:hidden p-2 rounded-field text-ink-soft hover:text-ink hover:bg-paper transition-colors"
               aria-label="Buka menu"
             >
               <Menu className="w-6 h-6" />
+              <CountBadge count={unreadCount} className="absolute top-0.5 right-0.5" />
             </button>
-            <span className="text-sm font-semibold text-ink-soft hidden sm:inline">
-              Area {role === 'requester' ? 'Pencari Jasa' : 'Vendor'}
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-soft text-accent-fg">
+              {role === 'requester' ? (
+                <>
+                  <ClipboardList className="w-3.5 h-3.5" />
+                  <span>Pencari Jasa</span>
+                </>
+              ) : (
+                <>
+                  <Store className="w-3.5 h-3.5" />
+                  <span>Vendor</span>
+                </>
+              )}
             </span>
           </div>
 

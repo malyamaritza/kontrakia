@@ -1,14 +1,14 @@
-# Panduan Prompt Logo — Kontarkia
+# Panduan Prompt Logo — Kontrakia
 
 Untuk pemilik proyek (manusia). Tujuan: logo yang **selaras** dengan sistem desain (`design.md`) dan produknya (lelang harga turun + kesepakatan kerja sama).
 
-> Saya tidak tahu makna/asal nama "Kontarkia". Jika ada filosofinya (mis. berakar dari kata "kontrak"), isi di slot `[MAKNA NAMA]` pada template. Itu memengaruhi pilihan simbol.
+> Saya tidak tahu makna/asal nama "Kontrakia". Jika ada filosofinya (mis. berakar dari kata "kontrak"), isi di slot `[MAKNA NAMA]` pada template. Itu memengaruhi pilihan simbol.
 
 ## 1. Brief Singkat (isi dulu, tempel di semua prompt)
 
 | Slot | Isi |
 |---|---|
-| Nama | Kontarkia |
+| Nama | Kontrakia |
 | Produk | Platform lelang pekerjaan sederhana: vendor saling menawar harga makin rendah, lalu pencari jasa memilih dan menyepakati kontrak |
 | Audiens | Warga biasa dan pemilik usaha kecil di Indonesia |
 | Kesan | Tepercaya, ramah, sederhana, modern |
@@ -29,7 +29,7 @@ Rekomendasi: **A** atau **B**.
 
 ## 3. Aturan Emas Sebelum Membuat Prompt
 
-1. **Jangan minta generator gambar menulis "Kontarkia".** Banyak generator salah mengeja. Buat **simbol saja**, lalu tambahkan tulisan dengan font sungguhan (Figma/Canva/Inkscape) atau minta agent AI menyusunnya.
+1. **Jangan minta generator gambar menulis "Kontrakia".** Banyak generator salah mengeja. Buat **simbol saja**, lalu tambahkan tulisan dengan font sungguhan (Figma/Canva/Inkscape) atau minta agent AI menyusunnya.
 2. Minta **datar (flat), vektor, 1–2 warna, bentuk geometris sederhana.** Logo rumit tidak terbaca di favicon.
 3. Selalu uji kecil (24px), satu warna, dan di latar gelap.
 4. Hasil generator biasanya gambar raster (PNG). Butuh **SVG**: vektorisasi atau gambar ulang (lihat §6).
@@ -37,7 +37,7 @@ Rekomendasi: **A** atau **B**.
 ## 4. Template Prompt (generator gambar)
 
 ```
-Minimal flat vector logo mark for "Kontarkia", an online platform where service
+Minimal flat vector logo mark for "Kontrakia", an online platform where service
 providers bid prices down in a reverse auction and then agree on a work contract.
 Concept: [ARAH SIMBOL, mis. a bold letter K shaped like a price tag with a small
 round notch].
@@ -87,10 +87,10 @@ Tambahkan ke prompt mana pun: `variation 2: more rounded corners`, `variation 3:
 
 1. Buat **8–12 variasi** (tiap prompt 2–3 kali).
 2. Pilih **3 terbaik**.
-3. Uji tiap kandidat: kecilkan ke 24px; ubah jadi hitam-putih; taruh di latar `#10241A`; bandingkan dengan nama "Kontarkia" di sebelahnya.
+3. Uji tiap kandidat: kecilkan ke 24px; ubah jadi hitam-putih; taruh di latar `#10241A`; bandingkan dengan nama "Kontrakia" di sebelahnya.
 4. Pilih **satu**. Minta perbaikan kecil lewat prompt lanjutan (mis. "same logo, thicker strokes, simpler").
 5. Jadikan **SVG** (§6).
-6. Tambahkan wordmark "Kontarkia" (§7).
+6. Tambahkan wordmark "Kontrakia" (§7).
 7. Ekspor set file (§8) dan serahkan ke agent memakai prompt integrasi di bawah.
 
 ## 6. Dari Gambar ke SVG
@@ -104,7 +104,7 @@ Tambahkan ke prompt mana pun: `variation 2: more rounded corners`, `variation 3:
 ### 6.1 Prompt untuk agent: gambar ulang jadi SVG
 
 ```
-Gambar ulang logo pada gambar terlampir sebagai SVG bersih untuk "Kontarkia".
+Gambar ulang logo pada gambar terlampir sebagai SVG bersih untuk "Kontrakia".
 Syarat: hanya bentuk geometris dasar (path/rect/circle), tanpa gradien, tanpa filter,
 viewBox 0 0 64 64, warna #1F7A4D dan #10241A (aksen opsional #F2C14E), tanpa teks,
 simetris dan presisi, tetap terbaca di 24px. Buat 3 file: logo-mark.svg (warna),
@@ -115,9 +115,9 @@ dan gelap.
 
 Agent AI juga bisa membuat logo **dari nol** hanya dari deskripsi (tanpa gambar) untuk simbol yang geometris. Tulis konsepnya di prompt dan minta 3 alternatif SVG.
 
-## 7. Wordmark "Kontarkia"
+## 7. Wordmark "Kontrakia"
 
-- Font: **Bricolage Grotesque** (gratis di Google Fonts; sudah dipakai aplikasi), bobot 700, sentence case ("Kontarkia").
+- Font: **Bricolage Grotesque** (gratis di Google Fonts; sudah dipakai aplikasi), bobot 700, sentence case ("Kontrakia").
 - Warna Tinta `#10241A` (latar terang) atau putih (latar gelap).
 - Konversi teks ke **outline/path** sebelum ekspor SVG agar tidak bergantung font.
 - Jarak simbol ke teks ≈ setengah tinggi huruf K. Tinggi simbol sedikit lebih besar dari tinggi huruf kapital.
@@ -130,7 +130,7 @@ Letakkan di `public/brand/`:
 | File | Ukuran/spesifikasi |
 |---|---|
 | `logo-mark.svg` | Simbol saja, viewBox persegi |
-| `logo-full.svg` | Simbol + "Kontarkia", latar terang (teks Tinta) |
+| `logo-full.svg` | Simbol + "Kontrakia", latar terang (teks Tinta) |
 | `logo-full-inverse.svg` | Untuk latar gelap (teks putih) |
 | `favicon.svg` | Simbol sederhana |
 | `apple-touch-icon.png` | 180×180, latar solid, tanpa transparansi |
@@ -139,7 +139,7 @@ Letakkan di `public/brand/`:
 ### Prompt integrasi untuk agent (setelah file ada)
 
 ```
-File logo Kontarkia sudah ada di public/brand/. Lanjutkan CR-01 (docs/changes/CR-01-rebrand-kontarkia.md)
+File logo Kontrakia sudah ada di public/brand/. Lanjutkan CR-01 (docs/changes/CR-01-rebrand-kontrakia.md)
 dari task CR1-04: ubah statusnya dari BLOCKED menjadi TODO, integrasikan logo melalui komponen
 <Logo />, kerjakan CR1-05 sampai CR1-08 sesuai aturan docs/changelog.md, lalu berhenti dan lapor.
 ```

@@ -108,6 +108,21 @@ export const dashboardHandlers = [
       active_contracts_count: activeContracts.length,
       action_needed_count: actionItems.length,
       action_items: actionItems,
+      needs_action: actionItems.map((ai) => ({
+        id: String(ai.id),
+        kind:
+          ai.type === 'approval'
+            ? 'approve_contract'
+            : ai.type === 'acceptance'
+            ? 'accept_result'
+            : ai.type === 'payment'
+            ? 'record_payment'
+            : 'evaluate_bids',
+        title: ai.title,
+        due_at: null,
+        since: new Date(Date.now() - 14 * 3600 * 1000).toISOString(),
+        href: ai.action_url,
+      })),
       active_contracts: activeContracts.slice(0, 5),
       closing_soon_jobs: closingSoon,
     }
@@ -210,6 +225,21 @@ export const dashboardHandlers = [
       active_contracts_count: activeContracts.length,
       action_needed_count: actionItems.length,
       action_items: actionItems,
+      needs_action: actionItems.map((ai) => ({
+        id: String(ai.id),
+        kind:
+          ai.type === 'approval'
+            ? 'approve_contract'
+            : ai.type === 'acceptance'
+            ? 'accept_result'
+            : ai.type === 'payment'
+            ? 'record_payment'
+            : 'evaluate_bids',
+        title: ai.title,
+        due_at: null,
+        since: new Date(Date.now() - 14 * 3600 * 1000).toISOString(),
+        href: ai.action_url,
+      })),
       active_contracts: activeContracts.slice(0, 5),
       leading_bids: leadingBids,
     }
@@ -220,6 +250,26 @@ export const dashboardHandlers = [
     }
 
     return HttpResponse.json(response)
+  }),
+
+  // GET /notifications/unread-summary
+  http.get('*/notifications/unread-summary', () => {
+    if (!db.currentUser) {
+      return HttpResponse.json({ message: 'Belum terautentikasi.' }, { status: 401 })
+    }
+    const unread = db.notifications.filter(
+      (n) => n.user_id === db.currentUser?.id && !n.read_at
+    )
+    const byMenu: Record<string, number> = {}
+    for (const n of unread) {
+      if (n.menu) {
+        byMenu[n.menu] = (byMenu[n.menu] || 0) + 1
+      }
+    }
+    return HttpResponse.json({
+      data: { total: unread.length, by_menu: byMenu },
+      meta: { timestamp: new Date().toISOString() },
+    })
   }),
 
   // GET /notifications

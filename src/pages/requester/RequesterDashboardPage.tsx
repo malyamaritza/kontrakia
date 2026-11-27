@@ -10,6 +10,7 @@ import { EmptyState, ErrorState } from '@/components/shared/StateComponents'
 import { StatusBadge } from '@/components/shared/StatusBadge'
 import { MoneyText } from '@/components/shared/MoneyText'
 import { DateText } from '@/components/shared/DateText'
+import { NeedsActionList } from '@/features/dashboard/NeedsActionList'
 import {
   PlusCircle,
   Briefcase,
@@ -50,16 +51,18 @@ export function RequesterDashboardPage() {
     <div className="space-y-8">
       <PageHeader
         title={`Halo, ${user?.profile.display_name || user?.name || 'Pencari Jasa'}!`}
-        description="Pantau pekerjaan aktif, evaluasi penawaran yang masuk, dan kelola kontrak jasa Anda."
+        description="Kelola pekerjaan dan pilih vendor terbaik."
         action={
           <Link to="/requester/jobs/new">
-            <Button variant="primary" size="md" className="flex items-center gap-2 shadow-xs">
+            <Button variant="primary" size="md" className="flex items-center gap-2 shadow-xs bg-accent hover:opacity-90 border-transparent">
               <PlusCircle className="w-4 h-4" />
               <span>Buat Pekerjaan</span>
             </Button>
           </Link>
         }
       />
+
+      <NeedsActionList items={dashboard.needs_action ?? []} />
 
       {/* 4 Kartu Ringkasan (design.md §7.5: putih + border, tanpa gradien) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

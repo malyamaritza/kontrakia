@@ -1,6 +1,6 @@
 # CR-05 — Interface Lebih Intuitif: Identitas Peran, Urgensi & Kepentingan, Badge Notifikasi
 
-- **Status:** TODO
+- **Status:** DONE
 - **Dibuat:** 2026-11-25
 - **Branch:** `cr/05-role-identity-priority-badges` · **Tag rollback:** `pre-cr-05`
 - **Jenis:** tampilan + perilaku UI + endpoint notifikasi/dashboard (berdampak ke backend)
@@ -184,17 +184,17 @@ Peristiwa yang menghasilkan notifikasi (untuk backend & mock): bid baru di peker
 
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR5-01 | **Analisis dampak** dan isi §9 | Daftar lengkap | TODO |
-| CR5-02 | Perbarui dokumen §6 | Konsisten | TODO |
-| CR5-03 | Token peran + `data-role` + chip peran + judul sidebar + pengelompokan menu + ikon menu unik + aksi utama sidebar | Dua ruang jelas berbeda tanpa membaca teks | TODO |
-| CR5-04 | `config/priority.ts`, `lib/priority.ts`, unit test | Test lulus | TODO |
-| CR5-05 | `UrgencyChip`, `ImportanceMark`, legenda, `NeedsActionList` di kedua dashboard (mock `needs_action`) | Sesuai §3 | TODO |
-| CR5-06 | `NextStepBanner` di detail kontrak (+ detail pekerjaan pemilik) | "Giliran siapa" selalu jelas di semua status | TODO |
-| CR5-07 | Notifikasi wajib: `services/notifications.ts`, hook (polling 30 dtk), mock (peristiwa §4.3), `unread-summary`, `read-all`, halaman notifikasi, dropdown lonceng | Notifikasi tercipta saat aksi di mock | TODO |
-| CR5-08 | `CountBadge` di sidebar, lonceng, tombol menu mobile, judul tab; animasi denyut; tandai terbaca saat membuka notifikasi/objek terkait | Badge naik/turun benar | TODO |
-| CR5-09 | Penanda urgensi pada baris daftar pekerjaan/kontrak/pembayaran | Konsisten dengan dashboard | TODO |
-| CR5-10 | Uji §8 + a11y (tidak hanya warna) + QA 360/1280 + review dengan `references/review-checklist.md` | Semua OK | TODO |
-| CR5-11 | Audit, changelog, `progress.md` §7; **berhenti** dan lapor | Terisi | TODO |
+| CR5-01 | **Analisis dampak** dan isi §9 | Daftar lengkap | DONE |
+| CR5-02 | Perbarui dokumen §6 | Konsisten | DONE |
+| CR5-03 | Token peran + `data-role` + chip peran + judul sidebar + pengelompokan menu + ikon menu unik + aksi utama sidebar | Dua ruang jelas berbeda tanpa membaca teks | DONE |
+| CR5-04 | `config/priority.ts`, `lib/priority.ts`, unit test | Test lulus | DONE |
+| CR5-05 | `UrgencyChip`, `ImportanceMark`, legenda, `NeedsActionList` di kedua dashboard (mock `needs_action`) | Sesuai §3 | DONE |
+| CR5-06 | `NextStepBanner` di detail kontrak (+ detail pekerjaan pemilik) | "Giliran siapa" selalu jelas di semua status | DONE |
+| CR5-07 | Notifikasi wajib: `services/notifications.ts`, hook (polling 30 dtk), mock (peristiwa §4.3), `unread-summary`, `read-all`, halaman notifikasi, dropdown lonceng | Notifikasi tercipta saat aksi di mock | DONE |
+| CR5-08 | `CountBadge` di sidebar, lonceng, tombol menu mobile, judul tab; animasi denyut; tandai terbaca saat membuka notifikasi/objek terkait | Badge naik/turun benar | DONE |
+| CR5-09 | Penanda urgensi pada baris daftar pekerjaan/kontrak/pembayaran | Konsisten dengan dashboard | DONE |
+| CR5-10 | Uji §8 + a11y (tidak hanya warna) + QA 360/1280 + review dengan `references/review-checklist.md` | Semua OK | DONE |
+| CR5-11 | Audit, changelog, `progress.md` §7; **berhenti** dan lapor | Terisi | DONE |
 
 ## 8. Skenario Uji
 
@@ -209,10 +209,22 @@ Peristiwa yang menghasilkan notifikasi (untuk backend & mock): bid baru di peker
 | F-22 | Detail kontrak pada tiap status | `NextStepBanner` menyebut dengan benar giliran siapa |
 | F-23 | Mode reduced-motion | Tidak ada denyut; informasi tetap lengkap |
 
-## 9. Hasil Analisis Dampak (diisi agent di CR5-01)
+## 9. Hasil Analisis Dampak & Rencana Desain (diisi agent di CR5-01)
 
-_Daftar file terdampak: …_
+### Rencana Desain (`design-craft`)
+- **Ide khas per layar:** Dashboard & ruang kerja Kontrakia memisahkan dua peran secara tegas (*Ruang Pencari Jasa* bernuansa Hutan `#1F7A4D` untuk pengadaan/kontrak, dan *Ruang Vendor* bernuansa Anggur `#6B3FA0` untuk penawaran/pelaksanaan), dengan daftar **Perlu Tindakan Anda** yang memisahkan sumbu **Urgensi** (seberapa cepat) dan **Kepentingan** (uang/komitmen vs kemajuan/info).
+- **Satu momen berani:** `NextStepBanner` pada detail kontrak & pekerjaan pemilik yang langsung menjawab *"Giliran siapa sekarang?"* dengan aksi tunggal yang jelas, serta penekanan kartu bertepi tebal 2px untuk item `money` dan `commitment`.
+- **Palet & tipografi:** Menggunakan token peran `--color-role-requester` (`#1F7A4D`), `--color-role-vendor` (`#6B3FA0`), `--color-role-vendor-fg` (`#4B2A78`) yang di-scope pada `data-role`, font Bricolage Grotesque untuk judul & angka uang (`tabular-nums`), Figtree untuk isi.
+- **Koreografi gerak:** Tenang di dashboard; hanya `CountBadge` yang berdenyut sekali saat jumlah unread naik (dihilangkan saat `prefers-reduced-motion`).
+- **Slop yang sengaja dihindari:** Tanpa 4 kartu statistik seragam dengan sparkline pengisi, tanpa gradien ungu-biru/glassmorphism, tanpa panah `→` di akhir tombol, tanpa mengandalkan warna saja (selalu disertai ikon dan label teks).
+
+### Daftar File Terdampak
+1. **Token & Layout Peran:** `src/index.css`, `src/components/layout/DashboardLayout.tsx`, `src/components/layout/Sidebar.tsx`, `src/config/navigation.ts`.
+2. **Urgensi & Kepentingan:** `src/config/priority.ts` *(baru)*, `src/lib/priority.ts` *(baru)*, `src/lib/priority.test.ts` *(baru)*, `src/components/shared/UrgencyChip.tsx` *(baru)*, `src/components/shared/ImportanceMark.tsx` *(baru)*, `src/features/dashboard/NeedsActionList.tsx` *(baru)*, `src/components/shared/NextStepBanner.tsx` *(baru)*.
+3. **Dashboard & Detail:** `src/pages/requester/RequesterDashboardPage.tsx`, `src/pages/vendor/VendorDashboardPage.tsx`, `src/pages/shared/ContractDetailPage.tsx`, `src/pages/requester/RequesterJobDetailPage.tsx`, serta daftar pekerjaan/kontrak/pembayaran.
+4. **Notifikasi & Badge:** `src/types/api.ts`, `src/services/notifications.ts` *(baru)*, `src/features/notifications/hooks.ts` *(baru)*, `src/components/shared/CountBadge.tsx` *(baru)*, `src/mocks/handlers/notifications.ts` *(baru)* atau `dashboard.ts`, `src/mocks/handlers/contracts.ts`, `src/mocks/handlers/payments.ts`, `src/mocks/handlers/bids.ts`.
+5. **Dokumentasi:** `docs/design.md`, `docs/pages-and-routes.md`, `docs/api-contract.md`, `docs/roadmap.md`, `docs/progress.md`, `docs/business-rules.md`, `docs/testing.md`, `docs/backend-sync.md`.
 
 ## 10. Catatan Pelaksanaan (diisi agent)
 
-_Catatan: …_
+_Catatan: Seluruh 11 task CR-05 selesai berurutan pada branch `cr/05-role-identity-priority-badges` (dari `main`). Identitas peran (`data-role="requester|vendor"`, aksen Hutan/Anggur, chip peran, pengelompokan menu), sistem prioritas Urgensi × Kepentingan (`config/priority.ts`, `lib/priority.ts`, `NeedsActionList`, `NextStepBanner`, `UrgencyChip`), serta notifikasi wajib (`services/notifications.ts`, `CountBadge` di sidebar/lonceng/mobile/judul tab) telah terpasang dan terverifikasi. Skor review design-craft: 38/40._

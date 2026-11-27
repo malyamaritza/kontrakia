@@ -18,6 +18,7 @@ import { WorkUpdateTimeline } from '@/features/work/WorkUpdateTimeline'
 import { WorkSubmissionForm } from '@/features/work/WorkSubmissionForm'
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
 import { TypedConfirmDialog } from '@/components/shared/TypedConfirmDialog'
+import { NextStepBanner } from '@/components/shared/NextStepBanner'
 import { TYPED_CONFIRM } from '@/config/typedConfirm'
 import { ReasonDialog } from '@/components/shared/ReasonDialog'
 import { NotFoundState, ForbiddenState } from '@/components/shared/StateComponents'
@@ -151,6 +152,49 @@ export function ContractDetailPage() {
 
       {/* Stepper Progres Kontrak */}
       <ContractStepper status={contract.status} />
+
+      {/* NextStepBanner: Giliran siapa? */}
+      {(() => {
+        let isMyTurn = false
+        let msg = ''
+        if (contract.status === 'awaiting_approval') {
+          if (actions.canApprove) {
+            isMyTurn = true
+            msg = 'Giliran Anda: setujui kontrak agar pekerjaan dapat dimulai.'
+          } else {
+            msg = `Menunggu ${role === 'requester' ? 'Vendor' : 'Pencari Jasa'} menyetujui kontrak.`
+          }
+        } else if (contract.status === 'active' && actions.waitingForDp) {
+          msg = 'Menunggu DP dikonfirmasi sebelum Vendor mulai bekerja.'
+        } else if (['active', 'in_progress', 'revision_requested'].includes(contract.status)) {
+          if (role === 'vendor') {
+            isMyTurn = true
+            msg =
+              contract.status === 'revision_requested'
+                ? 'Giliran Anda: kirim ulang hasil perbaikan pekerjaan.'
+                : 'Giliran Anda: kerjakan dan kirim hasil pekerjaan.'
+          } else {
+            msg = 'Menunggu Vendor mengerjakan dan mengirim hasil pekerjaan.'
+          }
+        } else if (contract.status === 'awaiting_acceptance') {
+          if (role === 'requester') {
+            isMyTurn = true
+            msg = 'Giliran Anda: periksa dan terima hasil pekerjaan.'
+          } else {
+            msg = 'Menunggu Pencari Jasa memeriksa hasil pekerjaan.'
+          }
+        } else if (contract.status === 'completed') {
+          const nextStage = contract.payments_summary?.next_payment_stage
+          if (role === 'requester' && nextStage) {
+            isMyTurn = true
+            msg = 'Giliran Anda: catat pembayaran pelunasan.'
+          } else {
+            msg = 'Menunggu pelunasan dan konfirmasi pembayaran.'
+          }
+        }
+        if (!msg) return null
+        return <NextStepBanner isMyTurn={isMyTurn} message={msg} />
+      })()}
 
       {/* Banner Selesai */}
       {contract.status === 'closed' && (
