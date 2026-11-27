@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { APP_NAME } from '@/config/constants'
+import { Logo } from '@/components/brand/Logo'
 import { getNavigationByRole } from '@/config/navigation'
 import type { Role } from '@/types/api'
 import { cn } from '@/lib/cn'
@@ -24,8 +24,8 @@ export function Sidebar({ role, onNavigate, className }: SidebarProps) {
       <div>
         {/* Brand */}
         <div className="px-3 py-4 mb-3 border-b border-line">
-          <Link to="/" className="font-display font-extrabold text-2xl text-brand-600 tracking-tight">
-            {APP_NAME}
+          <Link to="/">
+            <Logo className="text-2xl" />
           </Link>
           <div className="mt-1">
             <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">
