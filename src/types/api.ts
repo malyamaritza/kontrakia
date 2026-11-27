@@ -96,6 +96,8 @@ export interface Category {
   name: string
   description: string | null
   is_active: boolean
+  open_jobs_count?: number
+  lowest_current_amount?: number | null
 }
 
 // Pekerjaan
