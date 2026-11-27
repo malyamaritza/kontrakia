@@ -111,7 +111,8 @@ Kontrak menjadi `closed` otomatis (oleh backend) saat hasil diterima dan semua p
 | Buat/ubah/publikasi/batalkan pekerjaan | Hanya miliknya | Tidak |
 | Lihat katalog publik | Ya | Ya |
 | Kirim bid | Tidak (apalagi pekerjaan sendiri) | Ya, selama lelang terbuka |
-| Lihat daftar bid pekerjaan | Hanya pekerjaan miliknya | Tidak — hanya bid sendiri + ringkasan harga terendah |
+| Lihat daftar bid lengkap (pesan & riwayat) | Hanya pekerjaan miliknya | Tidak (dibatasi `GET /jobs/{id}/bids` 403) |
+| Lihat papan penawar (peringkat, nama, jenis profil, nominal, waktu) | Hanya pekerjaan miliknya | Ya, untuk semua Vendor yang login (`GET /jobs/{id}/bidders`) |
 | Pilih pemenang | Hanya miliknya | Tidak |
 | Setujui kontrak | Sebagai pihak Pencari Jasa | Sebagai pihak Vendor |
 | Kirim pembaruan/bukti kerja | Tidak | Ya, kontrak miliknya |
@@ -194,7 +195,8 @@ Tabel hasilnya:
 ## 7. Privasi di Tampilan
 
 - Halaman publik/katalog: tampilkan `title`, kategori, lokasi, tenggat, status, waktu penutupan, `bid_count`, `current_lowest_amount`, serta nama tampilan Pencari Jasa (`display_name` + jenis profil) — **tanpa** telepon, email, alamat lengkap.
-- Vendor **tidak** melihat identitas/bid vendor lain. Hanya bid sendiri + harga terendah saat ini.
+- Vendor yang login dapat melihat **papan penawar** (`GET /jobs/{id}/bidders`) berisi peringkat, nama tampilan, jenis profil, nominal valid terendah per vendor, dan waktu. Papan ini **tidak** menampilkan pesan bid, riwayat bid lama (`superseded`), maupun kontak/alamat/`vendor_id`.
+- Tamu (belum login) **tidak** melihat identitas maupun daftar penawar; hanya jumlah bid dan harga terendah.
 - Pencari Jasa melihat profil ringkas vendor (nama tampilan, jenis profil, deskripsi, lokasi layanan) pada pekerjaan miliknya.
 - Kontak (telepon) kedua pihak hanya tampil di detail kontrak yang melibatkan mereka.
 

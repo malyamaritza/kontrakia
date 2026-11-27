@@ -64,6 +64,9 @@ Status: `OPEN` / `DISEPAKATI` / `DITOLAK`. Saat disepakati, perbarui `api-contra
 | Q-21 | Migrasi kolom `contracts.dp_percent` (CR-02) | Kolom baru `dp_percent` (smallint, nullable) pada tabel `contracts`, rename enum `dp_50_50` → `dp_percentage` | Data lama diset `dp_percent = 50`. Check constraint 10..90 saat `dp_percentage`, `NULL` saat `full_after_completion` | OPEN | Usulan CR-02 |
 | Q-22 | Validasi persentase DP backend (CR-02) | Validasi nilai persentase DP harus bilangan bulat 10..90 | Backend memvalidasi dan mengembalikan 422 `DP_PERCENT_INVALID` bila di luar 10..90 | OPEN | Usulan CR-02 |
 | Q-23 | Nilai `payments.amount` skema DP (CR-02) | Pembuatan catatan pembayaran awal `dp` dan `final` | Dihitung dengan rumus D3; `dp` + `final` selalu tepat sama dengan `total_price` | OPEN | Usulan CR-02 |
+| Q-24 | Endpoint baru `GET /jobs/{id}/bidders` (CR-03) | Akses untuk semua Vendor login dan Pencari Jasa pemilik (Tamu 401, Pencari Jasa lain 403) | 1 baris per vendor urut `amount` naik, status `open`/`closed`/`evaluating`/`awarded`/`contracted`/`cancelled`/`no_award` | OPEN | Usulan CR-03 |
+| Q-25 | Penyamaran `display_name` penawar (CR-03) | Apakah `display_name` di papan penawar perlu disamarkan (misal "Kat••••• B••")? | Default: nama tampilan asli (`PublicParty.display_name`). Jika perlu disamarkan, cukup diubah dari backend | OPEN | Usulan CR-03 |
+| Q-26 | Privasi payload `bidders` (CR-03) | Payload **tidak boleh** memuat `message`, `vendor_id`, kontak, alamat, atau bid `superseded` | Frontend memverifikasi via tab Network | OPEN | Usulan CR-03 |
 
 ## 5. Rekonsiliasi Saat Integrasi (S10-02)
 

@@ -127,6 +127,16 @@ export interface Bid {
   is_winner?: boolean;                 // [USULAN] hanya di GET /my/bids
 }
 
+// ===== Papan Penawar (CR-03) =====
+export interface Bidder {
+  rank: number;                        // 1 = harga terendah
+  vendor: PublicParty;                 // display_name, entity_type (tanpa kontak/vendor_id)
+  amount: number;                      // bid valid terendah milik vendor tsb
+  submitted_at: string;
+  is_me: boolean;
+  is_winner?: boolean;                 // hanya bila lelang sudah awarded/contracted
+}
+
 // ===== Kontrak (tabel contracts [DOC]) =====
 export interface ScopeSnapshot {       // isi kolom scope_snapshot [USULAN bentuknya]
   title: string; category: string; description: string; scope_of_work: string;
@@ -286,6 +296,7 @@ interface JobBody {
 | Method | Path | Akses | Request | Response |
 |---|---|---|---|---|
 | GET | `/jobs/{id}/bids` | Pemilik pekerjaan | `?include_history=1` opsional | 200 `{data: Bid[]}` urut `amount` naik, memuat `vendor` |
+| GET | `/jobs/{id}/bidders` | Vendor login, Pemilik pekerjaan | - | 200 `{data: Bidder[]}` urut `amount` naik, 1 baris per vendor (CR-03) |
 | POST | `/jobs/{id}/bids` | Vendor | `{amount: number, message?: string}` | 201 `{data: Bid}` |
 | GET | `/my/bids` | Vendor | `?page` | 200 `{data: Bid[], meta}` memuat `job` & `is_winner` |
 | POST | `/jobs/{id}/award` | Pencari Jasa | `AwardBody` | 201 `{data: Contract}` status `awaiting_approval` |

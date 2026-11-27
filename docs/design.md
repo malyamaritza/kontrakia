@@ -215,6 +215,8 @@ Urutan bagian & isi:
 
 ### 7.2 Detail pekerjaan dengan panel bid (vendor, `/jobs/:id`)
 
+Kolom kanan menampilkan `PriceTag`, `BidPanel`, lalu di bawahnya **`BidderLeaderboard`** (papan penawar urut harga terendah; baris milik sendiri ditandai latar `accent-soft`, badge "Anda", dan selisih dari terendah). Tamu hanya melihat ringkasan jumlah penawar dan ajakan masuk.
+
 ```
 ┌ Navbar ─────────────────────────────────────────────────────────┐
 │ ‹ Kembali ke pekerjaan                                          │

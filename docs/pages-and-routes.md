@@ -107,9 +107,9 @@ Konten: judul, status, kategori, lokasi/metode kerja, jumlah, tenggat selesai, d
 
 | Pengguna | Panel kanan |
 |---|---|
-| Tamu | PriceTag + ajakan *"Masuk dulu untuk mengajukan penawaran"* (tombol Masuk/Daftar) |
-| Vendor, lelang `open` | PriceTag + **BidPanel** (form bid, posisi bid sendiri) |
-| Vendor, lelang tidak `open` | PriceTag + status bid sendiri jika ada ("Lelang ditutup") |
+| Tamu | PriceTag + ajakan *"Masuk dulu untuk mengajukan penawaran"* (tombol Masuk/Daftar) + ringkasan jumlah penawar (tanpa nama) |
+| Vendor, lelang `open` | PriceTag + **BidPanel** (form bid, posisi bid sendiri) + **BidderLeaderboard** (papan penawar polling 10 dtk) |
+| Vendor, lelang tidak `open` | PriceTag + status bid sendiri jika ada ("Lelang ditutup") + **BidderLeaderboard** (read-only) |
 | Pencari Jasa pemilik | PriceTag + tombol "Kelola pekerjaan" → `/requester/jobs/:id` |
 | Pencari Jasa lain | PriceTag saja + info "Hanya Vendor yang dapat mengajukan penawaran" |
 
