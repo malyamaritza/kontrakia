@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useContracts } from '@/features/contracts/hooks'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { StatusBadge } from '@/components/shared/StatusBadge'
+import { UrgencyChip } from '@/components/shared/UrgencyChip'
+import { getUrgency } from '@/lib/priority'
 import { MoneyText } from '@/components/shared/MoneyText'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
@@ -16,6 +19,7 @@ interface PaymentsSummaryPageProps {
 }
 
 export function PaymentsSummaryPage({ role }: PaymentsSummaryPageProps) {
+  const [now] = useState(() => Date.now())
   const { data, isLoading, isError, refetch } = useContracts()
 
   const counterpartLabel = role === 'requester' ? 'Vendor Pelaksana' : 'Pencari Jasa'
@@ -141,6 +145,21 @@ export function PaymentsSummaryPage({ role }: PaymentsSummaryPageProps) {
                           Kontrak #{contract.id}
                         </span>
                         <StatusBadge status={contract.status} domain="contract" />
+                        {!isSettled && (
+                          <UrgencyChip
+                            urgency={getUrgency(
+                              {
+                                id: String(contract.id),
+                                kind: 'record_payment',
+                                title: contract.job?.title || '',
+                                due_at: contract.deadline,
+                                since: contract.created_at,
+                                href: '',
+                              },
+                              now
+                            )}
+                          />
+                        )}
                         <span className="text-2xs font-semibold px-2 py-0.5 rounded bg-brand-50 text-brand-700">
                           {getSchemeLabel(contract)}
                         </span>

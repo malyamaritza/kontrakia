@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { useContracts } from '@/features/contracts/hooks'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { StatusBadge } from '@/components/shared/StatusBadge'
+import { UrgencyChip } from '@/components/shared/UrgencyChip'
+import { getUrgency } from '@/lib/priority'
 import { MoneyText } from '@/components/shared/MoneyText'
 import { DateText } from '@/components/shared/DateText'
 import { Card } from '@/components/ui/Card'
@@ -35,6 +37,7 @@ const TABS = [
 export function ContractsListPage({ role }: ContractsListPageProps) {
   const [activeTab, setActiveTab] = useState('all')
   const [page, setPage] = useState(1)
+  const [now] = useState(() => Date.now())
 
   const selectedTab = TABS.find((t) => t.id === activeTab)
   const statusFilter =
@@ -122,6 +125,21 @@ export function ContractsListPage({ role }: ContractsListPageProps) {
                           #{contract.id}
                         </span>
                         <StatusBadge status={contract.status} domain="contract" />
+                        {!['closed', 'cancelled'].includes(contract.status) && (
+                          <UrgencyChip
+                            urgency={getUrgency(
+                              {
+                                id: String(contract.id),
+                                kind: 'approve_contract',
+                                title: contract.job?.title || '',
+                                due_at: contract.deadline,
+                                since: contract.created_at,
+                                href: '',
+                              },
+                              now
+                            )}
+                          />
+                        )}
                         {needsMyApproval && (
                           <span className="inline-flex items-center gap-1 text-2xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
                             <ShieldCheck className="w-3 h-3" />
