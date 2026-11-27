@@ -143,7 +143,7 @@ html { background: var(--color-paper); color: var(--color-ink); font-family: var
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 ```
 
-`APP_NAME` (nama produk) adalah **placeholder** `TawarKerja` di `config/constants.ts` — mudah diganti.
+`APP_NAME` (nama produk) adalah **Kontrakia** di `config/constants.ts`.
 
 ## 4. Layout
 

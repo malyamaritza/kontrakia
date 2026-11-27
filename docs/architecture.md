@@ -187,7 +187,7 @@ Aturan: **tidak ada** operasi float pada uang. Parsing input: `Number(raw.replac
 
 `.env.example`:
 ```
-VITE_APP_NAME=TawarKerja
+VITE_APP_NAME=Kontrakia
 VITE_USE_MOCK=true
 VITE_API_BASE_URL=/api/v1
 VITE_POLL_INTERVAL_MS=10000

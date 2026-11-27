@@ -40,7 +40,7 @@ Jika file belum ada, agent membuat **placeholder wordmark teks** (lihat CR1-03) 
 | CR1-03 | Komponen `components/brand/Logo.tsx`: props `variant: 'mark' \| 'full'`, `tone: 'default' \| 'inverse'`, `className`; sementara render wordmark teks "Kontarkia" (font display) bila aset belum ada. Pakai di Navbar, Sidebar, Login, Register, Footer; wordmark raksasa footer memakai teks "Kontarkia" | Semua titik pakai `<Logo />`, bukan teks/tag `img` tersebar | TODO |
 | CR1-04 | **(BLOCKED sampai aset ada)** Integrasi logo final: muat SVG sebagai komponen React (inline agar bisa mengikuti `currentColor`/token) atau `<img>` bila warnanya tetap; ukuran: tinggi navbar 28–32px, sidebar 28px, auth 40px | Logo tajam di 1x/2x, tidak terdistorsi | BLOCKED |
 | CR1-05 | `index.html`: favicon SVG + `apple-touch-icon`, `theme-color` (`#1F7A4D`), `og:title`, `og:description`, `og:image` (bila ada) | Tab browser menampilkan ikon baru | DONE |
-| CR1-06 | Perbarui dokumen: ganti nama di `AGENTS.md`, `docs/*.md` (termasuk contoh prompt); tambah `design.md` §12 *Brand & Logo* (lihat §4) | `grep` dokumen bersih | TODO |
+| CR1-06 | Perbarui dokumen: ganti nama di `AGENTS.md`, `docs/*.md` (termasuk contoh prompt); tambah `design.md` §12 *Brand & Logo* (lihat §4) | `grep` dokumen bersih | DONE |
 | CR1-07 | QA visual: logo di latar terang & gelap, 360px & 1280px, kontras, ukuran minimum, favicon kecil terbaca | Checklist §5 terpenuhi | TODO |
 | CR1-08 | Isi `docs/changelog.md`, `progress.md` §7, §6–§7 CR ini; **berhenti** dan lapor | Terisi | TODO |
 

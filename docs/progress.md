@@ -178,7 +178,7 @@ Hal yang ambigu di dokumen, pilihan sederhana yang diambil, dan pertanyaan untuk
 
 | CR | Judul | Status | Branch | Task selesai | Tanggal selesai |
 |---|---|---|---|---|---|
-| CR-01 | Rebrand Kontrakia + logo | DOING | cr/01-rebrand-kontrakia | 4/8 | |
+| CR-01 | Rebrand Kontrakia + logo | DOING | cr/01-rebrand-kontrakia | 5/8 | |
 | CR-02 | DP persentase bebas | DONE | cr/02-dp-percentage | 11/11 | 2026-11-25 |
 | CR-03 | Vendor melihat penawar lain | DONE | cr/03-vendor-sees-bidders | 8/8 | 2026-11-27 |
 | CR-04 | Landing page interaktif & beranimasi | TODO | cr/04-landing-interactive | 0/16 | |
