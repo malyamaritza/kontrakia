@@ -1,6 +1,6 @@
 # CR-06 — Validasi Ketik Kalimat (Terima Vendor & Terima Kontrak)
 
-- **Status:** TODO
+- **Status:** DOING
 - **Dibuat:** 2026-11-25
 - **Branch:** `cr/06-typed-confirmation` · **Tag rollback:** `pre-cr-06`
 - **Jenis:** perilaku UI (frontend saja, **tidak berdampak ke backend**)
@@ -100,7 +100,7 @@ Kosakata tombol (`design.md` §9.2): `Terima vendor` (aksi akhir award), `Setuju
 
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR6-01 | **Analisis dampak** (semua pemakaian `ConfirmDialog` pada aksi award/approve/accept/confirm) dan isi §9 | Daftar lengkap | TODO |
+| CR6-01 | **Analisis dampak** (semua pemakaian `ConfirmDialog` pada aksi award/approve/accept/confirm) dan isi §9 | Daftar lengkap | DONE |
 | CR6-02 | Perbarui dokumen §6 | Konsisten | TODO |
 | CR6-03 | `config/typedConfirm.ts` + unit test `normalizePhrase`/`phraseMatches` (spasi ganda, huruf besar, titik akhir, kalimat salah) | Test lulus | TODO |
 | CR6-04 | Komponen `TypedConfirmDialog` + tampil di `/__styleguide` | Perilaku §4 | TODO |
@@ -124,7 +124,24 @@ Kosakata tombol (`design.md` §9.2): `Terima vendor` (aksi akhir award), `Setuju
 
 ## 9. Hasil Analisis Dampak (diisi agent di CR6-01)
 
-_Daftar file terdampak: …_
+Daftar file terdampak:
+
+1. **Konfigurasi & Utilitas:**
+   - `src/config/typedConfirm.ts` *(baru)*: `TYPED_CONFIRM`, `TypedConfirmKey`, `normalizePhrase`, `phraseMatches`.
+   - `src/config/typedConfirm.test.ts` *(baru)*: Unit test normalisasi & pencocokan kalimat.
+
+2. **Komponen Shared & Styleguide:**
+   - `src/components/shared/TypedConfirmDialog.tsx` *(baru)*: Dialog konfirmasi dengan validasi ketik kalimat, ringkasan, konsekuensi, blokir paste, dan a11y.
+   - `src/pages/shared/StyleguidePage.tsx`: Contoh interaktif `TypedConfirmDialog` di `/__styleguide`.
+
+3. **Penerapan pada Alur Bisnis:**
+   - `src/features/bids/AwardDialog.tsx`: Menjadi 2 langkah; langkah 2 memakai `TypedConfirmDialog` (`award_vendor`).
+   - `src/features/contracts/ApprovalStatus.tsx`: Mengganti `ConfirmDialog` dengan `TypedConfirmDialog` (`approve_contract`) untuk kedua peran.
+   - `src/pages/shared/ContractDetailPage.tsx`: Aksi terima hasil (`accept_completion`) membaca saklar `TYPED_CONFIRM.accept_completion.enabled`.
+   - `src/features/payments/PaymentPanel.tsx`: Aksi konfirmasi pembayaran (`confirm_payment`) membaca saklar `TYPED_CONFIRM.confirm_payment.enabled`.
+
+4. **Dokumentasi:**
+   - `AGENTS.md`, `docs/design.md`, `docs/pages-and-routes.md`, `docs/business-rules.md`, `docs/testing.md`, `docs/progress.md`.
 
 ## 10. Catatan Pelaksanaan (diisi agent)
 
