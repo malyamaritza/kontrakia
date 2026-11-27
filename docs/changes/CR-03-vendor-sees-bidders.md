@@ -83,7 +83,7 @@ Tamu: 401. Pencari Jasa non-pemilik: 403. Endpoint `GET /jobs/{id}/bids` tidak b
 | CR3-02 | Perbarui dokumen di §5 | Konsisten | DONE |
 | CR3-03 | `types/api.ts` (`Bidder`), `services/bids.ts`, hook `useBidders(jobId)` dengan polling 10 dtk saat `open` | Typecheck lulus | DONE |
 | CR3-04 | Mock `GET /jobs/{id}/bidders`: aturan akses D1, satu baris per vendor, tanpa field terlarang D3, `is_me`, `is_winner`; seed ≥ 4 penawar di satu pekerjaan | Mock sesuai kontrak | DONE |
-| CR3-05 | Komponen `BidderLeaderboard` (§6) dan integrasi di detail pekerjaan untuk Vendor; versi ringkas untuk Tamu | Tampil sesuai peran | TODO |
+| CR3-05 | Komponen `BidderLeaderboard` (§6) dan integrasi di detail pekerjaan untuk Vendor; versi ringkas untuk Tamu | Tampil sesuai peran | DONE |
 | CR3-06 | State loading/kosong/error, a11y (tabel/daftar dengan `aria-label`, baris sendiri tidak hanya dibedakan warna), responsif 360px | Checklist `design.md` §10 | TODO |
 | CR3-07 | Jalankan skenario §8 di mock | Semua OK | TODO |
 | CR3-08 | Audit (§10), changelog, `progress.md` §7; **berhenti** dan lapor (sertakan Q-24–Q-26 untuk tim backend) | Terisi | TODO |

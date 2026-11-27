@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button'
 import { Spinner } from '@/components/ui/Spinner'
 import { NotFoundState } from '@/components/shared/StateComponents'
 import { BidPanel } from '@/features/bids/BidPanel'
+import { BidderLeaderboard } from '@/features/bids/BidderLeaderboard'
 import { getSchemeLabel } from '@/lib/payment'
 import { ArrowLeft, MapPin, Calendar, Tag, ShieldCheck, User } from 'lucide-react'
 
@@ -98,6 +99,9 @@ export function JobDetailPage() {
 
           {/* Interactive BidPanel */}
           <BidPanel job={job} />
+
+          {/* Papan Penawar */}
+          <BidderLeaderboard job={job} />
         </div>
 
         {/* Left side details (Cols 8) */}
