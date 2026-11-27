@@ -187,7 +187,7 @@ Peristiwa yang menghasilkan notifikasi (untuk backend & mock): bid baru di peker
 | CR5-01 | **Analisis dampak** dan isi §9 | Daftar lengkap | DONE |
 | CR5-02 | Perbarui dokumen §6 | Konsisten | DONE |
 | CR5-03 | Token peran + `data-role` + chip peran + judul sidebar + pengelompokan menu + ikon menu unik + aksi utama sidebar | Dua ruang jelas berbeda tanpa membaca teks | DONE |
-| CR5-04 | `config/priority.ts`, `lib/priority.ts`, unit test | Test lulus | TODO |
+| CR5-04 | `config/priority.ts`, `lib/priority.ts`, unit test | Test lulus | DONE |
 | CR5-05 | `UrgencyChip`, `ImportanceMark`, legenda, `NeedsActionList` di kedua dashboard (mock `needs_action`) | Sesuai §3 | TODO |
 | CR5-06 | `NextStepBanner` di detail kontrak (+ detail pekerjaan pemilik) | "Giliran siapa" selalu jelas di semua status | TODO |
 | CR5-07 | Notifikasi wajib: `services/notifications.ts`, hook (polling 30 dtk), mock (peristiwa §4.3), `unread-summary`, `read-all`, halaman notifikasi, dropdown lonceng | Notifikasi tercipta saat aksi di mock | TODO |
