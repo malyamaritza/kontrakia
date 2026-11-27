@@ -119,7 +119,7 @@ Lihat `docs/landing-assets-guide.md`: gaya ilustrasi, prompt gambar 9 kategori, 
 | CR4-12 | **Skema pembayaran**: dua kartu berbeda + slider DP | Sesuai §6; jumlah = total | DONE |
 | CR4-13 | **Untuk siapa**: panel melebar, warna peran | Hover/fokus/tap bekerja | DONE |
 | CR4-14 | FAQ akordeon halus, CTA, pita kategori, footer paralaks | Sesuai §4 baris 9–10 | DONE |
-| CR4-15 | Audit: reduced-motion, a11y (fokus, `aria`, jeda animasi), performa (CLS, Lighthouse mobile), responsif 360/768/1280 | Checklist §11 | TODO |
+| CR4-15 | Audit: reduced-motion, a11y (fokus, `aria`, jeda animasi), performa (CLS, Lighthouse mobile), responsif 360/768/1280 | Checklist §11 | DONE |
 | CR4-16 | **Tinjau slop** memakai `references/review-checklist.md` (skor ≥ 20/24, tidak ada nilai 0 pada a11y/performa), changelog, `progress.md` §7; **berhenti** dan lapor | Tabel skor terisi | TODO |
 
 ## 11. Skenario Uji
