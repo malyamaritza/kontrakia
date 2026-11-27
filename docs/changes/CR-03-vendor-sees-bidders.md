@@ -1,6 +1,6 @@
 # CR-03 — Vendor Dapat Melihat Penawar Lain
 
-- **Status:** DOING
+- **Status:** DONE
 - **Dibuat:** 2026-11-25
 - **Branch:** `cr/03-vendor-sees-bidders` · **Tag rollback:** `pre-cr-03`
 - **Jenis:** perubahan aturan bisnis + endpoint baru (berdampak ke backend)
@@ -86,7 +86,7 @@ Tamu: 401. Pencari Jasa non-pemilik: 403. Endpoint `GET /jobs/{id}/bids` tidak b
 | CR3-05 | Komponen `BidderLeaderboard` (§6) dan integrasi di detail pekerjaan untuk Vendor; versi ringkas untuk Tamu | Tampil sesuai peran | DONE |
 | CR3-06 | State loading/kosong/error, a11y (tabel/daftar dengan `aria-label`, baris sendiri tidak hanya dibedakan warna), responsif 360px | Checklist `design.md` §10 | DONE |
 | CR3-07 | Jalankan skenario §8 di mock | Semua OK | DONE |
-| CR3-08 | Audit (§10), changelog, `progress.md` §7; **berhenti** dan lapor (sertakan Q-24–Q-26 untuk tim backend) | Terisi | TODO |
+| CR3-08 | Audit (§10), changelog, `progress.md` §7; **berhenti** dan lapor (sertakan Q-24–Q-26 untuk tim backend) | Terisi | DONE |
 
 ## 8. Skenario Uji
 
@@ -134,4 +134,4 @@ grep -rniE "hanya bid sendiri|tidak melihat penawar|vendor.*tidak.*bid" docs src
 ```
 Setiap temuan yang menyatakan "Vendor tidak melihat penawar lain" harus diperbarui.
 
-_Catatan: …_
+_Catatan: Audit grep bersih. Seluruh 8 task selesai berurutan pada branch `cr/03-vendor-sees-bidders` dari `main` (yang sudah memuat CR-02). `BidderLeaderboard` menampilkan papan penawar urut termurah untuk Vendor login & pemilik pekerjaan, versi ringkas untuk Tamu, polling 10 dtk saat `open`, state loading/kosong/error, a11y, dan responsif 360px. Skenario T-08 dan T-08a–T-08g terverifikasi di mock._

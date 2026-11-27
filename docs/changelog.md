@@ -23,7 +23,7 @@ Tambahkan bagian berikut (agent membuatnya saat CR pertama dimulai):
 |---|---|---|---|---|---|
 | CR-01 | Rebrand Kontarkia + logo | TODO | cr/01-rebrand-kontarkia | 0/8 | |
 | CR-02 | DP persentase bebas | DONE | cr/02-dp-percentage | 11/11 | 2026-11-25 |
-| CR-03 | Vendor melihat penawar lain | TODO | cr/03-vendor-sees-bidders | 0/8 | |
+| CR-03 | Vendor melihat penawar lain | DONE | cr/03-vendor-sees-bidders | 8/8 | 2026-11-27 |
 | CR-04 | Landing page interaktif & beranimasi | TODO | cr/04-landing-interactive | 0/16 | |
 | CR-05 | Identitas peran, urgensi, badge notifikasi | TODO | cr/05-role-identity-priority-badges | 0/11 | |
 | CR-06 | Validasi ketik (terima vendor/kontrak) | TODO | cr/06-typed-confirmation | 0/8 | |
@@ -66,6 +66,19 @@ Satu CR per sesi. Gabungkan (merge) ke branch utama sebelum memulai CR berikutny
 ---
 
 ## Riwayat
+
+## [CR-03] Vendor Dapat Melihat Penawar Lain — 2026-11-27
+**Jenis:** perubahan aturan bisnis & endpoint baru
+**Ringkasan:** Vendor yang login kini dapat melihat papan penawar (peringkat, nama tampilan, jenis profil, nominal valid terendah per vendor, waktu) pada detail lelang melalui endpoint `GET /jobs/{id}/bidders`, tanpa menampilkan pesan bid, riwayat bid lama, atau kontak.
+**Perubahan:**
+- Ditambah: interface `Bidder` di `src/types/api.ts`; `bidsService.getJobBidders` di `src/services/bids.ts`; hook `useBidders` (polling 10 dtk saat `open`) di `src/features/bids/hooks.ts`; mock handler `GET /jobs/:id/bidders` di `src/mocks/handlers/bids.ts`; seed 4 penawar pada pekerjaan #101 di `src/mocks/seed.ts`; komponen `BidderLeaderboard` di `src/features/bids/BidderLeaderboard.tsx`.
+- Diubah: `src/pages/public/JobDetailPage.tsx` (integrasi `BidderLeaderboard`); `src/lib/queryClient.ts` (`qk.jobBidders`).
+- Dihapus: tidak ada.
+**Dampak API/backend:** Q-24 (endpoint `GET /jobs/{id}/bidders` + policy akses), Q-25 (penyamaran `display_name` jika diperlukan), Q-26 (privasi payload tanpa `message`/`vendor_id`/kontak/bid `superseded`).
+**Dokumen yang diperbarui:** `docs/business-rules.md`, `docs/api-contract.md`, `docs/pages-and-routes.md`, `docs/design.md`, `docs/testing.md`, `docs/backend-sync.md`, `docs/progress.md`.
+**Commit:** 72ab3a2..c35583c (dan commit finalisasi CR3-08)
+**Verifikasi:** Skenario T-08 dan T-08a–T-08g lolos di mock; typecheck, lint, build lulus.
+**Rollback:** `git revert` rentang commit atau `git reset --hard pre-cr-03`
 
 ## [CR-02] DP dengan Persentase Bebas — 2026-11-25
 **Jenis:** perubahan aturan bisnis & kontrak API
