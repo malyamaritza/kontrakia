@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { Modal } from '@/components/ui/Modal'
 import { Button } from '@/components/ui/Button'
 import { MoneyText } from '@/components/shared/MoneyText'
-import { calcDpAmounts, isValidDpPercent } from '@/lib/payment'
+import { TypedConfirmDialog } from '@/components/shared/TypedConfirmDialog'
+import { calcDpAmounts, isValidDpPercent, getSchemeLabel } from '@/lib/payment'
 import { MIN_DP_PERCENT, MAX_DP_PERCENT, DEFAULT_DP_PERCENT } from '@/config/constants'
 import { useAwardJob } from '@/features/contracts/hooks'
 import { toast } from 'sonner'
@@ -34,6 +35,7 @@ export function AwardDialog({
   const [dpPercentError, setDpPercentError] = useState<string | null>(null)
   const [skipReason, setSkipReason] = useState('')
   const [reasonError, setReasonError] = useState<string | null>(null)
+  const [confirmOpen, setConfirmOpen] = useState(false)
 
   if (!selectedBid) return null
 
@@ -46,7 +48,7 @@ export function AwardDialog({
     ? calcDpAmounts(selectedBid.amount, numericDpPercent)
     : { dpAmount: 0, finalAmount: 0 }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleStepOneSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
     if (isNotLowest && skipReason.trim().length < 10) {
@@ -62,7 +64,10 @@ export function AwardDialog({
       }
     }
     setDpPercentError(null)
+    setConfirmOpen(true)
+  }
 
+  const handleConfirmAward = async () => {
     try {
       const contract = await awardMutation.mutateAsync({
         jobId,
@@ -75,6 +80,7 @@ export function AwardDialog({
       })
 
       toast.success('Pemenang berhasil dipilih dan kontrak telah dibuat!')
+      setConfirmOpen(false)
       onClose()
       navigate(`/requester/contracts/${contract.id}`)
     } catch (err: unknown) {
@@ -92,8 +98,10 @@ export function AwardDialog({
 
       if (data?.errors?.dp_percent?.[0]) {
         setDpPercentError(data.errors.dp_percent[0])
+        setConfirmOpen(false)
       } else if (data?.error_code === 'DP_PERCENT_INVALID') {
         setDpPercentError(data.message || 'Persentase DP harus bilangan bulat antara 10 dan 90.')
+        setConfirmOpen(false)
       }
 
       const msg = data?.message || 'Gagal memilih pemenang lelang.'
@@ -108,7 +116,7 @@ export function AwardDialog({
       title="Pilih Vendor & Buat Kontrak"
       maxWidth="lg"
     >
-      <form onSubmit={handleSubmit} className="space-y-6 pt-2">
+      <form onSubmit={handleStepOneSubmit} className="space-y-6 pt-2">
         {/* Ringkasan Bid Terpilih */}
         <div className="p-4 rounded-card bg-paper-sunken border border-line space-y-2 text-sm">
           <div className="flex items-center justify-between">
@@ -353,10 +361,50 @@ export function AwardDialog({
             size="md"
             isLoading={awardMutation.isPending}
           >
-            Pilih & Buat Kontrak
+            Lanjutkan
           </Button>
         </div>
       </form>
+
+      <TypedConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        actionKey="award_vendor"
+        title="Terima vendor ini?"
+        summary={
+          <div className="space-y-1">
+            <p>
+              <span className="text-ink-soft">Vendor:</span>{' '}
+              <strong>
+                {selectedBid.vendor?.display_name || 'Vendor'} (
+                {selectedBid.vendor?.entity_type === 'business' ? 'Badan Usaha' : 'Perorangan'})
+              </strong>
+            </p>
+            <p>
+              <span className="text-ink-soft">Nilai:</span>{' '}
+              <strong className="font-mono">
+                <MoneyText amount={selectedBid.amount} />
+              </strong>
+            </p>
+            <p>
+              <span className="text-ink-soft">Skema:</span>{' '}
+              <strong>
+                {getSchemeLabel({
+                  payment_scheme: paymentScheme,
+                  dp_percent: paymentScheme === 'dp_percentage' ? numericDpPercent : null,
+                })}
+              </strong>
+            </p>
+          </div>
+        }
+        consequences={[
+          'Kontrak dibuat dan menunggu persetujuan Vendor.',
+          'Isi kontrak tidak dapat diubah.',
+        ]}
+        confirmLabel="Terima vendor"
+        onConfirm={handleConfirmAward}
+        isPending={awardMutation.isPending}
+      />
     </Modal>
   )
 }
