@@ -1,4 +1,4 @@
-# TawarKerja — Frontend Platform Lelang Pekerjaan Sederhana
+# Kontrakia — Frontend Platform Lelang Pekerjaan Sederhana
 
 > **Tugas Kuliah:** Aplikasi web *reverse auction* (lelang terbalik) untuk jasa dan pekerjaan praktis sehari-hari (katering, konveksi/jahit, laundry, kebersihan, desain grafis, percetakan, dan dokumentasi acara).
 
@@ -6,7 +6,7 @@
 
 ## 1. Tentang Aplikasi
 
-**TawarKerja** memfasilitasi bertemunya **Pencari Jasa** (*requester*) yang mempublikasikan kebutuhan pekerjaan dengan **Vendor** (*vendor*) yang bersaing menawarkan harga terendah (*reverse auction*) hingga batas waktu lelang berakhir.
+**Kontrakia** memfasilitasi bertemunya **Pencari Jasa** (*requester*) yang mempublikasikan kebutuhan pekerjaan dengan **Vendor** (*vendor*) yang bersaing menawarkan harga terendah (*reverse auction*) hingga batas waktu lelang berakhir.
 
 ### Karakteristik & Aturan Utama:
 - **Dua Peran Utama:** Pencari Jasa dan Vendor, masing-masing dapat berupa **perorangan** (*individual*) atau **badan usaha** (*business*).

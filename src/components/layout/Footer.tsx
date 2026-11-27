@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Logo } from '@/components/brand/Logo'
 import { APP_NAME } from '@/config/constants'
 
 export function Footer() {
@@ -9,9 +10,9 @@ export function Footer() {
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-ink-soft/30">
           <div className="md:col-span-2 space-y-4">
-            <h2 className="font-display font-extrabold text-2xl text-paper tracking-tight">
-              {APP_NAME}
-            </h2>
+            <Link to="/" className="inline-block">
+              <Logo tone="inverse" className="text-2xl" />
+            </Link>
             <p className="text-sm text-paper/70 max-w-sm leading-relaxed">
               Platform reverse auction untuk pekerjaan dan jasa harian. Tulis kebutuhan pekerjaan Anda, vendor bersaing memberikan penawaran terbaik.
             </p>
@@ -75,7 +76,7 @@ export function Footer() {
         className="absolute -bottom-8 left-1/2 -translate-x-1/2 select-none pointer-events-none whitespace-nowrap font-display font-black text-[120px] md:text-[200px] leading-none text-brand-100 opacity-[0.06] tracking-tighter"
         aria-hidden="true"
       >
-        {APP_NAME.toUpperCase()}
+        {APP_NAME}
       </div>
     </footer>
   )

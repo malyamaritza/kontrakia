@@ -67,6 +67,19 @@ Satu CR per sesi. Gabungkan (merge) ke branch utama sebelum memulai CR berikutny
 
 ## Riwayat
 
+## [CR-01] Rebrand Kontrakia + Logo (Placeholder Wordmark) — 2026-11-27
+**Jenis:** identitas visual & teks (tanpa dampak backend)
+**Ringkasan:** Mengganti nama produk dari `TawarKerja` menjadi `Kontrakia` di seluruh kode, metadata, dan dokumen, serta membuat komponen `<Logo />` dengan placeholder wordmark teks. Task CR1-04 (`Integrasi logo final`) tetap `BLOCKED` menunggu aset dari pemilik proyek.
+**Perubahan:**
+- Ditambah: `src/components/brand/Logo.tsx` (placeholder wordmark `"Kontrakia"`), metadata OG & `theme-color` di `index.html`.
+- Diubah: `APP_NAME` di `src/config/constants.ts`, `package.json`, `Navbar.tsx`, `Sidebar.tsx`, `Footer.tsx`, `HomePage.tsx`, `StyleguidePage.tsx`, `App.tsx`, `README.md`, `docs/architecture.md`, `docs/design.md`.
+- Dihapus: seluruh kemunculan `TawarKerja` di `src/`, `index.html`, `package.json`, dan `README.md`.
+**Dampak API/backend:** tidak ada.
+**Dokumen yang diperbarui:** `README.md`, `docs/architecture.md`, `docs/design.md`, `docs/progress.md`.
+**Commit:** f26d6d6..d7f3616 (dan commit finalisasi CR1-08)
+**Verifikasi:** Audit grep `tawarkerja` bersih; typecheck, lint, build lulus.
+**Rollback:** `git revert` rentang commit atau `git reset --hard pre-cr-01`
+
 ## [CR-06] Validasi Ketik Kalimat (Terima Vendor & Terima Kontrak) — 2026-11-27
 **Jenis:** perilaku UI (tanpa dampak backend)
 **Ringkasan:** Aksi mengikat secara hukum/uang (`award_vendor` dan `approve_contract`) kini mewajibkan pengguna mengetik kalimat persetujuan secara manual di `TypedConfirmDialog` sebelum tombol aksi aktif.

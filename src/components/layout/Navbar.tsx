@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { APP_NAME } from '@/config/constants'
+import { Logo } from '@/components/brand/Logo'
 import { Button } from '@/components/ui/Button'
 import { useMe, useLogout } from '@/features/auth/hooks'
 import { Menu, X, ArrowUpRight, User, LogOut, LayoutDashboard } from 'lucide-react'
@@ -38,9 +38,7 @@ export function Navbar() {
       <div className="max-w-[1200px] mx-auto h-full px-5 md:px-8 flex items-center justify-between">
         {/* Brand */}
         <Link to="/" className="flex items-center gap-2 group">
-          <span className="font-display font-extrabold text-2xl text-brand-600 tracking-tight group-hover:text-brand-700 transition-colors">
-            {APP_NAME}
-          </span>
+          <Logo className="text-2xl group-hover:text-brand-700 transition-colors" />
         </Link>
 
         {/* Desktop Nav */}

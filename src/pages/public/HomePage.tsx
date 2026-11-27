@@ -155,7 +155,7 @@ export function HomePage() {
       {/* 3. Cara Kerja */}
       <section id="cara-kerja" className="max-w-[1200px] mx-auto px-5 md:px-8">
         <div className="text-center max-w-xl mx-auto mb-12">
-          <h2 className="font-display font-bold text-2xl md:text-3xl text-ink">Cara Kerja TawarKerja</h2>
+          <h2 className="font-display font-bold text-2xl md:text-3xl text-ink">Cara Kerja {APP_NAME}</h2>
           <p className="text-sm text-ink-soft mt-2">Tiga langkah mudah menyelesaikan kebutuhan jasa Anda.</p>
         </div>
 
