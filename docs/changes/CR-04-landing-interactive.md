@@ -105,7 +105,7 @@ Lihat `docs/landing-assets-guide.md`: gaya ilustrasi, prompt gambar 9 kategori, 
 | CR4-02 | Perbarui dokumen §9 | Konsisten | DONE |
 | CR4-03 | Infrastruktur gerak: `useInView`, `useScrollProgress`, `useReducedMotion`, `useCountUp`, token gerak CSS, `LandingSection`, garis progres scroll, scrollspy navbar | Dipakai semua bagian | DONE |
 | CR4-04 | Set **ikon unik 9 kategori** (SVG duotone, grid 48px, goresan konsisten) + ikon pendukung (gembok, bilah terbagi, jam, lonceng) di `components/icons/` | Sembilan ikon berbeda bentuk, satu keluarga gaya | DONE |
-| CR4-05 | Aset gambar kategori dari `public/landing/categories/` + komponen `CategoryImage` (lazy, rasio tetap); SVG pengganti bila belum ada | Tanpa CLS | TODO |
+| CR4-05 | Aset gambar kategori dari `public/landing/categories/` + komponen `CategoryImage` (lazy, rasio tetap); SVG pengganti bila belum ada | Tanpa CLS | DONE (SVG pengganti) |
 | CR4-06 | **Hero**: ilustrasi berlapis + chip kategori + mini lelang interaktif + ambient + tombol jeda | Bisa dicoba; berhenti di luar layar | TODO |
 | CR4-07 | **Pernah begini?**: morph berantakan → tertata (terhubung scroll) | Sesuai §4 | TODO |
 | CR4-08 | **Cara kerja** pinned + saklar perspektif + panel visual per langkah; mobile = swipe + titik | Dua perspektif × 4 langkah | TODO |
