@@ -123,6 +123,7 @@ Kontrak menjadi `closed` otomatis (oleh backend) saat hasil diterima dan semua p
 ## 6. Matriks Aksi UI (implementasi: `features/contracts/permissions.ts`)
 
 Satu modul murni (tanpa React) yang dipakai semua halaman. Jangan menyebar `if (status === ...)` di komponen.
+*(Catatan UI: aksi mengikat seperti memilih vendor dan menyetujui kontrak menggunakan `TypedConfirmDialog` sebagai pengaman tampilan; validasi bisnis tetap di backend.)*
 
 ### 6.1 Pekerjaan
 

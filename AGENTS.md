@@ -59,6 +59,7 @@ Jika ada yang bertentangan atau ambigu: **jangan menebak diam-diam**. Pilih opsi
 - Upload file hanya: **PDF, JPG, JPEG, PNG**, maksimal **5 MB** (validasi di frontend + tangani error server).
 - Responsif: bisa dipakai di layar 360px sampai desktop.
 - Waktu: tampilkan dalam zona waktu pengguna; timer lelang memakai **offset waktu server** (dari `meta.timestamp`), bukan jam perangkat semata.
+- Aksi mengikat (award, setujui kontrak) memakai `TypedConfirmDialog` (validasi ketik kalimat persetujuan).
 
 ### DILARANG
 - Payment gateway, escrow, rekening bersama, integrasi bank, transfer otomatis, tanda tangan elektronik.

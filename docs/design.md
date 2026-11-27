@@ -166,7 +166,8 @@ html { background: var(--color-paper); color: var(--color-ink); font-family: var
 | **Pagination** | Tombol Sebelumnya/Berikutnya + "Halaman 2 dari 5". |
 | **Modal / Dialog** | Overlay `ink/40`, panel putih radius `card`, bayangan `float`, lebar maks 480px (aksi) / 640px (form). Mobile: tampil sebagai panel dari bawah. Fokus terkunci, ESC menutup. |
 | **ReasonDialog** | Dialog dengan textarea alasan (wajib, min. 10 karakter), tombol "Batal" + tombol aksi (danger bila destruktif). Dipakai: batalkan pekerjaan, minta perbaikan, tolak pembayaran, lewati bid termurah. |
-| **ConfirmDialog** | Pertanyaan singkat + dua tombol. Dipakai: terima hasil, setujui kontrak, konfirmasi pembayaran. |
+| **ConfirmDialog** | Pertanyaan singkat + dua tombol. Dipakai: terima hasil, konfirmasi pembayaran. |
+| **TypedConfirmDialog** | Dialog konfirmasi dengan ringkasan + ketik kalimat persetujuan (paste diblokir). Dipakai: terima vendor (award), setujui kontrak. |
 | **FileUpload** | Area putus-putus radius `field`; tampilkan tipe & batas ("PDF, JPG, PNG — maks 5 MB"); setelah dipilih tampilkan nama file + ukuran + tombol hapus; error validasi di bawah. |
 | **Toast (sonner)** | Pojok kanan atas (desktop) / atas tengah (mobile). Sukses & error. Tidak menutup otomatis untuk error 5 detik+. |
 | **Accordion** | Satu pertanyaan per baris, ikon plus/minus, garis `line`. |
@@ -297,7 +298,7 @@ Bahasa Indonesia sehari-hari yang sopan, kalimat pendek, kata kerja aktif, **sen
 | Publikasi | Publikasikan | Pekerjaan dipublikasikan. |
 | Batal pekerjaan | Batalkan pekerjaan | Pekerjaan dibatalkan. |
 | Bid | Ajukan penawaran | Penawaran terkirim. |
-| Pilih pemenang | Pilih & buat kontrak | Vendor dipilih. Kontrak menunggu persetujuan. |
+| Pilih pemenang | Terima vendor | Vendor dipilih. Kontrak menunggu persetujuan. |
 | Setujui kontrak | Setujui kontrak | Persetujuan Anda tercatat. |
 | Pembaruan | Kirim pembaruan | Pembaruan terkirim. |
 | Hasil selesai | Kirim hasil pekerjaan | Hasil terkirim untuk diperiksa. |

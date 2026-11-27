@@ -142,7 +142,7 @@ Tab status: Semua · Draft · Dibuka · Ditutup/Evaluasi · Mendapat vendor (`aw
 - Header + status + `Countdown` bila `open`.
 - Panel info pekerjaan (read-only) + tombol sesuai status (`business-rules.md` §6.1): Edit (draft), Publikasikan (draft), Batalkan (open, `ReasonDialog`).
 - Bagian **Penawaran**: daftar bid urut termurah (polling saat `open`; read-only). Saat `closed/evaluating`: tombol **Pilih vendor** per baris → `AwardDialog`.
-- `AwardDialog`: ringkasan vendor + harga; pilihan **skema pembayaran** (2 kartu radio: Pelunasan 100% atau DP dengan input persentase 10%–90%, chip cepat 30 / 50 / 70, angka *perkiraan* DP & pelunasan dinamis); bila bid bukan valid termurah → textarea **alasan wajib**; tombol "Pilih & buat kontrak". Sukses → ke `/requester/contracts/:id`.
+- `AwardDialog`: 2 langkah — (1) ringkasan vendor + harga, pilihan **skema pembayaran** (2 kartu radio: Pelunasan 100% atau DP dengan input persentase 10%–90%, chip cepat 30 / 50 / 70, angka *perkiraan* DP & pelunasan dinamis), bila bid bukan valid termurah → textarea **alasan wajib**; (2) `TypedConfirmDialog` (`award_vendor`) dengan ringkasan vendor, nilai, skema, dan ketik `saya menerima vendor ini` → tombol "Terima vendor". Sukses → ke `/requester/contracts/:id`.
 - `no_award`: EmptyState + tombol "Buat pekerjaan baru".
 - `awarded`/`contracted`: kartu tautan ke kontrak.
 - `cancelled`: tampilkan alasan.
@@ -156,7 +156,7 @@ Tab: Perlu persetujuan (`awaiting_approval`) · Berjalan (`active`,`in_progress`
 ### 3.11 Detail kontrak — `design.md` §7.4. Bagian:
 1. **Header + `ContractStepper`.**
 2. **Ringkasan kontrak:** pihak (nama tampilan, jenis profil, telepon), pekerjaan (judul, kategori, ruang lingkup, jumlah, lokasi), nilai kesepakatan, jadwal (mulai, tenggat), skema pembayaran + persentase & nominal DP/pelunasan dinamis, lampiran.
-3. **Persetujuan:** status & waktu masing-masing pihak; tombol **Setujui kontrak** bila `canApprove` (dengan `ConfirmDialog`). Info bila `awaiting_approval`: *"Kontrak aktif setelah kedua pihak menyetujui. Jika Vendor tidak menyetujui, buat permintaan pekerjaan baru."*
+3. **Persetujuan:** status & waktu masing-masing pihak; tombol **Setujui kontrak** bila `canApprove` (dengan `TypedConfirmDialog` `approve_contract`: ketik `saya menerima kontrak ini`). Info bila `awaiting_approval`: *"Kontrak aktif setelah kedua pihak menyetujui. Jika Vendor tidak menyetujui, buat permintaan pekerjaan baru."*
 4. **Pembayaran** (`PaymentPanel`) — lihat 3.13.
 5. **Pekerjaan & pembaruan:** `WorkUpdateTimeline` (terbaru di atas; tipe, penulis, waktu, deskripsi, lampiran). Aksi sesuai peran:
    - Vendor: **Kirim pembaruan** (deskripsi wajib, lampiran opsional), **Kirim hasil pekerjaan** (deskripsi wajib + lampiran wajib). Banner bila menunggu DP: *"Menunggu DP dikonfirmasi sebelum Anda mulai bekerja."*
