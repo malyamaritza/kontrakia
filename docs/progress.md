@@ -164,6 +164,7 @@ Hal yang ambigu di dokumen, pilihan sederhana yang diambil, dan pertanyaan untuk
 |---|---|---|---|---|---|
 | 1 | 2026-11-25 | S10 / S10-01, S10-02 | Backend nyata Laravel belum tersedia saat fase pengerjaan | S10-01 dan S10-02 ditunda (DEFERRED); verifikasi QA, checklist testing.md, README, dan skrip demo difokuskan dan diselesaikan penuh pada mode mock (`VITE_USE_MOCK=true`) | DEFERRED |
 | 2 | 2026-11-25 | CR-02 / CR2-01 | Spesifikasi §10.3 semula menyatakan persentase DP bebas tidak didukung | Sengaja diubah oleh CR-02 agar Pencari Jasa dapat menentukan persentase DP bebas (10% - 90%) | DISEPAKATI |
+| 3 | 2026-11-27 | CR-03 / CR3-01 | Spesifikasi §2.4 & §13.4 semula menyatakan Vendor tidak melihat penawar lain | Dilonggarkan oleh CR-03: Vendor login dapat melihat papan penawar (`GET /jobs/{id}/bidders`) tanpa pesan/kontak/riwayat bid lama | DISEPAKATI |
 
 ## 6. Blocker
 
@@ -177,7 +178,7 @@ Hal yang ambigu di dokumen, pilihan sederhana yang diambil, dan pertanyaan untuk
 |---|---|---|---|---|---|
 | CR-01 | Rebrand Kontarkia + logo | TODO | cr/01-rebrand-kontarkia | 0/8 | |
 | CR-02 | DP persentase bebas | DONE | cr/02-dp-percentage | 11/11 | 2026-11-25 |
-| CR-03 | Vendor melihat penawar lain | TODO | cr/03-vendor-sees-bidders | 0/8 | |
+| CR-03 | Vendor melihat penawar lain | DOING | cr/03-vendor-sees-bidders | 1/8 | |
 | CR-04 | Landing page interaktif & beranimasi | TODO | cr/04-landing-interactive | 0/16 | |
 | CR-05 | Identitas peran, urgensi, badge notifikasi | TODO | cr/05-role-identity-priority-badges | 0/11 | |
 | CR-06 | Validasi ketik (terima vendor/kontrak) | TODO | cr/06-typed-confirmation | 0/8 | |

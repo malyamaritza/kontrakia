@@ -1,6 +1,6 @@
 # CR-03 — Vendor Dapat Melihat Penawar Lain
 
-- **Status:** TODO
+- **Status:** DOING
 - **Dibuat:** 2026-11-25
 - **Branch:** `cr/03-vendor-sees-bidders` · **Tag rollback:** `pre-cr-03`
 - **Jenis:** perubahan aturan bisnis + endpoint baru (berdampak ke backend)
@@ -79,7 +79,7 @@ Tamu: 401. Pencari Jasa non-pemilik: 403. Endpoint `GET /jobs/{id}/bids` tidak b
 
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR3-01 | **Analisis dampak** (komponen detail pekerjaan, hook bid, mock, dokumen) dan isi §9 | Daftar lengkap, belum ada kode diubah | TODO |
+| CR3-01 | **Analisis dampak** (komponen detail pekerjaan, hook bid, mock, dokumen) dan isi §9 | Daftar lengkap, belum ada kode diubah | DONE |
 | CR3-02 | Perbarui dokumen di §5 | Konsisten | TODO |
 | CR3-03 | `types/api.ts` (`Bidder`), `services/bids.ts`, hook `useBidders(jobId)` dengan polling 10 dtk saat `open` | Typecheck lulus | TODO |
 | CR3-04 | Mock `GET /jobs/{id}/bidders`: aturan akses D1, satu baris per vendor, tanpa field terlarang D3, `is_me`, `is_winner`; seed ≥ 4 penawar di satu pekerjaan | Mock sesuai kontrak | TODO |
@@ -103,7 +103,29 @@ Tamu: 401. Pencari Jasa non-pemilik: 403. Endpoint `GET /jobs/{id}/bids` tidak b
 
 ## 9. Hasil Analisis Dampak (diisi agent di CR3-01)
 
-_Daftar file & fungsi terdampak: …_
+Daftar file, fungsi, dan komponen terdampak:
+
+1. **Dokumentasi:**
+   - `docs/business-rules.md`: §5 hak akses (baris "Lihat daftar bid" dibedakan dengan "Lihat papan penawar"), §6.1, §7 privasi (dilonggarkan hanya untuk papan penawar bagi Vendor login).
+   - `docs/api-contract.md`: §2 tipe `Bidder`, §3.3 endpoint baru `GET /jobs/{id}/bidders`, §8 seed mock.
+   - `docs/pages-and-routes.md`: §3.5 panel kanan vendor (`/jobs/:id`) & §3.9.
+   - `docs/design.md`: §7.2 wireframe detail pekerjaan (tambah `BidderLeaderboard` di bawah `BidPanel`).
+   - `docs/testing.md`: T-08 diperjelas + skenario baru T-08a s.d. T-08g.
+   - `docs/backend-sync.md`: Penambahan Q-24 s.d. Q-26.
+   - `docs/progress.md`: §5 deviasi resmi dan §7 status CR-03.
+
+2. **Tipe API, Service & Hook:**
+   - `src/types/api.ts`: Tambah interface `Bidder`.
+   - `src/services/bids.ts`: Tambah `getJobBidders(jobId)`.
+   - `src/features/bids/hooks.ts`: Tambah `useBidders(jobId, isOpen, enabled)`.
+
+3. **Mock Backend & Seed:**
+   - `src/mocks/handlers/bids.ts`: Tambah handler `GET /jobs/:id/bidders` (validasi peran & akses D1, agregasi 1 baris per vendor urut termurah, tanpa field terlarang D3, `is_me`, `is_winner`).
+   - `src/mocks/seed.ts`: Tambah minimal 4 penawar berbeda (dengan beberapa vendor) pada satu pekerjaan terbuka agar papan penawar dapat diuji.
+
+4. **Komponen & Halaman UI:**
+   - `src/features/bids/BidderLeaderboard.tsx` *(baru)*: Komponen papan penawar untuk Vendor login (dan versi ringkas untuk Tamu) dengan state loading/kosong/error, a11y, responsif 360px.
+   - `src/pages/public/JobDetailPage.tsx`: Integrasi `BidderLeaderboard` di kolom kanan di bawah `BidPanel`.
 
 ## 10. Audit & Catatan Pelaksanaan (diisi agent)
 
