@@ -193,7 +193,7 @@ Peristiwa yang menghasilkan notifikasi (untuk backend & mock): bid baru di peker
 | CR5-07 | Notifikasi wajib: `services/notifications.ts`, hook (polling 30 dtk), mock (peristiwa §4.3), `unread-summary`, `read-all`, halaman notifikasi, dropdown lonceng | Notifikasi tercipta saat aksi di mock | DONE |
 | CR5-08 | `CountBadge` di sidebar, lonceng, tombol menu mobile, judul tab; animasi denyut; tandai terbaca saat membuka notifikasi/objek terkait | Badge naik/turun benar | DONE |
 | CR5-09 | Penanda urgensi pada baris daftar pekerjaan/kontrak/pembayaran | Konsisten dengan dashboard | DONE |
-| CR5-10 | Uji §8 + a11y (tidak hanya warna) + QA 360/1280 + review dengan `references/review-checklist.md` | Semua OK | TODO |
+| CR5-10 | Uji §8 + a11y (tidak hanya warna) + QA 360/1280 + review dengan `references/review-checklist.md` | Semua OK | DONE |
 | CR5-11 | Audit, changelog, `progress.md` §7; **berhenti** dan lapor | Terisi | TODO |
 
 ## 8. Skenario Uji
