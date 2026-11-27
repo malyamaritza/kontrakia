@@ -330,6 +330,14 @@ Bahasa Indonesia sehari-hari yang sopan, kalimat pendek, kata kerja aktif, **sen
 - **Warna:** hanya warna token (Hutan `#1F7A4D`, Tinta `#10241A`, aksen `#F2C14E`, putih untuk inverse). Satu warna (monokrom) diperbolehkan.
 - **Dilarang:** meregangkan, memutar, menambah bayangan/gradien/outline, mengganti font wordmark (wajib Bricolage Grotesque bobot 700, sentence case), atau menaruh di latar yang kontrasnya rendah.
 - **Selaras dengan sistem desain:** simbol K dengan langkah menurun melambangkan mekanisme *reverse auction* (penawaran harga turun) sekaligus kesepakatan kerja yang tegas.
+
+## 13. Peran, Urgensi & Notifikasi (CR-05)
+
+- **Identitas Peran:** `DashboardLayout` memasang `data-role="requester|vendor"`. Ruang Pencari Jasa menggunakan aksen Hutan (`#1F7A4D`); ruang Vendor menggunakan aksen Anggur (`#6B3FA0`, teks `#4B2A78`). Selalu disertai chip peran (ikon + teks) di topbar dan judul ruang di sidebar.
+- **Urgensi × Kepentingan:**
+  - *Urgensi* (seberapa cepat): `critical` ("Segera", merah + alarm), `today` ("Hari ini", kuning + jam), `soon` ("Beberapa hari", biru + kalender), `calm` ("Santai", netral).
+  - *Kepentingan* (dampak): `money` ("Menyangkut uang", koin), `commitment` ("Mengikat kerja sama", segel), `progress` ("Kemajuan pekerjaan", roda gigi), `info` ("Informasi", info). Item `money` & `commitment` mendapat kartu bertepi tebal 2px.
+- **Badge Notifikasi:** `CountBadge` merah (`danger`) pada item sidebar, ikon lonceng, tombol menu mobile, dan judul tab `(N) Kontrakia`. Berdenyut sekali saat jumlah naik (tanpa animasi pada `reduced-motion`).
 6. Pekerjaan apa saja yang cocok? — Katering, jahit, laundry, desain, percetakan, kebersihan, dokumentasi, dan sejenisnya; bukan proyek konstruksi besar.
 
 ## 10. Aksesibilitas & Checklist QA Visual

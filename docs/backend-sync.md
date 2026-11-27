@@ -67,6 +67,9 @@ Status: `OPEN` / `DISEPAKATI` / `DITOLAK`. Saat disepakati, perbarui `api-contra
 | Q-24 | Endpoint baru `GET /jobs/{id}/bidders` (CR-03) | Akses untuk semua Vendor login dan Pencari Jasa pemilik (Tamu 401, Pencari Jasa lain 403) | 1 baris per vendor urut `amount` naik, status `open`/`closed`/`evaluating`/`awarded`/`contracted`/`cancelled`/`no_award` | OPEN | Usulan CR-03 |
 | Q-25 | Penyamaran `display_name` penawar (CR-03) | Apakah `display_name` di papan penawar perlu disamarkan (misal "Kat••••• B••")? | Default: nama tampilan asli (`PublicParty.display_name`). Jika perlu disamarkan, cukup diubah dari backend | OPEN | Usulan CR-03 |
 | Q-26 | Privasi payload `bidders` (CR-03) | Payload **tidak boleh** memuat `message`, `vendor_id`, kontak, alamat, atau bid `superseded` | Frontend memverifikasi via tab Network | OPEN | Usulan CR-03 |
+| Q-27 | Endpoint notifikasi wajib (CR-05) | `GET /notifications/unread-summary` (`{ total, by_menu }`), `POST /notifications/read-all`, dan field `menu: MenuKey \| null` pada `AppNotification` | Polling 30 dtk di frontend; membuka objek terkait menandai notifikasi terbaca | OPEN | Usulan CR-05 |
+| Q-28 | `needs_action[]` pada dashboard (CR-05) | Kedua endpoint dashboard mengembalikan `needs_action: ActionItem[]` | Menggantikan penurunan sisi klien untuk daftar "Perlu tindakan Anda" | OPEN | Usulan CR-05 |
+| Q-29 | Peristiwa notifikasi server-side (CR-05) | Notifikasi dibuat server-side untuk peristiwa bid baru, terlampaui, lelang ditutup, terpilih, kontrak menunggu/aktif, progres/hasil, revisi, pembayaran | Daftar lengkap di CR-05 §4.3 | OPEN | Usulan CR-05 |
 
 ## 5. Rekonsiliasi Saat Integrasi (S10-02)
 
