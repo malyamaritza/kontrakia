@@ -1,6 +1,6 @@
 # CR-05 — Interface Lebih Intuitif: Identitas Peran, Urgensi & Kepentingan, Badge Notifikasi
 
-- **Status:** DOING
+- **Status:** DONE
 - **Dibuat:** 2026-11-25
 - **Branch:** `cr/05-role-identity-priority-badges` · **Tag rollback:** `pre-cr-05`
 - **Jenis:** tampilan + perilaku UI + endpoint notifikasi/dashboard (berdampak ke backend)
@@ -194,7 +194,7 @@ Peristiwa yang menghasilkan notifikasi (untuk backend & mock): bid baru di peker
 | CR5-08 | `CountBadge` di sidebar, lonceng, tombol menu mobile, judul tab; animasi denyut; tandai terbaca saat membuka notifikasi/objek terkait | Badge naik/turun benar | DONE |
 | CR5-09 | Penanda urgensi pada baris daftar pekerjaan/kontrak/pembayaran | Konsisten dengan dashboard | DONE |
 | CR5-10 | Uji §8 + a11y (tidak hanya warna) + QA 360/1280 + review dengan `references/review-checklist.md` | Semua OK | DONE |
-| CR5-11 | Audit, changelog, `progress.md` §7; **berhenti** dan lapor | Terisi | TODO |
+| CR5-11 | Audit, changelog, `progress.md` §7; **berhenti** dan lapor | Terisi | DONE |
 
 ## 8. Skenario Uji
 
@@ -227,4 +227,4 @@ Peristiwa yang menghasilkan notifikasi (untuk backend & mock): bid baru di peker
 
 ## 10. Catatan Pelaksanaan (diisi agent)
 
-_Catatan: …_
+_Catatan: Seluruh 11 task CR-05 selesai berurutan pada branch `cr/05-role-identity-priority-badges` (dari `main`). Identitas peran (`data-role="requester|vendor"`, aksen Hutan/Anggur, chip peran, pengelompokan menu), sistem prioritas Urgensi × Kepentingan (`config/priority.ts`, `lib/priority.ts`, `NeedsActionList`, `NextStepBanner`, `UrgencyChip`), serta notifikasi wajib (`services/notifications.ts`, `CountBadge` di sidebar/lonceng/mobile/judul tab) telah terpasang dan terverifikasi. Skor review design-craft: 38/40._

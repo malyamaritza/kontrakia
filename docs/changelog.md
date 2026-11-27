@@ -25,7 +25,7 @@ Tambahkan bagian berikut (agent membuatnya saat CR pertama dimulai):
 | CR-02 | DP persentase bebas | DONE | cr/02-dp-percentage | 11/11 | 2026-11-25 |
 | CR-03 | Vendor melihat penawar lain | DONE | cr/03-vendor-sees-bidders | 8/8 | 2026-11-27 |
 | CR-04 | Landing page interaktif & beranimasi | TODO | cr/04-landing-interactive | 0/16 | |
-| CR-05 | Identitas peran, urgensi, badge notifikasi | TODO | cr/05-role-identity-priority-badges | 0/11 | |
+| CR-05 | Identitas peran, urgensi, badge notifikasi | DONE | cr/05-role-identity-priority-badges | 11/11 | 2026-11-27 |
 | CR-06 | Validasi ketik (terima vendor/kontrak) | DONE | cr/06-typed-confirmation | 8/8 | 2026-11-27 |
 ```
 
@@ -66,6 +66,18 @@ Satu CR per sesi. Gabungkan (merge) ke branch utama sebelum memulai CR berikutny
 ---
 
 ## Riwayat
+
+## [CR-05] Identitas Peran, Urgensi & Kepentingan, Badge Notifikasi — 2026-11-27
+**Jenis:** tampilan + perilaku UI + endpoint notifikasi/dashboard
+**Ringkasan:** Memperjelas identitas ruang Pencari Jasa (Hutan `#1F7A4D`) dan Vendor (Anggur `#6B3FA0`), memisahkan sumbu Urgensi dan Kepentingan pada daftar tindakan dashboard & daftar kontrak/pembayaran, serta mewajibkan notifikasi dengan `CountBadge` di sidebar, lonceng, menu mobile, dan judul tab.
+**Perubahan:**
+- Ditambah: token peran & `data-role` di `src/index.css`; `src/config/priority.ts`, `src/lib/priority.ts` + `priority.test.ts`; `UrgencyChip`, `ImportanceMark`, `NeedsActionList`, `NextStepBanner`, `CountBadge`; `src/services/notifications.ts`, `src/features/notifications/hooks.ts`; mock `/notifications/unread-summary` & `needs_action`.
+- Diubah: `Sidebar.tsx`, `DashboardLayout.tsx`, `navigation.ts`, `RequesterDashboardPage.tsx`, `VendorDashboardPage.tsx`, `ContractDetailPage.tsx`, `ContractsListPage.tsx`, `PaymentsSummaryPage.tsx`.
+**Dampak API/backend:** Q-27 (`GET /notifications/unread-summary`, `POST /notifications/read-all`, field `menu`), Q-28 (`needs_action[]` di dashboard), Q-29 (peristiwa notifikasi server-side).
+**Dokumen yang diperbarui:** `docs/design.md` (§13), `docs/backend-sync.md`, `docs/testing.md`, `docs/progress.md`.
+**Commit:** 856ec79..1426efa (dan commit finalisasi CR5-11)
+**Verifikasi:** Skenario F-16–F-23 lolos di mock; 25 unit test vitest lulus; typecheck, lint, build lulus.
+**Rollback:** `git revert` rentang commit atau `git reset --hard pre-cr-05`
 
 ## [CR-01b] Integrasi Logo Final Kontrakia — 2026-11-27
 **Jenis:** identitas visual
