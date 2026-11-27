@@ -17,6 +17,16 @@
   --color-brand-600: #1F7A4D;
   --color-brand-700: #166039;
 
+  --color-role-requester: #1F7A4D;
+  --color-role-requester-soft: #E7F3EC;
+  --color-role-vendor: #6B3FA0;
+  --color-role-vendor-soft: #F1EAF8;
+  --color-role-vendor-fg: #4B2A78;
+
+  --color-accent: var(--accent, #1F7A4D);
+  --color-accent-soft: var(--accent-soft, #E7F3EC);
+  --color-accent-fg: var(--accent-fg, #166039);
+
   --color-signal: #F2C14E;
   --color-signal-soft: #FFF3D1;
 
@@ -32,6 +42,18 @@
   --radius-hero: 2rem;
 
   --shadow-float: 0 12px 32px rgb(16 36 26 / 0.16);
+}
+
+[data-role="requester"] {
+  --accent: var(--color-role-requester);
+  --accent-soft: var(--color-role-requester-soft);
+  --accent-fg: #166039;
+}
+
+[data-role="vendor"] {
+  --accent: var(--color-role-vendor);
+  --accent-soft: var(--color-role-vendor-soft);
+  --accent-fg: var(--color-role-vendor-fg);
 }
 
 body {

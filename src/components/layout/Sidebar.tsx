@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
-import { getNavigationByRole } from '@/config/navigation'
+import { getNavGroupsByRole, getPrimaryActionByRole } from '@/config/navigation'
 import type { Role } from '@/types/api'
 import { cn } from '@/lib/cn'
 
@@ -12,71 +12,86 @@ export interface SidebarProps {
 
 export function Sidebar({ role, onNavigate, className }: SidebarProps) {
   const location = useLocation()
-  const navItems = getNavigationByRole(role)
+  const navGroups = getNavGroupsByRole(role)
+  const primaryAction = getPrimaryActionByRole(role)
+  const PrimaryIcon = primaryAction.icon
 
   return (
     <aside
       className={cn(
-        'w-[264px] h-full bg-surface border-r border-line flex flex-col justify-between p-4 shrink-0',
+        'w-[264px] h-full bg-surface border-r border-line flex flex-col justify-between p-4 shrink-0 overflow-y-auto',
         className
       )}
     >
       <div>
-        {/* Brand */}
-        <div className="px-3 py-4 mb-3 border-b border-line">
+        {/* Brand & Role Space Title */}
+        <div className="px-3 py-3 mb-3 border-b border-line">
           <Link to="/">
             <Logo className="text-2xl" />
           </Link>
-          <div className="mt-1">
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">
-              {role === 'requester' ? 'Pencari Jasa' : 'Vendor'}
+          <div className="mt-2">
+            <span className="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-accent-soft text-accent-fg">
+              {role === 'requester' ? 'Ruang Pencari Jasa' : 'Ruang Vendor'}
             </span>
           </div>
         </div>
 
-        {/* Navigation list */}
-        <nav className="space-y-1">
-          {navItems.map((item) => {
-            const Icon = item.icon
-            const isActive = location.pathname === item.href
+        {/* Primary Action */}
+        <div className="mb-4">
+          <Link
+            to={primaryAction.href}
+            onClick={onNavigate}
+            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-field bg-accent hover:opacity-90 text-white font-semibold text-sm transition-opacity shadow-xs"
+          >
+            <PrimaryIcon className="w-4 h-4" />
+            <span>{primaryAction.label}</span>
+          </Link>
+        </div>
 
-            if (item.isHighlight) {
-              return (
-                <div key={item.href} className="pt-2 pb-2">
-                  <Link
-                    to={item.href}
-                    onClick={onNavigate}
-                    className="flex items-center gap-3 px-4 py-2.5 rounded-field bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-colors shadow-xs"
-                  >
-                    <Icon className="w-4 h-4" />
-                    <span>{item.label}</span>
-                  </Link>
-                </div>
-              )
-            }
+        {/* Grouped Navigation */}
+        <nav className="space-y-4" aria-label="Menu navigasi">
+          {navGroups.map((group) => (
+            <div key={group.title}>
+              <p className="px-3 pb-1 text-xs font-semibold text-ink-soft">
+                {group.title}
+              </p>
+              <div className="space-y-0.5">
+                {group.items.map((item) => {
+                  const Icon = item.icon
+                  const isActive = location.pathname === item.href
 
-            return (
-              <Link
-                key={item.href}
-                to={item.href}
-                onClick={onNavigate}
-                className={cn(
-                  'flex items-center gap-3 px-3 py-2.5 rounded-field text-sm font-medium transition-colors',
-                  isActive
-                    ? 'bg-brand-50 text-brand-700 font-semibold'
-                    : 'text-ink-soft hover:bg-paper hover:text-ink'
-                )}
-              >
-                <Icon className={cn('w-4 h-4', isActive ? 'text-brand-600' : 'text-ink-soft')} />
-                <span>{item.label}</span>
-              </Link>
-            )
-          })}
+                  return (
+                    <Link
+                      key={item.href}
+                      to={item.href}
+                      onClick={onNavigate}
+                      className={cn(
+                        'flex items-center justify-between gap-3 px-3 py-2 rounded-field text-sm font-medium transition-colors',
+                        isActive
+                          ? 'bg-accent-soft text-accent-fg font-semibold'
+                          : 'text-ink-soft hover:bg-paper hover:text-ink'
+                      )}
+                    >
+                      <span className="flex items-center gap-3 min-w-0">
+                        <Icon className={cn('w-4 h-4 shrink-0', isActive ? 'text-accent-fg' : 'text-ink-soft')} />
+                        <span className="truncate">{item.label}</span>
+                      </span>
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
       </div>
 
-      <div className="p-3 border-t border-line text-xs text-ink-soft">
-        <p>Beralih ke <Link to="/" className="text-brand-600 font-semibold hover:underline">Halaman Publik</Link></p>
+      <div className="p-3 mt-4 border-t border-line text-xs text-ink-soft">
+        <p>
+          Beralih ke{' '}
+          <Link to="/" className="text-accent-fg font-semibold hover:underline">
+            Halaman Publik
+          </Link>
+        </p>
       </div>
     </aside>
   )

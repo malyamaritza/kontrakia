@@ -4,7 +4,7 @@ import { Sidebar } from '@/components/layout/Sidebar'
 import { useMe, useLogout } from '@/features/auth/hooks'
 import { useNotifications } from '@/features/dashboard/hooks'
 import type { Role } from '@/types/api'
-import { Menu, X, User as UserIcon, LogOut, Bell } from 'lucide-react'
+import { Menu, X, User as UserIcon, LogOut, Bell, ClipboardList, Store } from 'lucide-react'
 import { toast } from 'sonner'
 
 export interface DashboardLayoutProps {
@@ -34,7 +34,7 @@ export function DashboardLayout({ role }: DashboardLayoutProps) {
   const notificationsRoute = role === 'requester' ? '/requester/notifications' : '/vendor/notifications'
 
   return (
-    <div className="min-h-screen flex bg-paper text-ink">
+    <div data-role={role} className="min-h-screen flex bg-paper text-ink">
       {/* Desktop Sidebar */}
       <div className="hidden lg:block h-screen sticky top-0 print:hidden">
         <Sidebar role={role} />
@@ -76,8 +76,18 @@ export function DashboardLayout({ role }: DashboardLayoutProps) {
             >
               <Menu className="w-6 h-6" />
             </button>
-            <span className="text-sm font-semibold text-ink-soft hidden sm:inline">
-              Area {role === 'requester' ? 'Pencari Jasa' : 'Vendor'}
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-soft text-accent-fg">
+              {role === 'requester' ? (
+                <>
+                  <ClipboardList className="w-3.5 h-3.5" />
+                  <span>Pencari Jasa</span>
+                </>
+              ) : (
+                <>
+                  <Store className="w-3.5 h-3.5" />
+                  <span>Vendor</span>
+                </>
+              )}
             </span>
           </div>
 
