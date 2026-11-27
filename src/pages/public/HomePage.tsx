@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { useCategories } from '@/features/jobs/hooks'
 import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
 import { Accordion } from '@/components/ui/Accordion'
+import { LandingSection } from '@/components/shared/LandingSection'
+import { CategoryIcon } from '@/components/icons/CategoryIcons'
 import { APP_NAME } from '@/config/constants'
 import { HeroLiveMarket } from '@/features/landing/HeroLiveMarket'
 import { MessyToCleanSection } from '@/features/landing/MessyToCleanSection'
@@ -10,12 +11,8 @@ import { HowItWorksPinned } from '@/features/landing/HowItWorksPinned'
 import { CategoryBento } from '@/features/landing/CategoryBento'
 import { LiveAuctionBoard } from '@/features/landing/LiveAuctionBoard'
 import { LiveAuctionFab } from '@/features/landing/LiveAuctionFab'
-import {
-  CheckCircle2,
-  Users,
-  CreditCard,
-  Building,
-} from 'lucide-react'
+import { PaymentSchemesInteractive } from '@/features/landing/PaymentSchemesInteractive'
+import { ForWhomSplit } from '@/features/landing/ForWhomSplit'
 
 export function HomePage() {
   const { data: categories } = useCategories()
@@ -38,92 +35,13 @@ export function HomePage() {
       <LiveAuctionBoard />
 
       {/* 6. Dua Cara Membayar */}
-      <section className="max-w-[1200px] mx-auto px-5 md:px-8">
-        <div className="text-center max-w-xl mx-auto mb-10">
-          <h2 className="font-display font-bold text-2xl md:text-3xl text-ink">Dua Skema Pembayaran</h2>
-          <p className="text-sm text-ink-soft mt-2">Pilih skema pembayaran yang disepakati saat kontrak dibentuk.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <Card className="p-6 md:p-8 space-y-4 border-2 border-line">
-            <div className="w-10 h-10 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center">
-              <CheckCircle2 className="w-5 h-5" />
-            </div>
-            <h3 className="font-display font-bold text-xl text-ink">Pelunasan 100% Setelah Selesai</h3>
-            <p className="text-xs text-ink-soft leading-relaxed">
-              Pembayaran baru ditransfer setelah seluruh hasil pekerjaan selesai dan diterima baik oleh Pencari Jasa.
-            </p>
-            <div className="p-3 bg-paper rounded-field font-mono text-xs text-ink space-y-1">
-              <p>Contoh Nilai Kontrak: Rp1.000.000</p>
-              <p className="font-bold text-brand-600">Pelunasan: Rp1.000.000 (100%)</p>
-            </div>
-          </Card>
-
-          <Card className="p-6 md:p-8 space-y-4 border-2 border-line">
-            <div className="w-10 h-10 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center">
-              <CreditCard className="w-5 h-5" />
-            </div>
-            <h3 className="font-display font-bold text-xl text-ink">Uang Muka (DP) + Pelunasan</h3>
-            <p className="text-xs text-ink-soft leading-relaxed">
-              Pembayaran dua tahap dengan persentase DP 10%–90% yang bebas ditentukan Pencari Jasa saat memilih vendor. DP dibayarkan sebelum pengerjaan dimulai, lalu sisa pelunasan setelah hasil disetujui.
-            </p>
-            <div className="p-3 bg-paper rounded-field font-mono text-xs text-ink space-y-1">
-              <p>Contoh Nilai Kontrak: Rp1.000.000 (DP 30%)</p>
-              <p className="font-bold text-brand-600">DP: Rp300.000 + Pelunasan: Rp700.000</p>
-            </div>
-          </Card>
-        </div>
-
-        <p className="text-center text-xs text-ink-soft mt-4">
-          Catatan: Pembayaran dilakukan langsung antara Anda dan vendor di luar aplikasi. {APP_NAME} mencatat nominal, bukti transfer, dan konfirmasi.
-        </p>
-      </section>
+      <PaymentSchemesInteractive />
 
       {/* 7. Untuk Siapa */}
-      <section className="max-w-[1200px] mx-auto px-5 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <Card className="p-8 space-y-4 bg-surface">
-            <div className="flex items-center gap-3">
-              <Users className="w-6 h-6 text-brand-600" />
-              <h3 className="font-display font-bold text-xl text-ink">Untuk Pencari Jasa</h3>
-            </div>
-            <ul className="space-y-2 text-xs text-ink-soft">
-              <li className="flex items-center gap-2">✓ Pasang lelang pekerjaan gratis & praktis</li>
-              <li className="flex items-center gap-2">✓ Bandingkan harga terendah dari vendor tanpa repot chat</li>
-              <li className="flex items-center gap-2">✓ Kontrak kerja tercatat rapi dengan perlindungan persetujuan</li>
-            </ul>
-            <div className="pt-2">
-              <Link to="/register">
-                <Button variant="primary" size="md">
-                  Daftar Sebagai Pencari Jasa
-                </Button>
-              </Link>
-            </div>
-          </Card>
-
-          <Card className="p-8 space-y-4 bg-surface">
-            <div className="flex items-center gap-3">
-              <Building className="w-6 h-6 text-brand-600" />
-              <h3 className="font-display font-bold text-xl text-ink">Untuk Vendor</h3>
-            </div>
-            <ul className="space-y-2 text-xs text-ink-soft">
-              <li className="flex items-center gap-2">✓ Akses langsung ke pekerjaan terbuka setiap hari</li>
-              <li className="flex items-center gap-2">✓ Tawar harga kompetitif dan perbarui penawaran Anda</li>
-              <li className="flex items-center gap-2">✓ Konfirmasi penerimaan pembayaran secara mandiri</li>
-            </ul>
-            <div className="pt-2">
-              <Link to="/register">
-                <Button variant="secondary" size="md">
-                  Daftar Sebagai Vendor
-                </Button>
-              </Link>
-            </div>
-          </Card>
-        </div>
-      </section>
+      <ForWhomSplit />
 
       {/* 8. FAQ */}
-      <section id="faq" className="max-w-[800px] mx-auto px-5 md:px-8">
+      <LandingSection id="faq" className="max-w-[800px] mx-auto px-5 md:px-8">
         <div className="text-center mb-8">
           <h2 className="font-display font-bold text-2xl md:text-3xl text-ink">Pertanyaan Umum (FAQ)</h2>
           <p className="text-sm text-ink-soft mt-1">Hal yang sering ditanyakan seputar reverse auction {APP_NAME}.</p>
@@ -158,10 +76,25 @@ export function HomePage() {
             },
           ]}
         />
-      </section>
+      </LandingSection>
 
-      {/* 9. CTA Penutup */}
-      <section className="max-w-[1200px] mx-auto px-5 md:px-8">
+      {/* 9. Pita Kategori + CTA Penutup */}
+      <section className="max-w-[1200px] mx-auto px-5 md:px-8 space-y-8">
+        {categories && categories.length > 0 && (
+          <div className="flex items-center justify-center gap-4 flex-wrap py-2 opacity-80">
+            {categories.map((cat) => (
+              <Link
+                key={cat.id}
+                to={`/jobs?category_id=${cat.id}`}
+                title={cat.name}
+                className="p-2 rounded-field bg-surface border border-line hover:border-brand-600 transition-colors"
+              >
+                <CategoryIcon categoryId={cat.id} className="w-6 h-6" />
+              </Link>
+            ))}
+          </div>
+        )}
+
         <div className="bg-brand-600 text-white rounded-hero p-8 md:p-14 text-center space-y-6">
           <h2 className="font-display font-extrabold text-3xl md:text-4xl max-w-xl mx-auto leading-tight">
             Siap Memulai Lelang Pekerjaan Anda Hari Ini?
