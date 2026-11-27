@@ -1,5 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
+import { CountBadge } from '@/components/shared/CountBadge'
+import { useUnreadSummary } from '@/features/notifications/hooks'
 import { getNavGroupsByRole, getPrimaryActionByRole } from '@/config/navigation'
 import type { Role } from '@/types/api'
 import { cn } from '@/lib/cn'
@@ -15,6 +17,7 @@ export function Sidebar({ role, onNavigate, className }: SidebarProps) {
   const navGroups = getNavGroupsByRole(role)
   const primaryAction = getPrimaryActionByRole(role)
   const PrimaryIcon = primaryAction.icon
+  const { data: unreadSummary } = useUnreadSummary()
 
   return (
     <aside
@@ -76,6 +79,15 @@ export function Sidebar({ role, onNavigate, className }: SidebarProps) {
                         <Icon className={cn('w-4 h-4 shrink-0', isActive ? 'text-accent-fg' : 'text-ink-soft')} />
                         <span className="truncate">{item.label}</span>
                       </span>
+                      {item.menuKey && (
+                        <CountBadge
+                          count={
+                            item.menuKey === 'notifications'
+                              ? unreadSummary?.total ?? 0
+                              : unreadSummary?.by_menu?.[item.menuKey] ?? 0
+                          }
+                        />
+                      )}
                     </Link>
                   )
                 })}
