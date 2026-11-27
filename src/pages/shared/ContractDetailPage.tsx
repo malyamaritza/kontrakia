@@ -17,6 +17,8 @@ import { PaymentPanel } from '@/features/payments/PaymentPanel'
 import { WorkUpdateTimeline } from '@/features/work/WorkUpdateTimeline'
 import { WorkSubmissionForm } from '@/features/work/WorkSubmissionForm'
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
+import { TypedConfirmDialog } from '@/components/shared/TypedConfirmDialog'
+import { TYPED_CONFIRM } from '@/config/typedConfirm'
 import { ReasonDialog } from '@/components/shared/ReasonDialog'
 import { NotFoundState, ForbiddenState } from '@/components/shared/StateComponents'
 import { toast } from 'sonner'
@@ -298,14 +300,44 @@ export function ContractDetailPage() {
       />
 
       {/* Dialog Terima Hasil */}
-      <ConfirmDialog
-        isOpen={confirmAcceptOpen}
-        onClose={() => setConfirmAcceptOpen(false)}
-        onConfirm={handleAcceptCompletion}
-        title="Terima Hasil Pekerjaan Ini?"
-        description="Pastikan Anda telah memeriksa berkas lampiran dan penjelasan hasil pekerjaan yang dikirimkan oleh Vendor. Setelah diterima, kontrak akan berlanjut ke tahap pembayaran pelunasan."
-        confirmLabel="Ya, Terima Hasil Pekerjaan"
-      />
+      {TYPED_CONFIRM.accept_completion.enabled ? (
+        <TypedConfirmDialog
+          open={confirmAcceptOpen}
+          onOpenChange={setConfirmAcceptOpen}
+          actionKey="accept_completion"
+          title="Terima Hasil Pekerjaan Ini?"
+          summary={
+            <div className="space-y-1">
+              <p>
+                <span className="text-ink-soft">Vendor:</span>{' '}
+                <strong>{contract.vendor?.display_name || 'Vendor'}</strong>
+              </p>
+              <p>
+                <span className="text-ink-soft">Nilai Kontrak:</span>{' '}
+                <strong className="font-mono">
+                  <MoneyText amount={contract.total_price} />
+                </strong>
+              </p>
+            </div>
+          }
+          consequences={[
+            'Kontrak berlanjut ke tahap pembayaran pelunasan.',
+            'Permintaan perbaikan tidak dapat diajukan setelah hasil diterima.',
+          ]}
+          confirmLabel="Terima hasil pekerjaan"
+          onConfirm={handleAcceptCompletion}
+          isPending={acceptMutation.isPending}
+        />
+      ) : (
+        <ConfirmDialog
+          isOpen={confirmAcceptOpen}
+          onClose={() => setConfirmAcceptOpen(false)}
+          onConfirm={handleAcceptCompletion}
+          title="Terima Hasil Pekerjaan Ini?"
+          description="Pastikan Anda telah memeriksa berkas lampiran dan penjelasan hasil pekerjaan yang dikirimkan oleh Vendor. Setelah diterima, kontrak akan berlanjut ke tahap pembayaran pelunasan."
+          confirmLabel="Ya, Terima Hasil Pekerjaan"
+        />
+      )}
 
       {/* Dialog Minta Perbaikan (Revisi) */}
       <ReasonDialog

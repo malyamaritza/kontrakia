@@ -6,6 +6,8 @@ import { DateText } from '@/components/shared/DateText'
 import { StatusBadge } from '@/components/shared/StatusBadge'
 import { FileLink } from '@/components/shared/FileLink'
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
+import { TypedConfirmDialog } from '@/components/shared/TypedConfirmDialog'
+import { TYPED_CONFIRM } from '@/config/typedConfirm'
 import { ReasonDialog } from '@/components/shared/ReasonDialog'
 import { RecordPaymentDialog } from '@/features/payments/RecordPaymentDialog'
 import { useContractPayments, useConfirmPayment, useRejectPayment } from '@/features/payments/hooks'
@@ -259,16 +261,50 @@ export function PaymentPanel({
       />
 
       {/* Dialog Konfirmasi Penerimaan Dana oleh Vendor */}
-      <ConfirmDialog
-        isOpen={!!confirmDialogPayment}
-        onClose={() => setConfirmDialogPayment(null)}
-        onConfirm={handleConfirm}
-        title="Konfirmasi Penerimaan Dana Pembayaran?"
-        description={`Pastikan Anda telah memeriksa mutasi rekening bank Anda dan dana sebesar Rp${confirmDialogPayment?.amount?.toLocaleString(
-          'id-ID'
-        )} telah benar-benar masuk.`}
-        confirmLabel="Ya, Konfirmasi Sudah Diterima"
-      />
+      {TYPED_CONFIRM.confirm_payment.enabled ? (
+        <TypedConfirmDialog
+          open={!!confirmDialogPayment}
+          onOpenChange={(open) => {
+            if (!open) setConfirmDialogPayment(null)
+          }}
+          actionKey="confirm_payment"
+          title="Konfirmasi Penerimaan Dana Pembayaran?"
+          summary={
+            <div className="space-y-1">
+              <p>
+                <span className="text-ink-soft">Tahap:</span>{' '}
+                <strong>
+                  {confirmDialogPayment ? getStageLabel(confirmDialogPayment.stage, contract) : '-'}
+                </strong>
+              </p>
+              <p>
+                <span className="text-ink-soft">Nominal:</span>{' '}
+                <strong className="font-mono">
+                  <MoneyText amount={confirmDialogPayment?.amount ?? 0} />
+                </strong>
+              </p>
+            </div>
+          }
+          consequences={[
+            'Pembayaran tercatat sah dan terkonfirmasi.',
+            'Jika seluruh tahap lunas dan pekerjaan selesai, kontrak otomatis ditutup.',
+          ]}
+          confirmLabel="Konfirmasi sudah diterima"
+          onConfirm={handleConfirm}
+          isPending={confirmMutation.isPending}
+        />
+      ) : (
+        <ConfirmDialog
+          isOpen={!!confirmDialogPayment}
+          onClose={() => setConfirmDialogPayment(null)}
+          onConfirm={handleConfirm}
+          title="Konfirmasi Penerimaan Dana Pembayaran?"
+          description={`Pastikan Anda telah memeriksa mutasi rekening bank Anda dan dana sebesar Rp${confirmDialogPayment?.amount?.toLocaleString(
+            'id-ID'
+          )} telah benar-benar masuk.`}
+          confirmLabel="Ya, Konfirmasi Sudah Diterima"
+        />
+      )}
 
       {/* Dialog Penolakan Pembayaran oleh Vendor */}
       <ReasonDialog
