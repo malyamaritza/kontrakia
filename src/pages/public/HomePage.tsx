@@ -9,6 +9,7 @@ import { MessyToCleanSection } from '@/features/landing/MessyToCleanSection'
 import { HowItWorksPinned } from '@/features/landing/HowItWorksPinned'
 import { CategoryBento } from '@/features/landing/CategoryBento'
 import { LiveAuctionBoard } from '@/features/landing/LiveAuctionBoard'
+import { LiveAuctionFab } from '@/features/landing/LiveAuctionFab'
 import {
   CheckCircle2,
   Users,
@@ -177,6 +178,8 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <LiveAuctionFab />
     </div>
   )
 }

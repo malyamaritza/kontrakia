@@ -115,7 +115,7 @@ Lihat `docs/landing-assets-guide.md`: gaya ilustrasi, prompt gambar 9 kategori, 
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
 | CR4-10 | **Papan lelang** (3 pekerjaan terbaru, flip angka, hitung mundur, polling 15 dtk) | Sesuai §4 baris 5 | DONE |
-| CR4-11 | `LiveAuctionFab` + panel | Sesuai §5 | TODO |
+| CR4-11 | `LiveAuctionFab` + panel | Sesuai §5 | DONE |
 | CR4-12 | **Skema pembayaran**: dua kartu berbeda + slider DP | Sesuai §6; jumlah = total | TODO |
 | CR4-13 | **Untuk siapa**: panel melebar, warna peran | Hover/fokus/tap bekerja | TODO |
 | CR4-14 | FAQ akordeon halus, CTA, pita kategori, footer paralaks | Sesuai §4 baris 9–10 | TODO |
