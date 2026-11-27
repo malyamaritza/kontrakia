@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" fill="none">
+  <rect x="4" y="10" width="11" height="44" rx="4" fill="#FFFFFF" />
+  <path d="M19 32L36 12H44L28 30.5L44 46H34L19 32Z" fill="#FFFFFF" />
+  <rect x="34" y="48" width="10" height="6" rx="3" fill="#F2C14E" />
+  <text x="64" y="42" fill="#FFFFFF" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-weight="700" font-size="30" letter-spacing="-0.02em">Kontrakia</text>
+</svg>

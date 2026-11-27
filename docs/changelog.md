@@ -67,6 +67,17 @@ Satu CR per sesi. Gabungkan (merge) ke branch utama sebelum memulai CR berikutny
 
 ## Riwayat
 
+## [CR-01b] Integrasi Logo Final Kontrakia — 2026-11-27
+**Jenis:** identitas visual
+**Ringkasan:** Memfinalkan Kandidat 3 (K dengan langkah turun) ke `public/brand/` (`logo-mark.svg`, `logo-full.svg`, `logo-full-inverse.svg`, `favicon.svg`), mengintegrasikan simbol SVG inline + wordmark Bricolage Grotesque 700 di `<Logo />`, serta menambahkan `docs/design.md` §12 *Brand & Logo*.
+**Perubahan:**
+- Ditambah: `public/brand/logo-mark.svg`, `logo-full.svg`, `logo-full-inverse.svg`, `favicon.svg`; `docs/design.md` §12 *Brand & Logo*.
+- Diubah: `src/components/brand/Logo.tsx` (simbol SVG inline + wordmark `font-display font-bold`).
+- Dihapus: `public/brand/_candidates/` dan `docs/brand-candidates.html`.
+**Dampak API/backend:** tidak ada.
+**Commit:** branch `cr/01b-logo`
+**Verifikasi:** typecheck, lint, build lulus.
+
 ## [CR-01] Rebrand Kontrakia + Logo (Placeholder Wordmark) — 2026-11-27
 **Jenis:** identitas visual & teks (tanpa dampak backend)
 **Ringkasan:** Mengganti nama produk dari `TawarKerja` menjadi `Kontrakia` di seluruh kode, metadata, dan dokumen, serta membuat komponen `<Logo />` dengan placeholder wordmark teks. Task CR1-04 (`Integrasi logo final`) tetap `BLOCKED` menunggu aset dari pemilik proyek.
