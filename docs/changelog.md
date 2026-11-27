@@ -24,7 +24,7 @@ Tambahkan bagian berikut (agent membuatnya saat CR pertama dimulai):
 | CR-01 | Rebrand Kontarkia + logo | TODO | cr/01-rebrand-kontarkia | 0/8 | |
 | CR-02 | DP persentase bebas | DONE | cr/02-dp-percentage | 11/11 | 2026-11-25 |
 | CR-03 | Vendor melihat penawar lain | DONE | cr/03-vendor-sees-bidders | 8/8 | 2026-11-27 |
-| CR-04 | Landing page interaktif & beranimasi | TODO | cr/04-landing-interactive | 0/16 | |
+| CR-04 | Landing page interaktif & beranimasi | DONE | cr/04-landing-interactive | 16/16 | 2026-11-27 |
 | CR-05 | Identitas peran, urgensi, badge notifikasi | DONE | cr/05-role-identity-priority-badges | 11/11 | 2026-11-27 |
 | CR-06 | Validasi ketik (terima vendor/kontrak) | DONE | cr/06-typed-confirmation | 8/8 | 2026-11-27 |
 ```
@@ -66,6 +66,18 @@ Satu CR per sesi. Gabungkan (merge) ke branch utama sebelum memulai CR berikutny
 ---
 
 ## Riwayat
+
+## [CR-04] Landing Page Interaktif & Beranimasi — 2026-11-27
+**Jenis:** tampilan + interaksi
+**Ringkasan:** Menghidupkan beranda (`/`) dengan infrastruktur gerak (`useInView`, `useScrollProgress`, `useReducedMotion`, `useCountUp`), 9 ikon kategori duotone, Hero mini lelang interaktif + tombol jeda, morph chat berantakan → tabel tertata, Cara Kerja pinned + saklar perspektif, Bento kategori, Papan Lelang polling 15 dtk, `LiveAuctionFab`, Skema Pembayaran dengan slider DP, serta panel Untuk Siapa melebar.
+**Perubahan:**
+- Ditambah: hooks gerak (`src/hooks/*`), `LandingSection.tsx`, `CategoryIcons.tsx`, `CategoryImage.tsx`, modul `src/features/landing/*` (`HeroLiveMarket`, `MessyToCleanSection`, `HowItWorksPinned`, `CategoryBento`, `LiveAuctionBoard`, `LiveAuctionFab`, `PaymentSchemesInteractive`, `ForWhomSplit`).
+- Diubah: `Navbar.tsx` (progress bar + shrink), `HomePage.tsx`, `src/types/api.ts` (`Category.open_jobs_count`), `src/index.css` (token gerak).
+**Dampak API/backend:** Q-30 (`GET /categories` opsional `open_jobs_count`, `lowest_current_amount`).
+**Dokumen yang diperbarui:** `AGENTS.md`, `docs/design.md` (§14), `docs/backend-sync.md`, `docs/testing.md` (F-24..F-32), `docs/progress.md`.
+**Commit:** 3dcb831..a801a05 (dan commit finalisasi CR4-16)
+**Verifikasi:** F-24–F-32 lolos; review checklist 22/24 (LULUS); 25 unit test, typecheck, lint, build lulus.
+**Rollback:** `git revert` rentang commit atau `git reset --hard pre-cr-04`
 
 ## [CR-05] Identitas Peran, Urgensi & Kepentingan, Badge Notifikasi — 2026-11-27
 **Jenis:** tampilan + perilaku UI + endpoint notifikasi/dashboard

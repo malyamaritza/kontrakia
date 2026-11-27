@@ -1,6 +1,6 @@
 # CR-04 — Landing Page Interaktif & Beranimasi
 
-- **Status:** DOING (Fase A)
+- **Status:** DONE
 - **Dibuat:** 2026-11-25
 - **Branch:** `cr/04-landing-interactive` · **Tag rollback:** `pre-cr-04`
 - **Jenis:** tampilan + interaksi (frontend; satu usulan field kecil ke backend)
@@ -120,7 +120,7 @@ Lihat `docs/landing-assets-guide.md`: gaya ilustrasi, prompt gambar 9 kategori, 
 | CR4-13 | **Untuk siapa**: panel melebar, warna peran | Hover/fokus/tap bekerja | DONE |
 | CR4-14 | FAQ akordeon halus, CTA, pita kategori, footer paralaks | Sesuai §4 baris 9–10 | DONE |
 | CR4-15 | Audit: reduced-motion, a11y (fokus, `aria`, jeda animasi), performa (CLS, Lighthouse mobile), responsif 360/768/1280 | Checklist §11 | DONE |
-| CR4-16 | **Tinjau slop** memakai `references/review-checklist.md` (skor ≥ 20/24, tidak ada nilai 0 pada a11y/performa), changelog, `progress.md` §7; **berhenti** dan lapor | Tabel skor terisi | TODO |
+| CR4-16 | **Tinjau slop** memakai `references/review-checklist.md` (skor ≥ 20/24, tidak ada nilai 0 pada a11y/performa), changelog, `progress.md` §7; **berhenti** dan lapor | Tabel skor terisi | DONE |
 
 ## 11. Skenario Uji
 
@@ -160,4 +160,21 @@ Daftar file terdampak (Fase A):
 - `src/features/landing/*` *(baru: HeroLiveMarket, MessyToCleanSection, HowItWorksPinned, CategoryBento)*
 - `src/pages/public/HomePage.tsx`
 - `src/types/api.ts`, `src/mocks/handlers/jobs.ts` / `categories` (`open_jobs_count`, `lowest_current_amount`)
-- `AGENTS.md`, `docs/design.md`, `docs/pages-and-routes.md`, `docs/api-contract.md`, `docs/testing.md`, `docs/backend-sync.md`
+### Tinjau Desain (`references/review-checklist.md`)
+
+| # | Kriteria | Skor | Bukti / Perbaikan |
+|---|---|---|---|
+| 1 | Tes tukar | 2 | Mini lelang Hero, Papan Lelang, dan Slider DP khas Kontrakia |
+| 2 | Hierarki | 2 | Satu elemen dominan per layar; PriceTag & CTA jelas |
+| 3 | Momen berani tunggal | 2 | Mini lelang interaktif di Hero + Saklar perspektif di Cara Kerja |
+| 4 | Palet & token | 2 | Token Kertas/Tinta/Hutan/Anggur; `#F2C14E` khusus harga terendah |
+| 5 | Tipografi | 2 | Bricolage Grotesque + Figtree; angka uang `tabular-nums` |
+| 6 | Tata letak & ritme | 2 | Variasi bento, papan gelap Tinta, dua kartu pembayaran berbeda |
+| 7 | Ilustrasi, gambar & ikon | 1 | 9 ikon SVG duotone unik ada; aset `.webp` kategori masih memakai SVG pengganti |
+| 8 | Gerak bermakna | 2 | Koreografi berbeda per bagian (`MessyToClean`, `HowItWorksPinned`, `LiveAuctionBoard`) |
+| 9 | Interaksi | 2 | Mini lelang, saklar perspektif, slider DP, FAB popover berfungsi penuh |
+| 10 | Copy & data realistis | 2 | Copy Bahasa Indonesia sehari-hari dan nominal Rupiah wajar |
+| 11 ★ | Aksesibilitas | 2 | `prefers-reduced-motion`, tombol Jeda animasi, `aria-expanded`/`aria-controls`, ESC tutup FAB |
+| 12 ★ | Performa & responsif | 1 | Tanpa scroll horizontal 360px, `aspect-[4/3]` cegah CLS; bundle JS perlu code-splitting lanjutan |
+
+**Total: 22 / 24** — Keputusan: **LULUS** (≥ 20/24, tanpa nilai 0 pada kriteria ★).
