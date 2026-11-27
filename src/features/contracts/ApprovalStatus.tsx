@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { DateText } from '@/components/shared/DateText'
-import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
+import { MoneyText } from '@/components/shared/MoneyText'
+import { TypedConfirmDialog } from '@/components/shared/TypedConfirmDialog'
+import { getSchemeLabel } from '@/lib/payment'
 import { useApproveContract } from '@/features/contracts/hooks'
 import { getContractActions } from '@/features/contracts/permissions'
 import { toast } from 'sonner'
@@ -171,13 +173,48 @@ export function ApprovalStatus({
         </div>
       )}
 
-      <ConfirmDialog
-        isOpen={confirmOpen}
-        onClose={() => setConfirmOpen(false)}
-        onConfirm={handleApprove}
+      <TypedConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        actionKey="approve_contract"
         title="Setujui Kontrak Kerja Sama?"
-        description="Dengan menyetujui kontrak ini, Anda menyatakan sepakat atas ruang lingkup pekerjaan, jadwal, serta skema pembayaran yang telah ditentukan. Kontrak akan aktif seketika setelah kedua pihak menyetujui."
-        confirmLabel="Ya, Setujui Sekarang"
+        summary={
+          <div className="space-y-1">
+            <p>
+              <span className="text-ink-soft">
+                {role === 'requester' ? 'Vendor:' : 'Pencari Jasa:'}
+              </span>{' '}
+              <strong>
+                {role === 'requester'
+                  ? contract.vendor?.display_name || 'Vendor'
+                  : contract.requester?.display_name || 'Pencari Jasa'}
+              </strong>
+            </p>
+            <p>
+              <span className="text-ink-soft">Nilai Kontrak:</span>{' '}
+              <strong className="font-mono">
+                <MoneyText amount={contract.total_price} />
+              </strong>
+            </p>
+            <p>
+              <span className="text-ink-soft">Skema Pembayaran:</span>{' '}
+              <strong>{getSchemeLabel(contract)}</strong>
+            </p>
+            <p>
+              <span className="text-ink-soft">Tenggat:</span>{' '}
+              <strong>
+                <DateText value={contract.deadline} type="date" />
+              </strong>
+            </p>
+          </div>
+        }
+        consequences={[
+          'Anda menyatakan sepakat atas ruang lingkup, jadwal, dan skema pembayaran.',
+          'Kontrak aktif seketika setelah kedua pihak menyetujui.',
+        ]}
+        confirmLabel="Setujui kontrak"
+        onConfirm={handleApprove}
+        isPending={approveMutation.isPending}
       />
     </Card>
   )
