@@ -149,6 +149,7 @@ Tambah satu baris **baru di bawah** setiap akhir sesi.
 | 2026-11-25 | CR-02 / CR2-01 s.d. CR2-11 | Change Request CR-02 (DP dengan Persentase Bebas): Analisis dampak komprehensif, pembaharuan seluruh dokumen spesifikasi & API contract (Q-21..Q-23), pembuatan utilitas payment.ts (calcDpAmounts floor integer Rupiah, isValidDpPercent 10..90, getSchemeLabel, getStageLabel) dengan unit test lengkap (19 tests passed), mock backend & data seed kontrak 30%, interaksi AwardDialog (input persentase 10..90, chip cepat 30/50/70, live calculation preview, validasi inline dan pemetaan error 422 DP_PERCENT_INVALID), label dinamis pada seluruh antarmuka pengguna, penyelarasan landing page & FAQ, pengujian skenario T-15a..T-15f dan T-14, pembersihan referensi lama via audit grep, serta pencatatan changelog | typecheck OK \| lint OK \| test OK (19 tests) \| build OK | Seluruh 11 task CR-02 selesai ter-commit terpisah pada branch cr/02-dp-percentage |
 | 2026-11-27 | CR-03 / CR3-01 s.d. CR3-08 | Change Request CR-03 (Vendor Dapat Melihat Penawar Lain): Analisis dampak, pembaruan dokumen & API contract (Q-24..Q-26), tipe Bidder, service getJobBidders, hook useBidders (polling 10 dtk), mock GET /jobs/:id/bidders + seed 4 penawar, komponen BidderLeaderboard (state loading/kosong/error, a11y, responsif 360px, versi ringkas Tamu), verifikasi T-08 & T-08a..T-08g, audit grep, dan changelog | typecheck OK \| lint OK \| test OK (19 tests) \| build OK | Seluruh 8 task CR-03 selesai ter-commit terpisah pada branch cr/03-vendor-sees-bidders |
 | 2026-11-27 | CR-06 / CR6-01 s.d. CR6-08 | Change Request CR-06 (Validasi Ketik Kalimat): Analisis dampak, pembaruan dokumen, konfigurasi typedConfirm.ts + unit test, komponen TypedConfirmDialog + demo styleguide, AwardDialog 2 langkah, ApprovalStatus kedua peran memakai TypedConfirmDialog, saklar accept_completion & confirm_payment (default mati), verifikasi T-11a..T-11h, dan changelog | typecheck OK \| lint OK \| test OK (22 tests) \| build OK | Seluruh 8 task CR-06 selesai ter-commit terpisah pada branch cr/06-typed-confirmation |
+| 2026-11-27 | CR-01 / CR1-01..03, CR1-05..08 | Change Request CR-01 (Rebrand Kontrakia + Logo): Analisis dampak grep, penggantian nama menjadi Kontrakia di kode & metadata, pembuatan komponen <Logo /> placeholder wordmark di Navbar/Sidebar/Footer, pembaruan index.html & dokumen, serta audit grep bersih. CR1-04 tetap BLOCKED menunggu aset logo final | typecheck OK \| lint OK \| build OK | 7/8 task selesai pada branch cr/01-rebrand-kontrakia |
 
 ## 4. Keputusan Teknis
 
@@ -178,7 +179,7 @@ Hal yang ambigu di dokumen, pilihan sederhana yang diambil, dan pertanyaan untuk
 
 | CR | Judul | Status | Branch | Task selesai | Tanggal selesai |
 |---|---|---|---|---|---|
-| CR-01 | Rebrand Kontrakia + logo | DOING | cr/01-rebrand-kontrakia | 6/8 | |
+| CR-01 | Rebrand Kontrakia + logo | DOING (CR1-04 BLOCKED) | cr/01-rebrand-kontrakia | 7/8 | 2026-11-27 |
 | CR-02 | DP persentase bebas | DONE | cr/02-dp-percentage | 11/11 | 2026-11-25 |
 | CR-03 | Vendor melihat penawar lain | DONE | cr/03-vendor-sees-bidders | 8/8 | 2026-11-27 |
 | CR-04 | Landing page interaktif & beranimasi | TODO | cr/04-landing-interactive | 0/16 | |

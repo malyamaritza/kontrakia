@@ -1,6 +1,6 @@
 # CR-01 — Rebrand menjadi Kontarkia + Logo
 
-- **Status:** DOING
+- **Status:** DOING (CR1-04 BLOCKED)
 - **Dibuat:** 2026-11-25
 - **Branch:** `cr/01-rebrand-kontarkia` · **Tag rollback:** `pre-cr-01`
 - **Jenis:** identitas visual & teks (tidak mengubah perilaku, tidak berdampak ke backend)
@@ -42,7 +42,7 @@ Jika file belum ada, agent membuat **placeholder wordmark teks** (lihat CR1-03) 
 | CR1-05 | `index.html`: favicon SVG + `apple-touch-icon`, `theme-color` (`#1F7A4D`), `og:title`, `og:description`, `og:image` (bila ada) | Tab browser menampilkan ikon baru | DONE |
 | CR1-06 | Perbarui dokumen: ganti nama di `AGENTS.md`, `docs/*.md` (termasuk contoh prompt); tambah `design.md` §12 *Brand & Logo* (lihat §4) | `grep` dokumen bersih | DONE |
 | CR1-07 | QA visual: logo di latar terang & gelap, 360px & 1280px, kontras, ukuran minimum, favicon kecil terbaca | Checklist §5 terpenuhi | DONE |
-| CR1-08 | Isi `docs/changelog.md`, `progress.md` §7, §6–§7 CR ini; **berhenti** dan lapor | Terisi | TODO |
+| CR1-08 | Isi `docs/changelog.md`, `progress.md` §7, §6–§7 CR ini; **berhenti** dan lapor | Terisi | DONE |
 
 ## 4. Isi `design.md` §12 (ditambahkan agent setelah logo final ada)
 
@@ -87,4 +87,4 @@ Hasil `git grep -niE "tawarkerja|tawar kerja"` pada `src`, `public`, `index.html
 
 ## 7. Catatan Pelaksanaan (diisi agent)
 
-_Keputusan tambahan, masalah, dan penyimpangan: …_
+_Keputusan tambahan, masalah, dan penyimpangan: Task CR1-01, CR1-02, CR1-03, CR1-05, CR1-06, CR1-07, dan CR1-08 selesai dikerjakan. Nama produk diganti menjadi **Kontrakia** menggunakan placeholder wordmark teks melalui komponen `<Logo />` (`src/components/brand/Logo.tsx`). Task CR1-04 ditandai `BLOCKED` karena aset logo final (`public/brand/*`) belum tersedia._
