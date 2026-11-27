@@ -27,6 +27,7 @@ import {
   NotFoundState,
 } from '@/components/shared/StateComponents'
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
+import { TypedConfirmDialog } from '@/components/shared/TypedConfirmDialog'
 import { ReasonDialog } from '@/components/shared/ReasonDialog'
 import { FileUpload } from '@/components/shared/FileUpload'
 import { FileLink } from '@/components/shared/FileLink'
@@ -38,6 +39,7 @@ export function StyleguidePage() {
   const [page, setPage] = useState(2)
   const [modalOpen, setModalOpen] = useState(false)
   const [confirmOpen, setConfirmOpen] = useState(false)
+  const [typedConfirmOpen, setTypedConfirmOpen] = useState(false)
   const [reasonOpen, setReasonOpen] = useState(false)
   const [uploadedFile, setUploadedFile] = useState<File | null>(null)
 
@@ -263,6 +265,7 @@ export function StyleguidePage() {
             <div className="flex flex-wrap items-center gap-3">
               <Button variant="secondary" onClick={() => setModalOpen(true)}>Buka Standard Modal</Button>
               <Button variant="primary" onClick={() => setConfirmOpen(true)}>Buka ConfirmDialog</Button>
+              <Button variant="primary" onClick={() => setTypedConfirmOpen(true)}>Buka TypedConfirmDialog</Button>
               <Button variant="danger" onClick={() => setReasonOpen(true)}>Buka ReasonDialog</Button>
             </div>
 
@@ -285,6 +288,29 @@ export function StyleguidePage() {
               title="Terima Hasil Pekerjaan?"
               description="Setelah hasil diterima, kontrak akan dinyatakan selesai dan pembayaran akhir akan dibuka."
               confirmLabel="Ya, Terima Hasil"
+            />
+
+            <TypedConfirmDialog
+              open={typedConfirmOpen}
+              onOpenChange={setTypedConfirmOpen}
+              actionKey="award_vendor"
+              title="Terima vendor ini?"
+              summary={
+                <div className="space-y-1">
+                  <p><span className="text-ink-soft">Vendor:</span> <strong>CV Berkah Katering (Badan Usaha)</strong></p>
+                  <p><span className="text-ink-soft">Nilai:</span> <strong className="font-mono">Rp1.250.000</strong></p>
+                  <p><span className="text-ink-soft">Skema:</span> <strong>DP 30% + Pelunasan 70%</strong></p>
+                </div>
+              }
+              consequences={[
+                'Kontrak dibuat dan menunggu persetujuan Vendor.',
+                'Isi kontrak tidak dapat diubah.',
+              ]}
+              confirmLabel="Terima vendor"
+              onConfirm={() => {
+                setTypedConfirmOpen(false)
+                toast.success('Vendor berhasil diterima!')
+              }}
             />
 
             <ReasonDialog
