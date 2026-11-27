@@ -252,6 +252,26 @@ export const dashboardHandlers = [
     return HttpResponse.json(response)
   }),
 
+  // GET /notifications/unread-summary
+  http.get('*/notifications/unread-summary', () => {
+    if (!db.currentUser) {
+      return HttpResponse.json({ message: 'Belum terautentikasi.' }, { status: 401 })
+    }
+    const unread = db.notifications.filter(
+      (n) => n.user_id === db.currentUser?.id && !n.read_at
+    )
+    const byMenu: Record<string, number> = {}
+    for (const n of unread) {
+      if (n.menu) {
+        byMenu[n.menu] = (byMenu[n.menu] || 0) + 1
+      }
+    }
+    return HttpResponse.json({
+      data: { total: unread.length, by_menu: byMenu },
+      meta: { timestamp: new Date().toISOString() },
+    })
+  }),
+
   // GET /notifications
   http.get('*/notifications', () => {
     if (!db.currentUser) {

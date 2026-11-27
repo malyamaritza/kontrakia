@@ -13,6 +13,7 @@ export const qk = {
   payments: (contractId: number) => ['contract', contractId, 'payments'] as const,
   dashboard: (role: string) => ['dashboard', role] as const,
   notifications: ['notifications'] as const,
+  unreadSummary: ['notifications', 'unread-summary'] as const,
 }
 
 export const queryClient = new QueryClient({
