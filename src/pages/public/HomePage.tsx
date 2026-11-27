@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useJobs, useCategories } from '@/features/jobs/hooks'
-import { JobCard } from '@/features/jobs/JobCard'
+import { useCategories } from '@/features/jobs/hooks'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Accordion } from '@/components/ui/Accordion'
@@ -9,8 +8,8 @@ import { HeroLiveMarket } from '@/features/landing/HeroLiveMarket'
 import { MessyToCleanSection } from '@/features/landing/MessyToCleanSection'
 import { HowItWorksPinned } from '@/features/landing/HowItWorksPinned'
 import { CategoryBento } from '@/features/landing/CategoryBento'
+import { LiveAuctionBoard } from '@/features/landing/LiveAuctionBoard'
 import {
-  ArrowRight,
   CheckCircle2,
   Users,
   CreditCard,
@@ -18,10 +17,7 @@ import {
 } from 'lucide-react'
 
 export function HomePage() {
-  const { data: jobsData } = useJobs({ per_page: 6, status: 'open' })
   const { data: categories } = useCategories()
-
-  const recentJobs = jobsData?.data || []
 
   return (
     <div className="space-y-20 md:space-y-28 pb-16">
@@ -38,26 +34,7 @@ export function HomePage() {
       <CategoryBento categories={categories || []} />
 
       {/* 5. Pekerjaan Terbaru */}
-      <section className="max-w-[1200px] mx-auto px-5 md:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <div>
-            <h2 className="font-display font-bold text-2xl md:text-3xl text-ink">Pekerjaan Terbuka Terbaru</h2>
-            <p className="text-sm text-ink-soft mt-1">Lelang pekerjaan yang sedang aktif menerima penawaran.</p>
-          </div>
-          <Link to="/jobs">
-            <Button variant="secondary" size="sm" className="flex items-center gap-1.5">
-              <span>Lihat Semua Pekerjaan</span>
-              <ArrowRight className="w-4 h-4" />
-            </Button>
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {recentJobs.map((job) => (
-            <JobCard key={job.id} job={job} />
-          ))}
-        </div>
-      </section>
+      <LiveAuctionBoard />
 
       {/* 6. Dua Cara Membayar */}
       <section className="max-w-[1200px] mx-auto px-5 md:px-8">
