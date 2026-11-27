@@ -236,6 +236,7 @@ export interface RequesterDashboard {
   active_contracts_count: number
   action_needed_count: number
   action_items?: DashboardActionItem[]
+  needs_action?: import('@/lib/priority').ActionItem[]
   active_contracts?: Contract[]
   closing_soon_jobs?: Job[]
 }
@@ -246,6 +247,7 @@ export interface VendorDashboard {
   active_contracts_count: number
   action_needed_count: number
   action_items?: DashboardActionItem[]
+  needs_action?: import('@/lib/priority').ActionItem[]
   active_contracts?: Contract[]
   leading_bids?: {
     bid_id: number
@@ -258,12 +260,20 @@ export interface VendorDashboard {
   }[]
 }
 
+export type MenuKey = 'jobs' | 'bids' | 'contracts' | 'payments'
+
+export interface UnreadSummary {
+  total: number
+  by_menu: Partial<Record<MenuKey, number>>
+}
+
 export interface AppNotification {
   id: number | string
   user_id?: number
   title: string
   body: string
   action_url?: string
+  menu?: MenuKey | null
   read_at: string | null
   created_at: string
 }

@@ -10,6 +10,7 @@ import { EmptyState, ErrorState } from '@/components/shared/StateComponents'
 import { StatusBadge } from '@/components/shared/StatusBadge'
 import { MoneyText } from '@/components/shared/MoneyText'
 import { DateText } from '@/components/shared/DateText'
+import { NeedsActionList } from '@/features/dashboard/NeedsActionList'
 import {
   Search,
   Send,
@@ -50,16 +51,18 @@ export function VendorDashboardPage() {
     <div className="space-y-8">
       <PageHeader
         title={`Halo, ${user?.profile.display_name || user?.name || 'Vendor'}!`}
-        description="Jelajahi lelang pekerjaan baru, kelola penawaran harga Anda, dan pantau kontrak kerja."
+        description="Temukan pekerjaan dan menangkan lelang."
         action={
           <Link to="/jobs">
-            <Button variant="primary" size="md" className="flex items-center gap-2 shadow-xs">
+            <Button variant="primary" size="md" className="flex items-center gap-2 shadow-xs bg-accent hover:opacity-90 border-transparent">
               <Search className="w-4 h-4" />
               <span>Jelajah Pekerjaan</span>
             </Button>
           </Link>
         }
       />
+
+      <NeedsActionList items={dashboard.needs_action ?? []} />
 
       {/* 4 Kartu Ringkasan Vendor (putih + border, tanpa gradien) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
