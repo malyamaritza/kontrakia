@@ -45,14 +45,14 @@ Tips: gunakan dua jendela (satu normal, satu incognito) agar bisa login sebagai 
 | T-09 | Tinggi | Pilih bid terendah yang memenuhi syarat | Login pemilik → pekerjaan `closed` → Pilih vendor (termurah) → pilih skema → konfirmasi | Kontrak dibuat `awaiting_approval`; pekerjaan `awarded` | OK (2026-11-25) | - (tertunda) |
 | T-10 | Tinggi | Satu pihak belum setuju | Hanya Pencari Jasa menekan Setujui | Kontrak tetap `awaiting_approval`; Vendor tampil "menunggu" | OK (2026-11-25) | - (tertunda) |
 | T-11 | Tinggi | Kedua pihak setuju | Vendor juga menyetujui | Kontrak `active`; skema pembayaran tampil sesuai pilihan | OK (2026-11-25) | - (tertunda) |
-| T-11a | Tinggi | Buka dialog terima vendor; kolom kosong | Buka langkah 2 `AwardDialog` | Tombol "Terima vendor" nonaktif | TODO | - |
-| T-11b | Tinggi | Ketik kalimat salah / sebagian | Ketik "saya menerima" lalu blur | Tombol tetap nonaktif; pesan "Kalimat belum sesuai" tampil | TODO | - |
-| T-11c | Tinggi | Ketik dengan spasi ganda/kapital/titik | Ketik `  SAYA   menerima Vendor ini. ` | Dianggap cocok; tanda "Sesuai" tampil & tombol aktif | TODO | - |
-| T-11d | Sedang | Coba tempel (Ctrl+V / klik kanan) | Paste ke kolom konfirmasi | Diblokir; petunjuk "Ketik manual" tampil | TODO | - |
-| T-11e | Tinggi | Klik aksi dua kali cepat | Klik tombol konfirmasi 2x cepat | Hanya satu request terkirim | TODO | - |
-| T-11f | Sedang | Tutup dialog lalu buka lagi | Tutup `TypedConfirmDialog` lalu buka lagi | Isian dikosongkan | TODO | - |
-| T-11g | **Kritis** | Setujui kontrak sebagai Pencari Jasa lalu Vendor | Klik Setujui kontrak pada kedua peran | Keduanya diminta mengetik `saya menerima kontrak ini` | TODO | - |
-| T-11h | Sedang | Navigasi keyboard + pembaca layar | Tab, Enter, Escape di dialog | Fokus awal di kolom ketik; `aria-describedby` & `aria-live="polite"` aktif | TODO | - |
+| T-11a | Tinggi | Buka dialog terima vendor; kolom kosong | Buka langkah 2 `AwardDialog` | Tombol "Terima vendor" nonaktif | OK (2026-11-27) | - |
+| T-11b | Tinggi | Ketik kalimat salah / sebagian | Ketik "saya menerima" lalu blur | Tombol tetap nonaktif; pesan "Kalimat belum sesuai" tampil | OK (2026-11-27) | - |
+| T-11c | Tinggi | Ketik dengan spasi ganda/kapital/titik | Ketik `  SAYA   menerima Vendor ini. ` | Dianggap cocok; tanda "Sesuai" tampil & tombol aktif | OK (2026-11-27) | - |
+| T-11d | Sedang | Coba tempel (Ctrl+V / klik kanan) | Paste ke kolom konfirmasi | Diblokir; petunjuk "Ketik manual" tampil | OK (2026-11-27) | - |
+| T-11e | Tinggi | Klik aksi dua kali cepat | Klik tombol konfirmasi 2x cepat | Hanya satu request terkirim | OK (2026-11-27) | - |
+| T-11f | Sedang | Tutup dialog lalu buka lagi | Tutup `TypedConfirmDialog` lalu buka lagi | Isian dikosongkan | OK (2026-11-27) | - |
+| T-11g | **Kritis** | Setujui kontrak sebagai Pencari Jasa lalu Vendor | Klik Setujui kontrak pada kedua peran | Keduanya diminta mengetik `saya menerima kontrak ini` | OK (2026-11-27) | - |
+| T-11h | Sedang | Navigasi keyboard + pembaca layar | Tab, Enter, Escape di dialog | Fokus awal di kolom ketik; `aria-describedby` & `aria-live="polite"` aktif | OK (2026-11-27) | - |
 | T-12 | Tinggi | Minta perbaikan | Vendor kirim hasil → Pencari Jasa Minta perbaikan (alasan) | Status `revision_requested`; alasan terlihat oleh Vendor | OK (2026-11-25) | - (tertunda) |
 | T-13 | Tinggi | Terima hasil | Vendor kirim ulang → Pencari Jasa Terima hasil | Kontrak `completed`; pembayaran akhir menjadi `awaiting_payment` | OK (2026-11-25) | - (tertunda) |
 | T-14 | **Kritis** | Skema `full_after_completion` | Selesaikan alur dengan skema ini | Hanya 1 pembayaran 100%, terbuka setelah hasil diterima; kontrak `closed` setelah `confirmed` | OK (2026-11-25) | - (tertunda) |

@@ -1,6 +1,6 @@
 # CR-06 — Validasi Ketik Kalimat (Terima Vendor & Terima Kontrak)
 
-- **Status:** DOING
+- **Status:** DONE
 - **Dibuat:** 2026-11-25
 - **Branch:** `cr/06-typed-confirmation` · **Tag rollback:** `pre-cr-06`
 - **Jenis:** perilaku UI (frontend saja, **tidak berdampak ke backend**)
@@ -107,7 +107,7 @@ Kosakata tombol (`design.md` §9.2): `Terima vendor` (aksi akhir award), `Setuju
 | CR6-05 | `AwardDialog` dua langkah (gabung dengan persentase DP dari CR-02 bila sudah selesai) | Langkah 2 memakai `TypedConfirmDialog` | DONE |
 | CR6-06 | Persetujuan kontrak (kedua peran) memakai `TypedConfirmDialog` | T-10, T-11 tetap lolos | DONE |
 | CR6-07 | Hubungkan saklar `accept_completion` & `confirm_payment` (default mati) | Mengubah `enabled` mengganti dialognya | DONE |
-| CR6-08 | Uji §8, audit, changelog, `progress.md` §7; **berhenti** dan lapor | Terisi | TODO |
+| CR6-08 | Uji §8, audit, changelog, `progress.md` §7; **berhenti** dan lapor | Terisi | DONE |
 
 ## 8. Skenario Uji
 
@@ -145,4 +145,4 @@ Daftar file terdampak:
 
 ## 10. Catatan Pelaksanaan (diisi agent)
 
-_Catatan: …_
+_Catatan: Seluruh 8 task CR-06 selesai berurutan pada branch `cr/06-typed-confirmation` (dari `main` yang memuat CR-02 dan CR-03). `TypedConfirmDialog` diterapkan pada `AwardDialog` (2 langkah) dan `ApprovalStatus` (kedua peran), serta saklar `accept_completion` dan `confirm_payment` terhubung (default mati). Skenario T-11a s.d. T-11h terverifikasi di mock dan 22 unit test vitest lulus._

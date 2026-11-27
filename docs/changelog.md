@@ -26,7 +26,7 @@ Tambahkan bagian berikut (agent membuatnya saat CR pertama dimulai):
 | CR-03 | Vendor melihat penawar lain | DONE | cr/03-vendor-sees-bidders | 8/8 | 2026-11-27 |
 | CR-04 | Landing page interaktif & beranimasi | TODO | cr/04-landing-interactive | 0/16 | |
 | CR-05 | Identitas peran, urgensi, badge notifikasi | TODO | cr/05-role-identity-priority-badges | 0/11 | |
-| CR-06 | Validasi ketik (terima vendor/kontrak) | TODO | cr/06-typed-confirmation | 0/8 | |
+| CR-06 | Validasi ketik (terima vendor/kontrak) | DONE | cr/06-typed-confirmation | 8/8 | 2026-11-27 |
 ```
 
 ## Urutan Pengerjaan & Ketergantungan
@@ -66,6 +66,19 @@ Satu CR per sesi. Gabungkan (merge) ke branch utama sebelum memulai CR berikutny
 ---
 
 ## Riwayat
+
+## [CR-06] Validasi Ketik Kalimat (Terima Vendor & Terima Kontrak) — 2026-11-27
+**Jenis:** perilaku UI (tanpa dampak backend)
+**Ringkasan:** Aksi mengikat secara hukum/uang (`award_vendor` dan `approve_contract`) kini mewajibkan pengguna mengetik kalimat persetujuan secara manual di `TypedConfirmDialog` sebelum tombol aksi aktif.
+**Perubahan:**
+- Ditambah: `src/config/typedConfirm.ts` (`TYPED_CONFIRM`, `normalizePhrase`, `phraseMatches`) + unit test `src/config/typedConfirm.test.ts`; komponen `src/components/shared/TypedConfirmDialog.tsx`; demo di `src/pages/shared/StyleguidePage.tsx`.
+- Diubah: `src/features/bids/AwardDialog.tsx` (menjadi 2 langkah); `src/features/contracts/ApprovalStatus.tsx` (memakai `TypedConfirmDialog` untuk kedua peran); `src/pages/shared/ContractDetailPage.tsx` dan `src/features/payments/PaymentPanel.tsx` (terhubung ke saklar konfigurasi `accept_completion` & `confirm_payment`, default mati).
+- Dihapus: tidak ada.
+**Dampak API/backend:** tidak ada.
+**Dokumen yang diperbarui:** `AGENTS.md`, `docs/design.md`, `docs/pages-and-routes.md`, `docs/business-rules.md`, `docs/testing.md`, `docs/progress.md`.
+**Commit:** b9f826f..d3eb949 (dan commit finalisasi CR6-08)
+**Verifikasi:** Skenario T-11a–T-11h lolos di mock; 22 unit test lulus; typecheck, lint, build lulus.
+**Rollback:** `git revert` rentang commit atau `git reset --hard pre-cr-06`
 
 ## [CR-03] Vendor Dapat Melihat Penawar Lain — 2026-11-27
 **Jenis:** perubahan aturan bisnis & endpoint baru
