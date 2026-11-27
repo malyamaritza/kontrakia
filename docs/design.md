@@ -321,6 +321,15 @@ Bahasa Indonesia sehari-hari yang sopan, kalimat pendek, kata kerja aktif, **sen
 3. Apakah saya harus memilih penawaran termurah? — Tidak wajib; jika memilih yang lain, Anda mencatat alasannya.
 4. Apa bedanya skema DP dan pelunasan 100%? — Penjelasan pilihan persentase DP 10%–90% dan pelunasan penuh.
 5. Bisakah perorangan mendaftar? — Bisa, sebagai Pencari Jasa maupun Vendor.
+
+## 12. Brand & Logo
+
+- **Versi:** `mark` (simbol K saja, untuk ruang sempit/ikon), `full` (simbol + wordmark "Kontrakia" horizontal untuk latar terang), `full-inverse` (simbol & teks putih dengan aksen `#F2C14E` untuk latar gelap seperti footer).
+- **Ruang bebas:** minimal setengah tinggi simbol di semua sisi.
+- **Ukuran minimum:** simbol 24px; logo penuh tinggi 24px (navbar 28–32px, sidebar 28px, auth 40px).
+- **Warna:** hanya warna token (Hutan `#1F7A4D`, Tinta `#10241A`, aksen `#F2C14E`, putih untuk inverse). Satu warna (monokrom) diperbolehkan.
+- **Dilarang:** meregangkan, memutar, menambah bayangan/gradien/outline, mengganti font wordmark (wajib Bricolage Grotesque bobot 700, sentence case), atau menaruh di latar yang kontrasnya rendah.
+- **Selaras dengan sistem desain:** simbol K dengan langkah menurun melambangkan mekanisme *reverse auction* (penawaran harga turun) sekaligus kesepakatan kerja yang tegas.
 6. Pekerjaan apa saja yang cocok? — Katering, jahit, laundry, desain, percetakan, kebersihan, dokumentasi, dan sejenisnya; bukan proyek konstruksi besar.
 
 ## 10. Aksesibilitas & Checklist QA Visual
