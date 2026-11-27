@@ -182,4 +182,4 @@ Hal yang ambigu di dokumen, pilihan sederhana yang diambil, dan pertanyaan untuk
 | CR-03 | Vendor melihat penawar lain | DONE | cr/03-vendor-sees-bidders | 8/8 | 2026-11-27 |
 | CR-04 | Landing page interaktif & beranimasi | TODO | cr/04-landing-interactive | 0/16 | |
 | CR-05 | Identitas peran, urgensi, badge notifikasi | TODO | cr/05-role-identity-priority-badges | 0/11 | |
-| CR-06 | Validasi ketik (terima vendor/kontrak) | DOING | cr/06-typed-confirmation | 2/8 | |
+| CR-06 | Validasi ketik (terima vendor/kontrak) | DOING | cr/06-typed-confirmation | 3/8 | |

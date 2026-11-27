@@ -102,7 +102,7 @@ Kosakata tombol (`design.md` §9.2): `Terima vendor` (aksi akhir award), `Setuju
 |---|---|---|---|
 | CR6-01 | **Analisis dampak** (semua pemakaian `ConfirmDialog` pada aksi award/approve/accept/confirm) dan isi §9 | Daftar lengkap | DONE |
 | CR6-02 | Perbarui dokumen §6 | Konsisten | DONE |
-| CR6-03 | `config/typedConfirm.ts` + unit test `normalizePhrase`/`phraseMatches` (spasi ganda, huruf besar, titik akhir, kalimat salah) | Test lulus | TODO |
+| CR6-03 | `config/typedConfirm.ts` + unit test `normalizePhrase`/`phraseMatches` (spasi ganda, huruf besar, titik akhir, kalimat salah) | Test lulus | DONE |
 | CR6-04 | Komponen `TypedConfirmDialog` + tampil di `/__styleguide` | Perilaku §4 | TODO |
 | CR6-05 | `AwardDialog` dua langkah (gabung dengan persentase DP dari CR-02 bila sudah selesai) | Langkah 2 memakai `TypedConfirmDialog` | TODO |
 | CR6-06 | Persetujuan kontrak (kedua peran) memakai `TypedConfirmDialog` | T-10, T-11 tetap lolos | TODO |
