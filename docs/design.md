@@ -338,6 +338,11 @@ Bahasa Indonesia sehari-hari yang sopan, kalimat pendek, kata kerja aktif, **sen
   - *Urgensi* (seberapa cepat): `critical` ("Segera", merah + alarm), `today` ("Hari ini", kuning + jam), `soon` ("Beberapa hari", biru + kalender), `calm` ("Santai", netral).
   - *Kepentingan* (dampak): `money` ("Menyangkut uang", koin), `commitment` ("Mengikat kerja sama", segel), `progress` ("Kemajuan pekerjaan", roda gigi), `info` ("Informasi", info). Item `money` & `commitment` mendapat kartu bertepi tebal 2px.
 - **Badge Notifikasi:** `CountBadge` merah (`danger`) pada item sidebar, ikon lonceng, tombol menu mobile, dan judul tab `(N) Kontrakia`. Berdenyut sekali saat jumlah naik (tanpa animasi pada `reduced-motion`).
+
+## 14. Beranda Interaktif (CR-04)
+
+- **Khusus beranda (`/`):** Setiap bagian memiliki koreografi gerak bermakna yang berbeda-beda (`IntersectionObserver` sekali + `useScrollProgress` rAF pasif), menghormati `prefers-reduced-motion` (menampilkan keadaan akhir tanpa gerak), dan menyediakan tombol **"Jeda animasi"** di Hero (WCAG 2.2.2).
+- **Area dashboard:** Tetap tenang sesuai aturan standar.
 6. Pekerjaan apa saja yang cocok? — Katering, jahit, laundry, desain, percetakan, kebersihan, dokumentasi, dan sejenisnya; bukan proyek konstruksi besar.
 
 ## 10. Aksesibilitas & Checklist QA Visual

@@ -102,7 +102,7 @@ Lihat `docs/landing-assets-guide.md`: gaya ilustrasi, prompt gambar 9 kategori, 
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
 | CR4-01 | **Analisis dampak + Rencana Desain** (sesuai skill: ide khas tiap bagian, palet, tipografi, daftar *slop* yang dihindari). Isi §12 | Rencana tertulis sebelum kode | DONE |
-| CR4-02 | Perbarui dokumen §9 | Konsisten | TODO |
+| CR4-02 | Perbarui dokumen §9 | Konsisten | DONE |
 | CR4-03 | Infrastruktur gerak: `useInView`, `useScrollProgress`, `useReducedMotion`, `useCountUp`, token gerak CSS, `LandingSection`, garis progres scroll, scrollspy navbar | Dipakai semua bagian | TODO |
 | CR4-04 | Set **ikon unik 9 kategori** (SVG duotone, grid 48px, goresan konsisten) + ikon pendukung (gembok, bilah terbagi, jam, lonceng) di `components/icons/` | Sembilan ikon berbeda bentuk, satu keluarga gaya | TODO |
 | CR4-05 | Aset gambar kategori dari `public/landing/categories/` + komponen `CategoryImage` (lazy, rasio tetap); SVG pengganti bila belum ada | Tanpa CLS | TODO |

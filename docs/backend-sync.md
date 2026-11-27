@@ -70,6 +70,7 @@ Status: `OPEN` / `DISEPAKATI` / `DITOLAK`. Saat disepakati, perbarui `api-contra
 | Q-27 | Endpoint notifikasi wajib (CR-05) | `GET /notifications/unread-summary` (`{ total, by_menu }`), `POST /notifications/read-all`, dan field `menu: MenuKey \| null` pada `AppNotification` | Polling 30 dtk di frontend; membuka objek terkait menandai notifikasi terbaca | OPEN | Usulan CR-05 |
 | Q-28 | `needs_action[]` pada dashboard (CR-05) | Kedua endpoint dashboard mengembalikan `needs_action: ActionItem[]` | Menggantikan penurunan sisi klien untuk daftar "Perlu tindakan Anda" | OPEN | Usulan CR-05 |
 | Q-29 | Peristiwa notifikasi server-side (CR-05) | Notifikasi dibuat server-side untuk peristiwa bid baru, terlampaui, lelang ditutup, terpilih, kontrak menunggu/aktif, progres/hasil, revisi, pembayaran | Daftar lengkap di CR-05 §4.3 | OPEN | Usulan CR-05 |
+| Q-30 | Statistik kategori pada `GET /categories` (CR-04) | Tambah field opsional `open_jobs_count: number` dan `lowest_current_amount: number \| null` | Jika belum tersedia di backend, kartu bento kategori menyembunyikan angkanya | OPEN | Usulan CR-04 |
 
 ## 5. Rekonsiliasi Saat Integrasi (S10-02)
 

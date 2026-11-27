@@ -60,6 +60,7 @@ Jika ada yang bertentangan atau ambigu: **jangan menebak diam-diam**. Pilih opsi
 - Responsif: bisa dipakai di layar 360px sampai desktop.
 - Waktu: tampilkan dalam zona waktu pengguna; timer lelang memakai **offset waktu server** (dari `meta.timestamp`), bukan jam perangkat semata.
 - Aksi mengikat (award, setujui kontrak) memakai `TypedConfirmDialog` (validasi ketik kalimat persetujuan).
+- Pekerjaan visual wajib mengikuti `.claude/skills/design-craft/SKILL.md`.
 
 ### DILARANG
 - Payment gateway, escrow, rekening bersama, integrasi bank, transfer otomatis, tanda tangan elektronik.

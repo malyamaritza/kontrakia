@@ -74,6 +74,15 @@ Tips: gunakan dua jendela (satu normal, satu incognito) agar bisa login sebagai 
 | F-21 | Tinggi | Buka halaman kontrak terkait | Klik notifikasi atau buka detail kontrak | Notifikasi menjadi terbaca; badge turun/hilang | OK (2026-11-27) | - |
 | F-22 | **Kritis** | Detail kontrak pada tiap status | Buka detail kontrak di berbagai status | `NextStepBanner` menyebut dengan benar giliran siapa | OK (2026-11-27) | - |
 | F-23 | Sedang | Mode `prefers-reduced-motion` | Aktifkan reduced-motion di OS/browser | Tidak ada animasi denyut pada badge; informasi tetap lengkap | OK (2026-11-27) | - |
+| F-24 | **Kritis** | Mini lelang di hero | Ketik tawaran lebih tinggi / lebih rendah | Lebih tinggi ditolak dengan alasan; lebih rendah menurunkan label harga | TODO | - |
+| F-25 | Tinggi | Scroll beranda dari atas ke bawah | Scroll halaman `/` | Tiap bagian punya gerak berbeda; tidak ada lonjakan tata letak | TODO | - |
+| F-26 | Tinggi | Reduced-motion aktif di beranda | Aktifkan `prefers-reduced-motion` di `/` | Semua bagian tampil dalam keadaan akhir; tidak ada gerak; semua fungsi tetap ada | TODO | - |
+| F-27 | Sedang | Tombol "Jeda animasi" di hero | Klik "Jeda animasi" | Ambient berhenti; demo tetap bisa dipakai | TODO | - |
+| F-28 | Tinggi | FAB: buka panel | Klik `LiveAuctionFab` | 3 lelang terbaru + tautan benar; ESC menutup; fokus kembali ke FAB | TODO | - |
+| F-29 | Sedang | FAB kondisi sembunyi | Login Pencari Jasa / di footer / tanpa lelang | FAB tersembunyi | TODO | - |
+| F-30 | **Kritis** | Slider DP pada kartu B | Geser 10 → 90 pada total ganjil | DP + pelunasan selalu = total; nilai batas sesuai konstanta | TODO | - |
+| F-31 | Tinggi | Layar 360px di beranda | Buka `/` pada lebar 360px | Tanpa scroll horizontal; cara kerja jadi swipe; bento jadi carousel | TODO | - |
+| F-32 | Sedang | Lighthouse mobile | Audit `/` mobile | CLS < 0.1; performa dicatat (target ≥ 80) | TODO | - |
 
 ## 4. Skenario Tambahan Khusus Frontend
 
