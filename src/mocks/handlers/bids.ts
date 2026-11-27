@@ -1,8 +1,77 @@
 import { http, HttpResponse } from 'msw'
 import { db } from '@/mocks/db'
-import type { ApiResponse, Bid } from '@/types/api'
+import type { ApiResponse, Bid, Bidder } from '@/types/api'
 
 export const bidsHandlers = [
+  // GET /jobs/:id/bidders (Leaderboard for logged-in vendor or job owner)
+  http.get('*/jobs/:id/bidders', ({ params }) => {
+    if (!db.currentUser) {
+      return HttpResponse.json({ message: 'Belum terautentikasi.' }, { status: 401 })
+    }
+
+    const jobId = parseInt(params.id as string, 10)
+    const job = db.jobs.find((j) => j.id === jobId)
+
+    if (!job) {
+      return HttpResponse.json({ message: 'Pekerjaan tidak ditemukan.' }, { status: 404 })
+    }
+
+    const isOwner = db.currentUser.role === 'requester' && job.requester_id === db.currentUser.id
+    const isVendor = db.currentUser.role === 'vendor'
+
+    if (!isVendor && !isOwner) {
+      return HttpResponse.json(
+        { message: 'Anda tidak memiliki akses untuk melihat papan penawar pekerjaan ini.' },
+        { status: 403 }
+      )
+    }
+
+    if (job.status === 'draft') {
+      return HttpResponse.json({ message: 'Pekerjaan belum dipublikasikan.' }, { status: 404 })
+    }
+
+    const validBids = db.bids.filter((b) => b.job_id === jobId && b.status === 'valid')
+    const byVendor = new Map<number, Bid>()
+    for (const bid of validBids) {
+      const existing = byVendor.get(bid.vendor_id)
+      if (!existing || bid.amount < existing.amount) {
+        byVendor.set(bid.vendor_id, bid)
+      }
+    }
+
+    const sorted = Array.from(byVendor.values()).sort((a, b) => a.amount - b.amount)
+    const contract = db.contracts.find((c) => c.job_id === jobId)
+    const isAwarded = ['awarded', 'contracted'].includes(job.status)
+
+    const bidders: Bidder[] = sorted.map((b, idx) => {
+      const vendorUser = db.users.find((u) => u.id === b.vendor_id)
+      const displayName = b.vendor?.display_name || vendorUser?.profile.display_name || 'Vendor'
+      const entityType = b.vendor?.entity_type || vendorUser?.profile.entity_type || 'individual'
+
+      const item: Bidder = {
+        rank: idx + 1,
+        vendor: {
+          display_name: displayName,
+          entity_type: entityType,
+        },
+        amount: b.amount,
+        submitted_at: b.submitted_at,
+        is_me: db.currentUser?.id === b.vendor_id,
+      }
+
+      if (isAwarded && contract) {
+        item.is_winner = b.vendor_id === contract.vendor_id
+      }
+
+      return item
+    })
+
+    return HttpResponse.json({
+      data: bidders,
+      meta: { timestamp: new Date().toISOString() },
+    })
+  }),
+
   // POST /jobs/:id/bids (Place a bid)
   http.post('*/jobs/:id/bids', async ({ params, request }) => {
     if (!db.currentUser) {
