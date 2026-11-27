@@ -1,5 +1,5 @@
 import { http } from '@/lib/http'
-import type { Bid, ApiResponse } from '@/types/api'
+import type { Bid, Bidder, ApiResponse } from '@/types/api'
 
 export interface PlaceBidPayload {
   jobId: number
@@ -28,6 +28,11 @@ export const bidsService = {
 
   async getJobBids(jobId: number): Promise<Bid[]> {
     const res = await http.get<ApiResponse<Bid[]>>(`/jobs/${jobId}/bids`)
+    return res.data.data
+  },
+
+  async getJobBidders(jobId: number): Promise<Bidder[]> {
+    const res = await http.get<ApiResponse<Bidder[]>>(`/jobs/${jobId}/bidders`)
     return res.data.data
   },
 }

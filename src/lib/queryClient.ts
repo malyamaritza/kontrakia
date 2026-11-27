@@ -6,6 +6,7 @@ export const qk = {
   jobs: (p?: object) => ['jobs', p ?? {}] as const,
   job: (id: number) => ['job', id] as const,
   jobBids: (id: number) => ['job', id, 'bids'] as const,
+  jobBidders: (id: number) => ['job', id, 'bidders'] as const,
   myBids: (p?: object) => ['my-bids', p ?? {}] as const,
   contracts: (p?: object) => ['contracts', p ?? {}] as const,
   contract: (id: number) => ['contract', id] as const,

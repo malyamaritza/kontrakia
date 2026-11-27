@@ -82,6 +82,15 @@ export interface ContractParty extends PublicParty {
   phone: string
 }
 
+export interface Bidder {
+  rank: number
+  vendor: PublicParty
+  amount: number
+  submitted_at: string
+  is_me: boolean
+  is_winner?: boolean
+}
+
 export interface Category {
   id: number
   name: string
