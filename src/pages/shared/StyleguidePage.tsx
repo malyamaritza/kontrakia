@@ -189,7 +189,7 @@ export function StyleguidePage() {
               items={[
                 {
                   id: 'faq-1',
-                  question: 'Bagaimana cara kerja reverse auction di TawarKerja?',
+                  question: 'Bagaimana cara kerja reverse auction di Kontrakia?',
                   answer: 'Pencari jasa memasang pekerjaan beserta batas harga tertinggi. Vendor-vendor kemudian bersaing memberikan penawaran harga yang semakin murah sebelum waktu lelang ditutup.',
                 },
                 {

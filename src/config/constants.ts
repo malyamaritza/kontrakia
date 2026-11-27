@@ -1,4 +1,4 @@
-export const APP_NAME = 'TawarKerja'
+export const APP_NAME = 'Kontrakia'
 export const MAX_FILE_MB = 5
 export const ALLOWED_FILE_TYPES = [
   'application/pdf',
