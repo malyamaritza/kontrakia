@@ -178,7 +178,7 @@ Hal yang ambigu di dokumen, pilihan sederhana yang diambil, dan pertanyaan untuk
 |---|---|---|---|---|---|
 | CR-01 | Rebrand Kontarkia + logo | TODO | cr/01-rebrand-kontarkia | 0/8 | |
 | CR-02 | DP persentase bebas | DONE | cr/02-dp-percentage | 11/11 | 2026-11-25 |
-| CR-03 | Vendor melihat penawar lain | DOING | cr/03-vendor-sees-bidders | 5/8 | |
+| CR-03 | Vendor melihat penawar lain | DOING | cr/03-vendor-sees-bidders | 6/8 | |
 | CR-04 | Landing page interaktif & beranimasi | TODO | cr/04-landing-interactive | 0/16 | |
 | CR-05 | Identitas peran, urgensi, badge notifikasi | TODO | cr/05-role-identity-priority-badges | 0/11 | |
 | CR-06 | Validasi ketik (terima vendor/kontrak) | TODO | cr/06-typed-confirmation | 0/8 | |
