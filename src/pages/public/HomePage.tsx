@@ -15,7 +15,7 @@ import { CategoryColumns } from '@/features/landing/CategoryColumns'
 import { AuctionBoardStory } from '@/features/landing/AuctionBoardStory'
 import { LiveAuctionFab } from '@/features/landing/LiveAuctionFab'
 import { PaymentStory } from '@/features/landing/PaymentStory'
-import { ForWhomSplit } from '@/features/landing/ForWhomSplit'
+import { ForWhomStory } from '@/features/landing/ForWhomStory'
 
 export function HomePage() {
   const { data: categories } = useCategories()
@@ -43,7 +43,7 @@ export function HomePage() {
       <PaymentStory />
 
       {/* 7. Untuk Siapa */}
-      <ForWhomSplit />
+      <ForWhomStory />
 
       {/* 8. FAQ */}
       <LandingSection id="faq" className="max-w-[800px] mx-auto px-5 md:px-8">
