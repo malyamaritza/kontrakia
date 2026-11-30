@@ -11,7 +11,7 @@ import { PriceHud } from '@/features/landing/PriceHud'
 import { HeroStory } from '@/features/landing/HeroStory'
 import { ProblemStory } from '@/features/landing/ProblemStory'
 import { HowItWorksHorizontal } from '@/features/landing/HowItWorksHorizontal'
-import { CategoryBento } from '@/features/landing/CategoryBento'
+import { CategoryColumns } from '@/features/landing/CategoryColumns'
 import { LiveAuctionBoard } from '@/features/landing/LiveAuctionBoard'
 import { LiveAuctionFab } from '@/features/landing/LiveAuctionFab'
 import { PaymentSchemesInteractive } from '@/features/landing/PaymentSchemesInteractive'
@@ -34,7 +34,7 @@ export function HomePage() {
       <HowItWorksHorizontal />
 
       {/* 4. Kategori Jasa */}
-      <CategoryBento categories={categories || []} />
+      <CategoryColumns />
 
       {/* 5. Pekerjaan Terbaru */}
       <LiveAuctionBoard />
