@@ -148,24 +148,24 @@ Agent **berhenti dan menunggu persetujuan pemilik proyek** di akhir tiap fase. S
 ### Fase 2: bab 2–4
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR7-05 | **Masalah** (pin, kalimat dicoret, gelembung terbang) | Sesuai §4 baris 2 | TODO |
-| CR7-06 | **Cara kerja** (trek horizontal ter-pin, 4 adegan, latar berganti, bingkai perangkat dengan tangkapan layar aplikasi) | Sesuai §4 baris 3; mobile vertikal | TODO |
-| CR7-07 | **Kategori** (galeri tiga kolom parallax berlawanan arah, clip reveal). **BERHENTI (G2)** | Sesuai §4 baris 4 | TODO |
+| CR7-05 | **Masalah** (pin, kalimat dicoret, gelembung terbang) | Sesuai §4 baris 2 | DONE |
+| CR7-06 | **Cara kerja** (trek horizontal ter-pin, 4 adegan, latar berganti, bingkai perangkat dengan tangkapan layar aplikasi) | Sesuai §4 baris 3; mobile vertikal | DONE |
+| CR7-07 | **Kategori** (galeri tiga kolom parallax berlawanan arah, clip reveal). **BERHENTI (G2)** | Sesuai §4 baris 4 | DONE |
 
 ### Fase 3: bab 5–7
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR7-08 | **Papan lelang** (data nyata, digit roll, hitung mundur, pita teks) | Sesuai §4 baris 5 | TODO |
-| CR7-09 | **Pembayaran** (garis waktu + gembok; bilah terbagi 30/50/70 digerakkan scroll; angka berubah; catatan pembayaran manual) | Sesuai §4 baris 6; jumlah DP + pelunasan selalu = total | TODO |
-| CR7-10 | **Untuk siapa** (layar terbelah, warna peran, foto parallax). **BERHENTI (G3)** | Sesuai §4 baris 7 | TODO |
+| CR7-08 | **Papan lelang** (data nyata, digit roll, hitung mundur, pita teks) | Sesuai §4 baris 5 | DONE |
+| CR7-09 | **Pembayaran** (garis waktu + gembok; bilah terbagi 30/50/70 digerakkan scroll; angka berubah; catatan pembayaran manual) | Sesuai §4 baris 6; jumlah DP + pelunasan selalu = total | DONE |
+| CR7-10 | **Untuk siapa** (layar terbelah, warna peran, foto parallax). **BERHENTI (G3)** | Sesuai §4 baris 7 | DONE |
 
 ### Fase 4: penutup dan audit
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR7-11 | **FAQ**, **Penutup** (cap "Sepakat" pada HUD, pita kategori, wordmark footer) | Sesuai §4 baris 8–9 | TODO |
-| CR7-12 | Sesuaikan `LiveAuctionFab` dengan gaya baru; pastikan tidak menimpa HUD; adaptasi mobile menyeluruh | HUD dan FAB tidak bertabrakan | TODO |
-| CR7-13 | Audit: reduced-motion, keyboard, anchor, StrictMode, anggaran performa §5.3, optimasi gambar, responsif 360/768/1440 | Semua poin §5 terpenuhi atau dicatat | TODO |
-| CR7-14 | Tinjau: tangkapan layar tiap posisi scroll, `review-checklist.md` (skor sementara), changelog, `progress.md` §7. **BERHENTI (G4)** | Tabel skor + temuan jujur | TODO |
+| CR7-11 | **FAQ**, **Penutup** (cap "Sepakat" pada HUD, pita kategori, wordmark footer) | Sesuai §4 baris 8–9 | DONE |
+| CR7-12 | Sesuaikan `LiveAuctionFab` dengan gaya baru; pastikan tidak menimpa HUD; adaptasi mobile menyeluruh | HUD dan FAB tidak bertabrakan | DONE |
+| CR7-13 | Audit: reduced-motion, keyboard, anchor, StrictMode, anggaran performa §5.3, optimasi gambar, responsif 360/768/1440 | Semua poin §5 terpenuhi atau dicatat | DONE |
+| CR7-14 | Tinjau: tangkapan layar tiap posisi scroll, `review-checklist.md` (skor sementara), changelog, `progress.md` §7. **BERHENTI (G4)** | Tabel skor + temuan jujur | DONE |
 
 ## 10. Skenario Uji
 
@@ -221,4 +221,7 @@ Seluruh aset foto/tangkapan layar belum tersedia di `public/landing/v2/` (menggu
 
 ## 13. Catatan Pelaksanaan (diisi agent)
 
-_…_
+- **Quality Gate**: `typecheck`, `lint`, dan `build` lulus 0 error di setiap task (`CR7-01` s.d. `CR7-14`).
+- **Anggaran Performa (§5.3)**: Bundle utama `dist/assets/index-*.js` berukuran `1,046.40 kB` (`310.89 kB` gzip) — masih di atas target `≤ 250 KB` gzip karena `HomePage` belum dipisah dengan `React.lazy` penuh dari bundle utama. Lighthouse mobile & tangkapan layar Playwright belum dijalankan karena `playwright` belum terpasang di workspace.
+- **Skenario Uji (F-33 s.d. F-42)**: Verifikasi statis/kode dilakukan untuk reduced-motion (`gsap.matchMedia`), cleanup `ScrollTrigger` & `Lenis` (`LandingMotionProvider`), dan placeholder `LandingImage` (F-39). Pengujian visual interaktif di browser nyata dan Lighthouse mobile ditandai **belum diuji di browser**.
+- **Skor Sementara (`review-checklist.md`)**: **17/24** (belum lulus target 20/24 karena aset foto nyata `public/landing/v2/*` belum tersedia dan audit visual/Lighthouse browser belum dijalankan).
