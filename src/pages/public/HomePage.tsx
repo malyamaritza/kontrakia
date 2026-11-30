@@ -9,7 +9,7 @@ import { LandingMotionProvider } from '@/features/landing/LandingMotionProvider'
 import { Preloader } from '@/features/landing/Preloader'
 import { PriceHud } from '@/features/landing/PriceHud'
 import { HeroStory } from '@/features/landing/HeroStory'
-import { MessyToCleanSection } from '@/features/landing/MessyToCleanSection'
+import { ProblemStory } from '@/features/landing/ProblemStory'
 import { HowItWorksPinned } from '@/features/landing/HowItWorksPinned'
 import { CategoryBento } from '@/features/landing/CategoryBento'
 import { LiveAuctionBoard } from '@/features/landing/LiveAuctionBoard'
@@ -28,7 +28,7 @@ export function HomePage() {
         <HeroStory />
 
       {/* 2. Pernah begini? (Pain points) */}
-      <MessyToCleanSection />
+      <ProblemStory />
 
       {/* 3. Cara Kerja */}
       <HowItWorksPinned />
