@@ -5,7 +5,10 @@ import { Accordion } from '@/components/ui/Accordion'
 import { LandingSection } from '@/components/shared/LandingSection'
 import { CategoryIcon } from '@/components/icons/CategoryIcons'
 import { APP_NAME } from '@/config/constants'
-import { HeroLiveMarket } from '@/features/landing/HeroLiveMarket'
+import { LandingMotionProvider } from '@/features/landing/LandingMotionProvider'
+import { Preloader } from '@/features/landing/Preloader'
+import { PriceHud } from '@/features/landing/PriceHud'
+import { HeroStory } from '@/features/landing/HeroStory'
 import { MessyToCleanSection } from '@/features/landing/MessyToCleanSection'
 import { HowItWorksPinned } from '@/features/landing/HowItWorksPinned'
 import { CategoryBento } from '@/features/landing/CategoryBento'
@@ -18,9 +21,11 @@ export function HomePage() {
   const { data: categories } = useCategories()
 
   return (
-    <div className="space-y-20 md:space-y-28 pb-16">
-      {/* 1. Hero Section */}
-      <HeroLiveMarket />
+    <LandingMotionProvider>
+      <Preloader />
+      <div className="space-y-20 md:space-y-28 pb-16">
+        {/* 1. Hero Section */}
+        <HeroStory />
 
       {/* 2. Pernah begini? (Pain points) */}
       <MessyToCleanSection />
@@ -112,7 +117,9 @@ export function HomePage() {
         </div>
       </section>
 
+      <PriceHud />
       <LiveAuctionFab />
     </div>
+    </LandingMotionProvider>
   )
 }
