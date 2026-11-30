@@ -42,6 +42,9 @@
   --radius-hero: 2rem;
 
   --shadow-float: 0 12px 32px rgb(16 36 26 / 0.16);
+
+  --ease-craft: cubic-bezier(.2, .7, .2, 1);
+  --dur-motion: 500ms;
 }
 
 [data-role="requester"] {

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
+import { useScrollProgress } from '@/hooks/useScrollProgress'
 import { Button } from '@/components/ui/Button'
 import { useMe, useLogout } from '@/features/auth/hooks'
 import { Menu, X, ArrowUpRight, User, LogOut, LayoutDashboard } from 'lucide-react'
@@ -9,6 +10,9 @@ import { toast } from 'sonner'
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const location = useLocation()
+  const scrollProgress = useScrollProgress()
+  const isHome = location.pathname === '/'
+  const isScrolled = isHome && scrollProgress > 0.02
   const navigate = useNavigate()
   const { data: user } = useMe()
   const logoutMutation = useLogout()
@@ -34,7 +38,18 @@ export function Navbar() {
   const profileRoute = user?.role === 'requester' ? '/requester/profile' : '/vendor/profile'
 
   return (
-    <header className="sticky top-0 z-40 w-full h-16 border-b border-line bg-paper/90 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 w-full border-b border-line bg-paper/90 backdrop-blur-md transition-[height] duration-300 motion-reduce:transition-none ${
+        isScrolled ? 'h-13' : 'h-16'
+      }`}
+    >
+      {isHome && (
+        <div
+          className="absolute top-0 left-0 h-[2px] bg-brand-600 transition-[width] duration-75 motion-reduce:hidden"
+          style={{ width: `${Math.round(scrollProgress * 100)}%` }}
+          aria-hidden="true"
+        />
+      )}
       <div className="max-w-[1200px] mx-auto h-full px-5 md:px-8 flex items-center justify-between">
         {/* Brand */}
         <Link to="/" className="flex items-center gap-2 group">

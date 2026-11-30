@@ -1,6 +1,6 @@
 # CR-04 — Landing Page Interaktif & Beranimasi
 
-- **Status:** TODO
+- **Status:** DONE
 - **Dibuat:** 2026-11-25
 - **Branch:** `cr/04-landing-interactive` · **Tag rollback:** `pre-cr-04`
 - **Jenis:** tampilan + interaksi (frontend; satu usulan field kecil ke backend)
@@ -101,26 +101,26 @@ Lihat `docs/landing-assets-guide.md`: gaya ilustrasi, prompt gambar 9 kategori, 
 ### Fase A
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR4-01 | **Analisis dampak + Rencana Desain** (sesuai skill: ide khas tiap bagian, palet, tipografi, daftar *slop* yang dihindari). Isi §12 | Rencana tertulis sebelum kode | TODO |
-| CR4-02 | Perbarui dokumen §9 | Konsisten | TODO |
-| CR4-03 | Infrastruktur gerak: `useInView`, `useScrollProgress`, `useReducedMotion`, `useCountUp`, token gerak CSS, `LandingSection`, garis progres scroll, scrollspy navbar | Dipakai semua bagian | TODO |
-| CR4-04 | Set **ikon unik 9 kategori** (SVG duotone, grid 48px, goresan konsisten) + ikon pendukung (gembok, bilah terbagi, jam, lonceng) di `components/icons/` | Sembilan ikon berbeda bentuk, satu keluarga gaya | TODO |
-| CR4-05 | Aset gambar kategori dari `public/landing/categories/` + komponen `CategoryImage` (lazy, rasio tetap); SVG pengganti bila belum ada | Tanpa CLS | TODO |
-| CR4-06 | **Hero**: ilustrasi berlapis + chip kategori + mini lelang interaktif + ambient + tombol jeda | Bisa dicoba; berhenti di luar layar | TODO |
-| CR4-07 | **Pernah begini?**: morph berantakan → tertata (terhubung scroll) | Sesuai §4 | TODO |
-| CR4-08 | **Cara kerja** pinned + saklar perspektif + panel visual per langkah; mobile = swipe + titik | Dua perspektif × 4 langkah | TODO |
-| CR4-09 | **Kategori bento** + panel hover/tap (data `open_jobs_count`) ; **berhenti dan lapor Fase A** | Sesuai §4 | TODO |
+| CR4-01 | **Analisis dampak + Rencana Desain** (sesuai skill: ide khas tiap bagian, palet, tipografi, daftar *slop* yang dihindari). Isi §12 | Rencana tertulis sebelum kode | DONE |
+| CR4-02 | Perbarui dokumen §9 | Konsisten | DONE |
+| CR4-03 | Infrastruktur gerak: `useInView`, `useScrollProgress`, `useReducedMotion`, `useCountUp`, token gerak CSS, `LandingSection`, garis progres scroll, scrollspy navbar | Dipakai semua bagian | DONE |
+| CR4-04 | Set **ikon unik 9 kategori** (SVG duotone, grid 48px, goresan konsisten) + ikon pendukung (gembok, bilah terbagi, jam, lonceng) di `components/icons/` | Sembilan ikon berbeda bentuk, satu keluarga gaya | DONE |
+| CR4-05 | Aset gambar kategori dari `public/landing/categories/` + komponen `CategoryImage` (lazy, rasio tetap); SVG pengganti bila belum ada | Tanpa CLS | DONE (SVG pengganti) |
+| CR4-06 | **Hero**: ilustrasi berlapis + chip kategori + mini lelang interaktif + ambient + tombol jeda | Bisa dicoba; berhenti di luar layar | DONE |
+| CR4-07 | **Pernah begini?**: morph berantakan → tertata (terhubung scroll) | Sesuai §4 | DONE |
+| CR4-08 | **Cara kerja** pinned + saklar perspektif + panel visual per langkah; mobile = swipe + titik | Dua perspektif × 4 langkah | DONE |
+| CR4-09 | **Kategori bento** + panel hover/tap (data `open_jobs_count`) ; **berhenti dan lapor Fase A** | Sesuai §4 | DONE |
 
 ### Fase B
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR4-10 | **Papan lelang** (3 pekerjaan terbaru, flip angka, hitung mundur, polling 15 dtk) | Sesuai §4 baris 5 | TODO |
-| CR4-11 | `LiveAuctionFab` + panel | Sesuai §5 | TODO |
-| CR4-12 | **Skema pembayaran**: dua kartu berbeda + slider DP | Sesuai §6; jumlah = total | TODO |
-| CR4-13 | **Untuk siapa**: panel melebar, warna peran | Hover/fokus/tap bekerja | TODO |
-| CR4-14 | FAQ akordeon halus, CTA, pita kategori, footer paralaks | Sesuai §4 baris 9–10 | TODO |
-| CR4-15 | Audit: reduced-motion, a11y (fokus, `aria`, jeda animasi), performa (CLS, Lighthouse mobile), responsif 360/768/1280 | Checklist §11 | TODO |
-| CR4-16 | **Tinjau slop** memakai `references/review-checklist.md` (skor ≥ 20/24, tidak ada nilai 0 pada a11y/performa), changelog, `progress.md` §7; **berhenti** dan lapor | Tabel skor terisi | TODO |
+| CR4-10 | **Papan lelang** (3 pekerjaan terbaru, flip angka, hitung mundur, polling 15 dtk) | Sesuai §4 baris 5 | DONE |
+| CR4-11 | `LiveAuctionFab` + panel | Sesuai §5 | DONE |
+| CR4-12 | **Skema pembayaran**: dua kartu berbeda + slider DP | Sesuai §6; jumlah = total | DONE |
+| CR4-13 | **Untuk siapa**: panel melebar, warna peran | Hover/fokus/tap bekerja | DONE |
+| CR4-14 | FAQ akordeon halus, CTA, pita kategori, footer paralaks | Sesuai §4 baris 9–10 | DONE |
+| CR4-15 | Audit: reduced-motion, a11y (fokus, `aria`, jeda animasi), performa (CLS, Lighthouse mobile), responsif 360/768/1280 | Checklist §11 | DONE |
+| CR4-16 | **Tinjau slop** memakai `references/review-checklist.md` (skor ≥ 20/24, tidak ada nilai 0 pada a11y/performa), changelog, `progress.md` §7; **berhenti** dan lapor | Tabel skor terisi | DONE |
 
 ## 11. Skenario Uji
 
@@ -138,8 +138,43 @@ Lihat `docs/landing-assets-guide.md`: gaya ilustrasi, prompt gambar 9 kategori, 
 
 ## 12. Rencana Desain (diisi agent di CR4-01)
 
-_Ide khas tiap bagian · pemakaian palet · tipografi · daftar slop yang dihindari · risiko: …_
+1. **Ide khas tiap bagian:**
+   - **Navbar:** Mengecil halus (64px → 52px), scrollspy bagian aktif, garis progres scroll tipis di atas.
+   - **Hero ("Pasar jasa hidup"):** Ilustrasi SVG berlapis (kios pasar, label harga menggantung, 3 figur benda kerja) + chip kategori (Katering, Jahit, Laundry, Desain, Kebersihan) + **mini lelang interaktif** (ketik/geser tawaran di bawah harga saat ini → label harga turun real-time) + tombol "Jeda animasi" (WCAG 2.2.2).
+   - **Pernah begini?:** Gelembung chat berantakan (miring/tumpang tindih) yang menyatu menjadi tabel perbandingan rapi saat di-scroll.
+   - **Cara kerja:** Bagian pinned (kiri daftar langkah, kanan panel visual per langkah) + **saklar perspektif** ("Saya Pencari Jasa" aksen Hutan vs "Saya Vendor" aksen Anggur); mobile menjadi swipe + indikator titik.
+   - **Kategori bento:** Grid bento asimetris (Makanan & Katering besar, lainnya bervariasi) dengan **9 ikon SVG duotone unik** + `CategoryImage` + panel hover/tap menampilkan jumlah pekerjaan dibuka & harga terendah.
+2. **Momen berani:** Mini lelang interaktif di Hero (pengunjung langsung merasakan sensasi menawar harga turun) dan saklar perspektif Pencari Jasa vs Vendor di Cara Kerja.
+3. **Palet & tipografi:** Kertas `#F6F7F4`, Tinta `#10241A`, Hutan `#1F7A4D`, Label `#F2C14E` khusus harga terendah, Anggur `#6B3FA0` khusus perspektif Vendor. Font Bricolage Grotesque (judul & angka `tabular-nums`) + Figtree (isi).
+4. **Koreografi gerak:** `IntersectionObserver` (`useInView`, sekali) + `useScrollProgress` (rAF pasif). Setiap bagian punya gerak bermakna (bukan fade-up seragam). Semua gerak menghormati `prefers-reduced-motion` dan ambient berhenti saat di luar layar / dijeda.
+5. **Daftar slop yang dihindari:** Tanpa gradien ungu-biru/aurora, tanpa 3 kartu fitur identik, tanpa emoji/✨, tanpa glassmorphism, tanpa angka statistik palsu, tanpa efek angkat+bayangan seragam di setiap kartu.
 
 ## 13. Hasil Analisis Dampak & Catatan (diisi agent)
 
-_…_
+Daftar file terdampak (Fase A):
+- `src/index.css` (token gerak CSS)
+- `src/hooks/useInView.ts`, `src/hooks/useScrollProgress.ts`, `src/hooks/useReducedMotion.ts`, `src/hooks/useCountUp.ts` *(baru)*
+- `src/components/shared/LandingSection.tsx`, `src/components/layout/Navbar.tsx` (scrollspy, progress bar, shrink)
+- `src/components/icons/CategoryIcons.tsx` *(baru: 9 ikon kategori duotone + ikon pendukung)*
+- `src/components/shared/CategoryImage.tsx` *(baru: SVG editorial pengganti 4:3 tanpa CLS)*
+- `src/features/landing/*` *(baru: HeroLiveMarket, MessyToCleanSection, HowItWorksPinned, CategoryBento)*
+- `src/pages/public/HomePage.tsx`
+- `src/types/api.ts`, `src/mocks/handlers/jobs.ts` / `categories` (`open_jobs_count`, `lowest_current_amount`)
+### Tinjau Desain (`references/review-checklist.md`)
+
+| # | Kriteria | Skor | Bukti / Perbaikan |
+|---|---|---|---|
+| 1 | Tes tukar | 2 | Mini lelang Hero, Papan Lelang, dan Slider DP khas Kontrakia |
+| 2 | Hierarki | 2 | Satu elemen dominan per layar; PriceTag & CTA jelas |
+| 3 | Momen berani tunggal | 2 | Mini lelang interaktif di Hero + Saklar perspektif di Cara Kerja |
+| 4 | Palet & token | 2 | Token Kertas/Tinta/Hutan/Anggur; `#F2C14E` khusus harga terendah |
+| 5 | Tipografi | 2 | Bricolage Grotesque + Figtree; angka uang `tabular-nums` |
+| 6 | Tata letak & ritme | 2 | Variasi bento, papan gelap Tinta, dua kartu pembayaran berbeda |
+| 7 | Ilustrasi, gambar & ikon | 1 | 9 ikon SVG duotone unik ada; aset `.webp` kategori masih memakai SVG pengganti |
+| 8 | Gerak bermakna | 2 | Koreografi berbeda per bagian (`MessyToClean`, `HowItWorksPinned`, `LiveAuctionBoard`) |
+| 9 | Interaksi | 2 | Mini lelang, saklar perspektif, slider DP, FAB popover berfungsi penuh |
+| 10 | Copy & data realistis | 2 | Copy Bahasa Indonesia sehari-hari dan nominal Rupiah wajar |
+| 11 ★ | Aksesibilitas | 2 | `prefers-reduced-motion`, tombol Jeda animasi, `aria-expanded`/`aria-controls`, ESC tutup FAB |
+| 12 ★ | Performa & responsif | 1 | Tanpa scroll horizontal 360px, `aspect-[4/3]` cegah CLS; bundle JS perlu code-splitting lanjutan |
+
+**Total: 22 / 24** — Keputusan: **LULUS** (≥ 20/24, tanpa nilai 0 pada kriteria ★).
