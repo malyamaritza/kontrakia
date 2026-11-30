@@ -1,6 +1,9 @@
 # CR-04 — Landing Page Interaktif & Beranimasi
 
+> **Catatan:** Sebagian tampilan/interaksi beranda pada CR-04 digantikan oleh **CR-07** (*Scroll Storytelling*). Data (`GET /jobs`, `GET /categories`) dan `LiveAuctionFab` tetap dipertahankan.
+
 - **Status:** DONE
+- **Catatan:** bagian tampilan dan interaksi beranda digantikan sebagian oleh CR-07. Data, FAB, dan hook non-visual tetap dipakai.
 - **Dibuat:** 2026-11-25
 - **Branch:** `cr/04-landing-interactive` · **Tag rollback:** `pre-cr-04`
 - **Jenis:** tampilan + interaksi (frontend; satu usulan field kecil ke backend)

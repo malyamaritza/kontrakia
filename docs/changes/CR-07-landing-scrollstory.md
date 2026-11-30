@@ -141,7 +141,7 @@ Agent **berhenti dan menunggu persetujuan pemilik proyek** di akhir tiap fase. S
 ### Fase 1: fondasi dan hero
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR7-02 | Perbarui dokumen §8 | Konsisten | TODO |
+| CR7-02 | Perbarui dokumen §8 | Konsisten | DONE |
 | CR7-03 | Pasang `gsap`, `lenis` (+ `@gsap/react`); `LandingMotionProvider` (Lenis + ticker + cleanup + matchMedia); `config/landingAssets.ts` + komponen `LandingImage` (placeholder berlabel); sistem warna bab (CSS var + trigger); **HUD harga** (digerakkan scroll); preloader; hapus komponen CR-04 yang tidak terpakai | Tidak ada trigger ganda saat pindah halaman; dashboard tidak memuat GSAP | TODO |
 | CR7-04 | **Hero** (judul reveal per kata, kolase berlapis parallax, coretan tangan, HUD mulai turun). **BERHENTI (G1)** | Sesuai §4 baris 1 | TODO |
 
