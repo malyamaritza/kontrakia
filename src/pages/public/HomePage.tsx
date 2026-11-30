@@ -10,7 +10,7 @@ import { Preloader } from '@/features/landing/Preloader'
 import { PriceHud } from '@/features/landing/PriceHud'
 import { HeroStory } from '@/features/landing/HeroStory'
 import { ProblemStory } from '@/features/landing/ProblemStory'
-import { HowItWorksPinned } from '@/features/landing/HowItWorksPinned'
+import { HowItWorksHorizontal } from '@/features/landing/HowItWorksHorizontal'
 import { CategoryBento } from '@/features/landing/CategoryBento'
 import { LiveAuctionBoard } from '@/features/landing/LiveAuctionBoard'
 import { LiveAuctionFab } from '@/features/landing/LiveAuctionFab'
@@ -31,7 +31,7 @@ export function HomePage() {
       <ProblemStory />
 
       {/* 3. Cara Kerja */}
-      <HowItWorksPinned />
+      <HowItWorksHorizontal />
 
       {/* 4. Kategori Jasa */}
       <CategoryBento categories={categories || []} />
