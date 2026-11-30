@@ -12,7 +12,7 @@ import { HeroStory } from '@/features/landing/HeroStory'
 import { ProblemStory } from '@/features/landing/ProblemStory'
 import { HowItWorksHorizontal } from '@/features/landing/HowItWorksHorizontal'
 import { CategoryColumns } from '@/features/landing/CategoryColumns'
-import { LiveAuctionBoard } from '@/features/landing/LiveAuctionBoard'
+import { AuctionBoardStory } from '@/features/landing/AuctionBoardStory'
 import { LiveAuctionFab } from '@/features/landing/LiveAuctionFab'
 import { PaymentSchemesInteractive } from '@/features/landing/PaymentSchemesInteractive'
 import { ForWhomSplit } from '@/features/landing/ForWhomSplit'
@@ -37,7 +37,7 @@ export function HomePage() {
       <CategoryColumns />
 
       {/* 5. Pekerjaan Terbaru */}
-      <LiveAuctionBoard />
+      <AuctionBoardStory />
 
       {/* 6. Dua Cara Membayar */}
       <PaymentSchemesInteractive />
