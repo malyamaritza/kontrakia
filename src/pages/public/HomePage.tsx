@@ -14,7 +14,7 @@ import { HowItWorksHorizontal } from '@/features/landing/HowItWorksHorizontal'
 import { CategoryColumns } from '@/features/landing/CategoryColumns'
 import { AuctionBoardStory } from '@/features/landing/AuctionBoardStory'
 import { LiveAuctionFab } from '@/features/landing/LiveAuctionFab'
-import { PaymentSchemesInteractive } from '@/features/landing/PaymentSchemesInteractive'
+import { PaymentStory } from '@/features/landing/PaymentStory'
 import { ForWhomSplit } from '@/features/landing/ForWhomSplit'
 
 export function HomePage() {
@@ -40,7 +40,7 @@ export function HomePage() {
       <AuctionBoardStory />
 
       {/* 6. Dua Cara Membayar */}
-      <PaymentSchemesInteractive />
+      <PaymentStory />
 
       {/* 7. Untuk Siapa */}
       <ForWhomSplit />
