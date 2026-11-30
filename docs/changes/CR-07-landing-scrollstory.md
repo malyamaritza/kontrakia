@@ -1,6 +1,6 @@
 # CR-07 — Redesain Landing: Scroll Storytelling (gaya showcase)
 
-- **Status:** TODO
+- **Status:** DOING (Fase 0 - Gerbang G0)
 - **Dibuat:** 2026-11-26
 - **Branch:** `cr/07-landing-scrollstory` (dari `main`) · **Tag rollback:** `pre-cr-07`
 - **Jenis:** tampilan + gerak + aset (frontend saja; **tidak ada** perubahan API baru)
@@ -136,7 +136,7 @@ Agent **berhenti dan menunggu persetujuan pemilik proyek** di akhir tiap fase. S
 ### Fase 0: audit dan rencana (tanpa kode)
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR7-01 | Buat branch + tag. **Teardown CR-04**: ambil tangkapan layar landing saat ini, tandai tiap bagian yang generik dan alasannya. Baca `landing-references.md` dan gambar di `docs/landing-references/` (jika kosong, **berhenti dan minta pemilik mengisinya**). Tulis **Rencana Desain v2** di §12: peta referensi → teknik, narasi bab, keputusan tipografi/warna, daftar slop yang dihindari, daftar aset yang masih kurang. **BERHENTI (G0)** | Rencana tertulis, belum ada kode | TODO |
+| CR7-01 | Buat branch + tag. **Teardown CR-04**: ambil tangkapan layar landing saat ini, tandai tiap bagian yang generik dan alasannya. Baca `landing-references.md` dan gambar di `docs/landing-references/` (jika kosong, **berhenti dan minta pemilik mengisinya**). Tulis **Rencana Desain v2** di §12: peta referensi → teknik, narasi bab, keputusan tipografi/warna, daftar slop yang dihindari, daftar aset yang masih kurang. **BERHENTI (G0)** | Rencana tertulis, belum ada kode | DONE |
 
 ### Fase 1: fondasi dan hero
 | ID | Tugas | Acceptance | Status |
@@ -188,7 +188,36 @@ Hasil kurang baik? `git reset --hard pre-cr-07` (bila belum di-merge) atau `git 
 
 ## 12. Teardown dan Rencana Desain v2 (diisi agent di CR7-01)
 
-_Teardown CR-04 · peta referensi → teknik · narasi bab · tipografi/warna · slop yang dihindari · aset yang masih kurang: …_
+### 12.1 Teardown CR-04 (Bagian yang Generik)
+- **Hero (`HeroLiveMarket`):** Mini lelang interaktif terasa seperti widget formulir SaaS; tidak ada gambar nyata benda kerja.
+- **Masalah (`MessyToCleanSection`):** Hanya 3 baris tabel dengan rotasi kecil; kurang dramatis untuk menggambarkan kekacauan chat.
+- **Cara Kerja (`HowItWorksPinned`):** Saklar perspektif dan daftar tombol klik terasa seperti tab templat, belum menggunakan tangkapan layar aplikasi asli.
+- **Kategori (`CategoryBento`):** Kartu bento dengan SVG placeholder 4:3 terkesan seragam dan kurang kredibel tanpa foto nyata.
+- **Pembayaran (`PaymentSchemesInteractive`):** Slider interaktif memaksa klik; seharusnya digerakkan oleh scroll (`scrub`).
+
+### 12.2 Peta Referensi (`docs/landing-references.md`) → Teknik
+| Referensi | Diambil | Implementasi di Kontrakia v2 |
+|---|---|---|
+| `jeppesen.dev` | Transisi antar section | Bab berwarna (color-blocking) dengan transisi latar halus via `ScrollTrigger` |
+| `projectone.website` | Tipografi & tata letak | Judul raksasa `clamp(3rem, 12vw, 14rem)`, line-height `0.9`, tracking `-0.03em` |
+| `bitnomial.com` | Gerak teks | Mask reveal per kata (`yPercent: 110 → 0`, `power4.out`) & coretan tangan SVG |
+| `remedyeditorial.com` | Transisi warna | Perpindahan latar antar bab: Kertas → Tinta → Hutan → Kertas → Tinta → Hutan/Anggur |
+
+### 12.3 Narasi Bab ("Satu pekerjaan, satu perjalanan")
+Preloader (≤ 1,2 dtk) → **01 Butuh** (Hero, HUD mulai Rp1.500.000) → **Masalah** (Tinta, pin, kalimat dicoret) → **02 Tawar · 03 Pilih · 04 Kerjakan** (Cara kerja, trek horizontal ter-pin) → **Kategori** (3 kolom parallax berlawanan arah) → **Papan lelang** (Tinta, data nyata, digit roll) → **05 Bayar** (Hutan, gembok + bilah terbagi 30/50/70) → **Untuk siapa** (layar terbelah Hutan vs Anggur) → **FAQ** → **06 Sepakat** (Penutup, HUD dicap "Sepakat" di Rp1.250.000).
+
+### 12.4 Tipografi, Warna & Slop yang Dihindari
+- **Tipografi & Warna:** Bricolage Grotesque + Figtree (`tabular-nums`); palet Kertas `#F6F7F4`, Tinta `#10241A`, Hutan `#1F7A4D`, Anggur `#6B3FA0` (Vendor), Kuning `#F2C14E` khusus HUD harga & momen penutup.
+- **Slop yang dihindari:** Tanpa kartu bento seragam, tanpa emoji, tanpa suara, tanpa badge AI generik, tanpa warna di luar style guide, tanpa memaksa klik untuk menghidupkan halaman.
+
+### 12.5 Daftar Aset yang Masih Kurang (`public/landing/v2/`)
+Seluruh aset foto/tangkapan layar belum tersedia di `public/landing/v2/` (menggunakan bingkai placeholder berlabel di `LandingImage` sesuai §6):
+- `hero/nasi-kotak.webp`, `jahit.webp`, `laundry.webp`, `kamera.webp`, `kebersihan.webp` (H1–H5)
+- `masalah/nota-kusut.webp`, `ponsel-chat.webp` (M1–M2)
+- `cara-kerja/1-tulis.webp` + `1-tulis-app.webp` s.d. `4-kerjakan.webp` + `4-kerjakan-app.webp` (W1–W4)
+- `kategori/*.webp` (9 foto potret 4:5)
+- `untuk-siapa/pencari-jasa.webp`, `vendor.webp` (U1–U2)
+- `penutup/suasana.webp` (C1)
 
 ## 13. Catatan Pelaksanaan (diisi agent)
 

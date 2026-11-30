@@ -185,3 +185,5 @@ Hal yang ambigu di dokumen, pilihan sederhana yang diambil, dan pertanyaan untuk
 | CR-04 | Landing page interaktif & beranimasi | DONE | cr/04-landing-interactive | 16/16 | 2026-11-27 |
 | CR-05 | Identitas peran, urgensi, badge notifikasi | DONE | cr/05-role-identity-priority-badges | 11/11 | 2026-11-27 |
 | CR-06 | Validasi ketik (terima vendor/kontrak) | DONE | cr/06-typed-confirmation | 8/8 | 2026-11-27 |
+| CR-07 | Redesain Landing: Scroll Storytelling | DOING (G0) | cr/07-landing-scrollstory | 1/14 | |
+| CR-07 | Redesain landing: scroll storytelling | TODO | cr/07-landing-scrollstory | 0/14 | |
