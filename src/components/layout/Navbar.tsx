@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
 import { useScrollProgress } from '@/hooks/useScrollProgress'
@@ -23,6 +23,28 @@ export function Navbar() {
     { label: 'Pekerjaan', href: '/jobs' },
     { label: 'FAQ', href: '/#faq' },
   ]
+
+  useEffect(() => {
+    if (!isHome || !location.hash) return
+    const targetId = location.hash.slice(1)
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(targetId)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    }, 120)
+    return () => window.clearTimeout(timer)
+  }, [isHome, location.hash])
+
+  const isLinkActive = (href: string) => {
+    if (href === '/jobs') {
+      return location.pathname.startsWith('/jobs')
+    }
+    if (href.startsWith('/#')) {
+      return isHome && location.hash === href.slice(1)
+    }
+    return false
+  }
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (!href.startsWith('/#')) return
@@ -52,9 +74,8 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full border-b border-line bg-paper/90 backdrop-blur-md transition-[height] duration-300 motion-reduce:transition-none ${
-        isScrolled ? 'h-13' : 'h-16'
-      }`}
+      className={`sticky top-0 z-40 w-full border-b border-line bg-paper/90 backdrop-blur-md transition-[height] duration-300 motion-reduce:transition-none ${isScrolled ? 'h-13' : 'h-16'
+        }`}
     >
       {isHome && (
         <div
@@ -70,17 +91,23 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-6">
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              to={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
-              className="text-sm font-medium text-ink-soft hover:text-ink transition-colors"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav className="hidden md:flex items-center gap-2">
+          {navLinks.map((link) => {
+            const active = isLinkActive(link.href)
+            return (
+              <Link
+                key={link.label}
+                to={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${active
+                    ? 'bg-brand-600 text-white'
+                    : 'text-ink-soft hover:text-ink hover:bg-surface/80'
+                  }`}
+              >
+                {link.label}
+              </Link>
+            )
+          })}
         </nav>
 
         {/* Desktop Auth Section */}
