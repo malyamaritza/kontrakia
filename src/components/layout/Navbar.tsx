@@ -24,6 +24,19 @@ export function Navbar() {
     { label: 'FAQ', href: '/#faq' },
   ]
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!href.startsWith('/#')) return
+    const targetId = href.slice(2)
+    if (isHome) {
+      e.preventDefault()
+      const el = document.getElementById(targetId)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+      window.history.replaceState(null, '', href)
+    }
+  }
+
   const handleLogout = async () => {
     try {
       await logoutMutation.mutateAsync()
@@ -62,6 +75,7 @@ export function Navbar() {
             <Link
               key={link.label}
               to={link.href}
+              onClick={(e) => handleNavClick(e, link.href)}
               className="text-sm font-medium text-ink-soft hover:text-ink transition-colors"
             >
               {link.label}
