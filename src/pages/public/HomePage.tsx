@@ -1,44 +1,43 @@
-import { Link } from 'react-router-dom'
-import { useCategories } from '@/features/jobs/hooks'
-import { Button } from '@/components/ui/Button'
 import { Accordion } from '@/components/ui/Accordion'
 import { LandingSection } from '@/components/shared/LandingSection'
-import { CategoryIcon } from '@/components/icons/CategoryIcons'
 import { APP_NAME } from '@/config/constants'
-import { HeroLiveMarket } from '@/features/landing/HeroLiveMarket'
-import { MessyToCleanSection } from '@/features/landing/MessyToCleanSection'
-import { HowItWorksPinned } from '@/features/landing/HowItWorksPinned'
-import { CategoryBento } from '@/features/landing/CategoryBento'
-import { LiveAuctionBoard } from '@/features/landing/LiveAuctionBoard'
+import { LandingMotionProvider } from '@/features/landing/LandingMotionProvider'
+import { Preloader } from '@/features/landing/Preloader'
+import { HeroStory } from '@/features/landing/HeroStory'
+import { ProblemStory } from '@/features/landing/ProblemStory'
+import { HowItWorksHorizontal } from '@/features/landing/HowItWorksHorizontal'
+import { CategoryColumns } from '@/features/landing/CategoryColumns'
+import { AuctionBoardStory } from '@/features/landing/AuctionBoardStory'
 import { LiveAuctionFab } from '@/features/landing/LiveAuctionFab'
-import { PaymentSchemesInteractive } from '@/features/landing/PaymentSchemesInteractive'
-import { ForWhomSplit } from '@/features/landing/ForWhomSplit'
+import { PaymentStory } from '@/features/landing/PaymentStory'
+import { ForWhomStory } from '@/features/landing/ForWhomStory'
+import { ClosingStory } from '@/features/landing/ClosingStory'
 
 export function HomePage() {
-  const { data: categories } = useCategories()
-
   return (
-    <div className="space-y-20 md:space-y-28 pb-16">
-      {/* 1. Hero Section */}
-      <HeroLiveMarket />
+    <LandingMotionProvider>
+      <Preloader />
+      <div className="space-y-20 md:space-y-28 pb-16">
+        {/* 1. Hero Section */}
+        <HeroStory />
 
       {/* 2. Pernah begini? (Pain points) */}
-      <MessyToCleanSection />
+      <ProblemStory />
 
       {/* 3. Cara Kerja */}
-      <HowItWorksPinned />
+      <HowItWorksHorizontal />
 
       {/* 4. Kategori Jasa */}
-      <CategoryBento categories={categories || []} />
+      <CategoryColumns />
 
       {/* 5. Pekerjaan Terbaru */}
-      <LiveAuctionBoard />
+      <AuctionBoardStory />
 
       {/* 6. Dua Cara Membayar */}
-      <PaymentSchemesInteractive />
+      <PaymentStory />
 
       {/* 7. Untuk Siapa */}
-      <ForWhomSplit />
+      <ForWhomStory />
 
       {/* 8. FAQ */}
       <LandingSection id="faq" className="max-w-[800px] mx-auto px-5 md:px-8">
@@ -78,41 +77,11 @@ export function HomePage() {
         />
       </LandingSection>
 
-      {/* 9. Pita Kategori + CTA Penutup */}
-      <section className="max-w-[1200px] mx-auto px-5 md:px-8 space-y-8">
-        {categories && categories.length > 0 && (
-          <div className="flex items-center justify-center gap-4 flex-wrap py-2 opacity-80">
-            {categories.map((cat) => (
-              <Link
-                key={cat.id}
-                to={`/jobs?category_id=${cat.id}`}
-                title={cat.name}
-                className="p-2 rounded-field bg-surface border border-line hover:border-brand-600 transition-colors"
-              >
-                <CategoryIcon categoryId={cat.id} className="w-6 h-6" />
-              </Link>
-            ))}
-          </div>
-        )}
-
-        <div className="bg-brand-600 text-white rounded-hero p-8 md:p-14 text-center space-y-6">
-          <h2 className="font-display font-extrabold text-3xl md:text-4xl max-w-xl mx-auto leading-tight">
-            Siap Memulai Lelang Pekerjaan Anda Hari Ini?
-          </h2>
-          <p className="text-white/80 text-sm max-w-md mx-auto">
-            Bergabunglah sekarang sebagai Pencari Jasa atau Vendor untuk transaksi jasa harian yang lebih hemat dan teratur.
-          </p>
-          <div>
-            <Link to="/register">
-              <Button variant="secondary" size="lg" className="bg-white text-ink hover:bg-paper">
-                Daftar Sekarang
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 9. Penutup */}
+      <ClosingStory />
 
       <LiveAuctionFab />
     </div>
+    </LandingMotionProvider>
   )
 }

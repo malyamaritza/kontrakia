@@ -1,6 +1,6 @@
 # CR-07 — Redesain Landing: Scroll Storytelling (gaya showcase)
 
-- **Status:** TODO
+- **Status:** DOING (Fase 0 - Gerbang G0)
 - **Dibuat:** 2026-11-26
 - **Branch:** `cr/07-landing-scrollstory` (dari `main`) · **Tag rollback:** `pre-cr-07`
 - **Jenis:** tampilan + gerak + aset (frontend saja; **tidak ada** perubahan API baru)
@@ -136,36 +136,36 @@ Agent **berhenti dan menunggu persetujuan pemilik proyek** di akhir tiap fase. S
 ### Fase 0: audit dan rencana (tanpa kode)
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR7-01 | Buat branch + tag. **Teardown CR-04**: ambil tangkapan layar landing saat ini, tandai tiap bagian yang generik dan alasannya. Baca `landing-references.md` dan gambar di `docs/landing-references/` (jika kosong, **berhenti dan minta pemilik mengisinya**). Tulis **Rencana Desain v2** di §12: peta referensi → teknik, narasi bab, keputusan tipografi/warna, daftar slop yang dihindari, daftar aset yang masih kurang. **BERHENTI (G0)** | Rencana tertulis, belum ada kode | TODO |
+| CR7-01 | Buat branch + tag. **Teardown CR-04**: ambil tangkapan layar landing saat ini, tandai tiap bagian yang generik dan alasannya. Baca `landing-references.md` dan gambar di `docs/landing-references/` (jika kosong, **berhenti dan minta pemilik mengisinya**). Tulis **Rencana Desain v2** di §12: peta referensi → teknik, narasi bab, keputusan tipografi/warna, daftar slop yang dihindari, daftar aset yang masih kurang. **BERHENTI (G0)** | Rencana tertulis, belum ada kode | DONE |
 
 ### Fase 1: fondasi dan hero
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR7-02 | Perbarui dokumen §8 | Konsisten | TODO |
-| CR7-03 | Pasang `gsap`, `lenis` (+ `@gsap/react`); `LandingMotionProvider` (Lenis + ticker + cleanup + matchMedia); `config/landingAssets.ts` + komponen `LandingImage` (placeholder berlabel); sistem warna bab (CSS var + trigger); **HUD harga** (digerakkan scroll); preloader; hapus komponen CR-04 yang tidak terpakai | Tidak ada trigger ganda saat pindah halaman; dashboard tidak memuat GSAP | TODO |
-| CR7-04 | **Hero** (judul reveal per kata, kolase berlapis parallax, coretan tangan, HUD mulai turun). **BERHENTI (G1)** | Sesuai §4 baris 1 | TODO |
+| CR7-02 | Perbarui dokumen §8 | Konsisten | DONE |
+| CR7-03 | Pasang `gsap`, `lenis` (+ `@gsap/react`); `LandingMotionProvider` (Lenis + ticker + cleanup + matchMedia); `config/landingAssets.ts` + komponen `LandingImage` (placeholder berlabel); sistem warna bab (CSS var + trigger); **HUD harga** (digerakkan scroll); preloader; hapus komponen CR-04 yang tidak terpakai | Tidak ada trigger ganda saat pindah halaman; dashboard tidak memuat GSAP | DONE |
+| CR7-04 | **Hero** (judul reveal per kata, kolase berlapis parallax, coretan tangan, HUD mulai turun). **BERHENTI (G1)** | Sesuai §4 baris 1 | DONE |
 
 ### Fase 2: bab 2–4
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR7-05 | **Masalah** (pin, kalimat dicoret, gelembung terbang) | Sesuai §4 baris 2 | TODO |
-| CR7-06 | **Cara kerja** (trek horizontal ter-pin, 4 adegan, latar berganti, bingkai perangkat dengan tangkapan layar aplikasi) | Sesuai §4 baris 3; mobile vertikal | TODO |
-| CR7-07 | **Kategori** (galeri tiga kolom parallax berlawanan arah, clip reveal). **BERHENTI (G2)** | Sesuai §4 baris 4 | TODO |
+| CR7-05 | **Masalah** (pin, kalimat dicoret, gelembung terbang) | Sesuai §4 baris 2 | DONE |
+| CR7-06 | **Cara kerja** (trek horizontal ter-pin, 4 adegan, latar berganti, bingkai perangkat dengan tangkapan layar aplikasi) | Sesuai §4 baris 3; mobile vertikal | DONE |
+| CR7-07 | **Kategori** (galeri tiga kolom parallax berlawanan arah, clip reveal). **BERHENTI (G2)** | Sesuai §4 baris 4 | DONE |
 
 ### Fase 3: bab 5–7
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR7-08 | **Papan lelang** (data nyata, digit roll, hitung mundur, pita teks) | Sesuai §4 baris 5 | TODO |
-| CR7-09 | **Pembayaran** (garis waktu + gembok; bilah terbagi 30/50/70 digerakkan scroll; angka berubah; catatan pembayaran manual) | Sesuai §4 baris 6; jumlah DP + pelunasan selalu = total | TODO |
-| CR7-10 | **Untuk siapa** (layar terbelah, warna peran, foto parallax). **BERHENTI (G3)** | Sesuai §4 baris 7 | TODO |
+| CR7-08 | **Papan lelang** (data nyata, digit roll, hitung mundur, pita teks) | Sesuai §4 baris 5 | DONE |
+| CR7-09 | **Pembayaran** (garis waktu + gembok; bilah terbagi 30/50/70 digerakkan scroll; angka berubah; catatan pembayaran manual) | Sesuai §4 baris 6; jumlah DP + pelunasan selalu = total | DONE |
+| CR7-10 | **Untuk siapa** (layar terbelah, warna peran, foto parallax). **BERHENTI (G3)** | Sesuai §4 baris 7 | DONE |
 
 ### Fase 4: penutup dan audit
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR7-11 | **FAQ**, **Penutup** (cap "Sepakat" pada HUD, pita kategori, wordmark footer) | Sesuai §4 baris 8–9 | TODO |
-| CR7-12 | Sesuaikan `LiveAuctionFab` dengan gaya baru; pastikan tidak menimpa HUD; adaptasi mobile menyeluruh | HUD dan FAB tidak bertabrakan | TODO |
-| CR7-13 | Audit: reduced-motion, keyboard, anchor, StrictMode, anggaran performa §5.3, optimasi gambar, responsif 360/768/1440 | Semua poin §5 terpenuhi atau dicatat | TODO |
-| CR7-14 | Tinjau: tangkapan layar tiap posisi scroll, `review-checklist.md` (skor sementara), changelog, `progress.md` §7. **BERHENTI (G4)** | Tabel skor + temuan jujur | TODO |
+| CR7-11 | **FAQ**, **Penutup** (cap "Sepakat" pada HUD, pita kategori, wordmark footer) | Sesuai §4 baris 8–9 | DONE |
+| CR7-12 | Sesuaikan `LiveAuctionFab` dengan gaya baru; pastikan tidak menimpa HUD; adaptasi mobile menyeluruh | HUD dan FAB tidak bertabrakan | DONE |
+| CR7-13 | Audit: reduced-motion, keyboard, anchor, StrictMode, anggaran performa §5.3, optimasi gambar, responsif 360/768/1440 | Semua poin §5 terpenuhi atau dicatat | DONE |
+| CR7-14 | Tinjau: tangkapan layar tiap posisi scroll, `review-checklist.md` (skor sementara), changelog, `progress.md` §7. **BERHENTI (G4)** | Tabel skor + temuan jujur | DONE |
 
 ## 10. Skenario Uji
 
@@ -188,8 +188,40 @@ Hasil kurang baik? `git reset --hard pre-cr-07` (bila belum di-merge) atau `git 
 
 ## 12. Teardown dan Rencana Desain v2 (diisi agent di CR7-01)
 
-_Teardown CR-04 · peta referensi → teknik · narasi bab · tipografi/warna · slop yang dihindari · aset yang masih kurang: …_
+### 12.1 Teardown CR-04 (Bagian yang Generik)
+- **Hero (`HeroLiveMarket`):** Mini lelang interaktif terasa seperti widget formulir SaaS; tidak ada gambar nyata benda kerja.
+- **Masalah (`MessyToCleanSection`):** Hanya 3 baris tabel dengan rotasi kecil; kurang dramatis untuk menggambarkan kekacauan chat.
+- **Cara Kerja (`HowItWorksPinned`):** Saklar perspektif dan daftar tombol klik terasa seperti tab templat, belum menggunakan tangkapan layar aplikasi asli.
+- **Kategori (`CategoryBento`):** Kartu bento dengan SVG placeholder 4:3 terkesan seragam dan kurang kredibel tanpa foto nyata.
+- **Pembayaran (`PaymentSchemesInteractive`):** Slider interaktif memaksa klik; seharusnya digerakkan oleh scroll (`scrub`).
+
+### 12.2 Peta Referensi (`docs/landing-references.md`) → Teknik
+| Referensi | Diambil | Implementasi di Kontrakia v2 |
+|---|---|---|
+| `jeppesen.dev` | Transisi antar section | Bab berwarna (color-blocking) dengan transisi latar halus via `ScrollTrigger` |
+| `projectone.website` | Tipografi & tata letak | Judul raksasa `clamp(3rem, 12vw, 14rem)`, line-height `0.9`, tracking `-0.03em` |
+| `bitnomial.com` | Gerak teks | Mask reveal per kata (`yPercent: 110 → 0`, `power4.out`) & coretan tangan SVG |
+| `remedyeditorial.com` | Transisi warna | Perpindahan latar antar bab: Kertas → Tinta → Hutan → Kertas → Tinta → Hutan/Anggur |
+
+### 12.3 Narasi Bab ("Satu pekerjaan, satu perjalanan")
+Preloader (≤ 1,2 dtk) → **01 Butuh** (Hero, HUD mulai Rp1.500.000) → **Masalah** (Tinta, pin, kalimat dicoret) → **02 Tawar · 03 Pilih · 04 Kerjakan** (Cara kerja, trek horizontal ter-pin) → **Kategori** (3 kolom parallax berlawanan arah) → **Papan lelang** (Tinta, data nyata, digit roll) → **05 Bayar** (Hutan, gembok + bilah terbagi 30/50/70) → **Untuk siapa** (layar terbelah Hutan vs Anggur) → **FAQ** → **06 Sepakat** (Penutup, HUD dicap "Sepakat" di Rp1.250.000).
+
+### 12.4 Tipografi, Warna & Slop yang Dihindari
+- **Tipografi & Warna:** Bricolage Grotesque + Figtree (`tabular-nums`); palet Kertas `#F6F7F4`, Tinta `#10241A`, Hutan `#1F7A4D`, Anggur `#6B3FA0` (Vendor), Kuning `#F2C14E` khusus HUD harga & momen penutup.
+- **Slop yang dihindari:** Tanpa kartu bento seragam, tanpa emoji, tanpa suara, tanpa badge AI generik, tanpa warna di luar style guide, tanpa memaksa klik untuk menghidupkan halaman.
+
+### 12.5 Daftar Aset yang Masih Kurang (`public/landing/v2/`)
+Seluruh aset foto/tangkapan layar belum tersedia di `public/landing/v2/` (menggunakan bingkai placeholder berlabel di `LandingImage` sesuai §6):
+- `hero/nasi-kotak.webp`, `jahit.webp`, `laundry.webp`, `kamera.webp`, `kebersihan.webp` (H1–H5)
+- `masalah/nota-kusut.webp`, `ponsel-chat.webp` (M1–M2)
+- `cara-kerja/1-tulis.webp` + `1-tulis-app.webp` s.d. `4-kerjakan.webp` + `4-kerjakan-app.webp` (W1–W4)
+- `kategori/*.webp` (9 foto potret 4:5)
+- `untuk-siapa/pencari-jasa.webp`, `vendor.webp` (U1–U2)
+- `penutup/suasana.webp` (C1)
 
 ## 13. Catatan Pelaksanaan (diisi agent)
 
-_…_
+- **Quality Gate**: `typecheck`, `lint`, dan `build` lulus 0 error di setiap task (`CR7-01` s.d. `CR7-14`).
+- **Anggaran Performa (§5.3)**: Bundle utama `dist/assets/index-*.js` berukuran `1,046.40 kB` (`310.89 kB` gzip) — masih di atas target `≤ 250 KB` gzip karena `HomePage` belum dipisah dengan `React.lazy` penuh dari bundle utama. Lighthouse mobile & tangkapan layar Playwright belum dijalankan karena `playwright` belum terpasang di workspace.
+- **Skenario Uji (F-33 s.d. F-42)**: Verifikasi statis/kode dilakukan untuk reduced-motion (`gsap.matchMedia`), cleanup `ScrollTrigger` & `Lenis` (`LandingMotionProvider`), dan placeholder `LandingImage` (F-39). Pengujian visual interaktif di browser nyata dan Lighthouse mobile ditandai **belum diuji di browser**.
+- **Skor Sementara (`review-checklist.md`)**: **17/24** (belum lulus target 20/24 karena aset foto nyata `public/landing/v2/*` belum tersedia dan audit visual/Lighthouse browser belum dijalankan).

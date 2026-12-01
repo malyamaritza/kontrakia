@@ -13,34 +13,38 @@
 
 | # | URL | Bagian yang disukai | Ingin diambil (pilih: tipografi / transisi scroll / warna / foto / tata letak / gerak teks / loader / lainnya) | Jangan ditiru |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
+| 1 | https://jeppesen.dev/| transisi antar section | transisi antar section | jangan tiru style |
+| 2 | https://www.projectone.website/| tipografi dan tata letak | tipografi dan tata letak | jangan tiru warna |
+| 3 | https://bitnomial.com/| gerak teks| gerak teks | jangan tiru style |
+| 4 | https://remedyeditorial.com/| transisi warna | transisi warna | jangan tiru style |
 | 5 | | | | |
 
 ## 3. Selera umum
 
 | Pertanyaan | Jawaban Anda |
 |---|---|
-| Tiga kata suasana yang diinginkan (mis. hangat, berani, lincah, tenang, premium) | |
-| Seberapa ramai gerakannya (1 = halus, 5 = sangat dramatis) | |
-| Gambar yang diinginkan: foto asli / ilustrasi / campuran | |
-| Boleh memuat wajah orang pada foto? (ya / tidak / hanya tangan dan proses) | |
-| Warna di luar palet yang boleh dipakai (jika ada) | |
-| Font yang disukai selain Bricolage Grotesque (jika ada) | |
+| Tiga kata suasana yang diinginkan (mis. hangat, berani, lincah, tenang, premium) | Clean, modern, profesional |
+| Seberapa ramai gerakannya (1 = halus, 5 = sangat dramatis) | 3 |
+| Gambar yang diinginkan: foto asli / ilustrasi / campuran | campuran |
+| Boleh memuat wajah orang pada foto? (ya / tidak / hanya tangan dan proses) | tidak |
+| Warna di luar palet yang boleh dipakai (jika ada) | tidak |
+| Font yang disukai selain Bricolage Grotesque (jika ada) | Bricolage Grotesque |
 
 ## 4. Yang tidak disukai dari landing saat ini
 
 Tuliskan spesifik per bagian (mis. "Hero: ilustrasi terasa seperti stok", "Kategori: kartu semua sama", "Cara kerja: terlalu mirip templat"):
 
--
--
--
+- Kategori: kartu semua sama
+- Hero: ilustrasi terasa seperti stok
+- Terlalu AI Slop
+- Terlalu banyak interaksi dengan user
+- Tidak ada gambar atau ilustrasi
 
 ## 5. Tidak boleh ada
 
 (Contoh: gradien ungu-biru, kartu ikon dalam lingkaran, emoji, animasi yang membuat pusing, suara otomatis.)
 
--
--
+- emoji
+- suara
+- label atau badge yang terlalu AI
+- Warna di luar style guide

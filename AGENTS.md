@@ -61,6 +61,7 @@ Jika ada yang bertentangan atau ambigu: **jangan menebak diam-diam**. Pilih opsi
 - Waktu: tampilkan dalam zona waktu pengguna; timer lelang memakai **offset waktu server** (dari `meta.timestamp`), bukan jam perangkat semata.
 - Aksi mengikat (award, setujui kontrak) memakai `TypedConfirmDialog` (validasi ketik kalimat persetujuan).
 - Pekerjaan visual wajib mengikuti `.claude/skills/design-craft/SKILL.md`.
+- Landing mengikuti CR-07; pekerjaan visual wajib mengikuti `SKILL.md` dan berhenti di gerbang persetujuan.
 
 ### DILARANG
 - Payment gateway, escrow, rekening bersama, integrasi bank, transfer otomatis, tanda tangan elektronik.

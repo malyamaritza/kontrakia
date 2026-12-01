@@ -83,6 +83,16 @@ Tips: gunakan dua jendela (satu normal, satu incognito) agar bisa login sebagai 
 | F-30 | **Kritis** | Slider DP pada kartu B | Geser 10 → 90 pada total ganjil | DP + pelunasan selalu = total; nilai batas sesuai konstanta | OK (2026-11-27) | - |
 | F-31 | Tinggi | Layar 360px di beranda | Buka `/` pada lebar 360px | Tanpa scroll horizontal; cara kerja jadi swipe; bento jadi carousel | OK (2026-11-27) | - |
 | F-32 | Sedang | Lighthouse mobile | Audit `/` mobile | CLS < 0.1; performa dicatat (target ≥ 80) | OK (2026-11-27) | - |
+| F-33 | **Kritis** | Scroll halus dari atas ke bawah (desktop) | Scroll `/` | Setiap bab bergerak berbeda; HUD turun Rp1.500.000 → Rp1.250.000 dan dicap "Sepakat" | TODO | - |
+| F-34 | Tinggi | Navigasi keyboard & tautan anchor | Tab, Space, PageDown, End di `/` | Berfungsi; fokus tidak terjebak di bagian ter-pin | TODO | - |
+| F-35 | Tinggi | Reduced-motion aktif | Aktifkan `prefers-reduced-motion` | Tata letak statis lengkap; tanpa Lenis, tanpa pin | TODO | - |
+| F-36 | Tinggi | Layar 390px dan 360px | Buka `/` di 390px/360px | Tanpa scroll horizontal; trek horizontal jadi vertikal; HUD ringkas | TODO | - |
+| F-37 | **Kritis** | Pindah ke `/jobs` lalu kembali ke `/` | Navigasi bolak-balik | Tidak ada trigger ganda; `ScrollTrigger.getAll()` stabil | TODO | - |
+| F-38 | Sedang | Ganti aset di `public/landing/v2/` | Ganti file dengan nama sama | Gambar baru tampil tanpa ubah kode; tanpa CLS | TODO | - |
+| F-39 | Sedang | Tanpa file aset (placeholder) | Buka `/` tanpa file `v2/` | Bingkai berlabel tampil; animasi tetap jalan | TODO | - |
+| F-40 | Sedang | Lighthouse mobile pada `/` | Audit `/` | CLS < 0,1; performa dicatat (target ≥ 70); JS ≤ 250 KB gzip | TODO | - |
+| F-41 | **Kritis** | Dashboard (`/requester/*`, `/vendor/*`) | Cek tab Network | Tidak memuat GSAP/Lenis | TODO | - |
+| F-42 | Tinggi | `LiveAuctionFab` dan HUD | Scroll `/` desktop & mobile | Tidak saling menimpa | TODO | - |
 
 ## 4. Skenario Tambahan Khusus Frontend
 

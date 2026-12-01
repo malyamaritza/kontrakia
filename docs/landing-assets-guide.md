@@ -1,4 +1,5 @@
 # Panduan Aset Landing Page (Gambar, Ilustrasi, Ikon)
+> **Catatan (CR-07):** untuk landing versi baru pakai `docs/landing-v2-assets.md`. Panduan ini kini hanya untuk ikon kategori.
 
 Untuk pemilik proyek (manusia) dan agent. Dipakai oleh CR-04.
 

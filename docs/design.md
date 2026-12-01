@@ -343,6 +343,11 @@ Bahasa Indonesia sehari-hari yang sopan, kalimat pendek, kata kerja aktif, **sen
 
 - **Khusus beranda (`/`):** Setiap bagian memiliki koreografi gerak bermakna yang berbeda-beda (`IntersectionObserver` sekali + `useScrollProgress` rAF pasif), menghormati `prefers-reduced-motion` (menampilkan keadaan akhir tanpa gerak), dan menyediakan tombol **"Jeda animasi"** di Hero (WCAG 2.2.2).
 - **Area dashboard:** Tetap tenang sesuai aturan standar.
+
+## 15. Beranda: Scroll Storytelling (CR-07)
+
+- **Konsep:** Satu pekerjaan contoh (50 nasi kotak) dari dibutuhkan hingga disepakati, diikat oleh **HUD Label Harga** di kiri-bawah yang turun dari Rp1.500.000 ke Rp1.250.000 mengikuti scroll, lalu dicap **"Sepakat"** di penutup.
+- **Teknis:** GSAP + `ScrollTrigger` + Lenis khusus route `/` (`React.lazy`), dibersihkan saat unmount (`ctx.revert()`, `lenis.destroy()`), dipisahkan lewat `gsap.matchMedia()` (desktop pin/horizontal, mobile vertikal, reduced-motion statis).
 6. Pekerjaan apa saja yang cocok? — Katering, jahit, laundry, desain, percetakan, kebersihan, dokumentasi, dan sejenisnya; bukan proyek konstruksi besar.
 
 ## 10. Aksesibilitas & Checklist QA Visual
