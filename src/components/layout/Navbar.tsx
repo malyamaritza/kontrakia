@@ -55,7 +55,7 @@ export function Navbar() {
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }
-      window.history.replaceState(null, '', href)
+      navigate(href, { replace: true })
     }
   }
 
