@@ -3,7 +3,6 @@ import { LandingSection } from '@/components/shared/LandingSection'
 import { APP_NAME } from '@/config/constants'
 import { LandingMotionProvider } from '@/features/landing/LandingMotionProvider'
 import { Preloader } from '@/features/landing/Preloader'
-import { PriceHud } from '@/features/landing/PriceHud'
 import { HeroStory } from '@/features/landing/HeroStory'
 import { ProblemStory } from '@/features/landing/ProblemStory'
 import { HowItWorksHorizontal } from '@/features/landing/HowItWorksHorizontal'
@@ -81,7 +80,6 @@ export function HomePage() {
       {/* 9. Penutup */}
       <ClosingStory />
 
-      <PriceHud />
       <LiveAuctionFab />
     </div>
     </LandingMotionProvider>
