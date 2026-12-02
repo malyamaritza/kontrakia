@@ -1,6 +1,6 @@
 ---
 name: design-craft
-description: Gunakan SETIAP KALI membuat atau merevisi tampilan di frontend Kontrakia — landing page, dashboard, komponen UI, ilustrasi, gambar, ikon, animasi, tipografi, warna, copywriting UI. Memaksa proses referensi → rencana → tinjau slop → bangun per fase → gerbang persetujuan manusia agar hasil punya sudut pandang khusus dan tidak terlihat seperti hasil generik buatan AI. Wajib dibaca untuk tugas CR-03, CR-04, CR-05, CR-06, CR-07 dan permintaan apa pun yang menyangkut visual, layout, gerak, gambar, atau teks antarmuka. Untuk landing bergaya showcase/scroll storytelling baca juga references/scroll-storytelling-playbook.md.
+description: Gunakan SETIAP KALI membuat atau merevisi tampilan di frontend Kontrakia — landing page, dashboard, komponen UI, ilustrasi, gambar, ikon, animasi, tipografi, warna, copywriting UI. Memaksa proses referensi → rencana → tinjau slop → bangun per fase → gerbang persetujuan manusia agar hasil punya sudut pandang khusus dan tidak terlihat seperti hasil generik buatan AI. Wajib dibaca untuk tugas CR-03, CR-04, CR-05, CR-06, CR-07, CR-08 dan permintaan apa pun yang menyangkut visual, layout, gerak, gambar, atau teks antarmuka. Untuk landing bergaya showcase/scroll storytelling baca juga references/scroll-storytelling-playbook.md; untuk dashboard/ruang kerja (Pencari Jasa & Vendor) baca references/dashboard-playbook.md.
 ---
 
 # design-craft v2 — Desain yang Punya Sudut Pandang
@@ -24,7 +24,7 @@ Landing hasil CR-04 dinilai pemilik proyek generik. Penyebabnya, dan pencegahnya
 
 ## 1. Proses Wajib (jangan lompat)
 
-1. **Baca konteks:** `docs/design.md`, file CR aktif, `docs/landing-references.md` + `docs/landing-references/` (gambar), `docs/landing-v2-assets.md`. Jika referensi kosong untuk pekerjaan visual besar: **berhenti dan minta pemilik mengisinya**. Jangan menebak selera.
+1. **Baca konteks:** `docs/design.md`, file CR aktif. Landing: `docs/landing-references.md` + `docs/landing-references/`, `docs/landing-v2-assets.md`, playbook scroll storytelling. Dashboard: `docs/dashboard-references.md` + `docs/dashboard-references/`, `references/dashboard-playbook.md`. Jika referensi kosong untuk pekerjaan visual besar (landing atau dashboard): **berhenti dan minta pemilik mengisinya**. Jangan menebak selera.
 2. **Teardown (bila merevisi):** tangkap hasil saat ini, tandai bagian generik beserta alasannya.
 3. **Rencana Desain** (tertulis di file CR *sebelum* kode): ide khas per bagian, satu momen berani per layar, peta referensi → teknik, palet & tipografi, koreografi gerak, daftar slop yang dihindari, aset yang masih kurang. **Berhenti di gerbang G0** untuk persetujuan.
 4. **Bangun per fase** (bukan seluruh halaman sekaligus). Setelah tiap bagian lakukan kritik cepat §8.
@@ -39,7 +39,7 @@ Landing hasil CR-04 dinilai pemilik proyek generik. Penyebabnya, dan pencegahnya
 | Palet | Kertas `#F6F7F4`, Tinta `#10241A`, Hutan `#1F7A4D`, Label `#F2C14E` (hanya harga terendah/lelang dan satu momen penutup), Anggur `#6B3FA0` (aksen ruang Vendor) |
 | Font | Bricolage Grotesque (judul/angka), Figtree (isi). Jangan menambah font |
 | Nada teks | Bahasa Indonesia sehari-hari, pendek, kata kerja aktif, sentence case |
-| Dashboard | Tenang dan jelas; gerak hanya sebagai umpan balik aksi |
+| Dashboard | Tenang dan jelas; gerak hanya sebagai umpan balik aksi. Lima saluran penyandi (peran, bagian, status, urgensi, kepentingan) tidak boleh tercampur (lihat dashboard-playbook) |
 | Landing | Boleh dramatis dan beranimasi **mengikuti scroll**, asalkan setiap gerak punya alasan |
 | Nama produk | Selalu dari `APP_NAME` di `config/constants.ts` |
 
@@ -61,7 +61,7 @@ Landing hasil CR-04 dinilai pemilik proyek generik. Penyebabnya, dan pencegahnya
 | "John Doe", Acme, lorem ipsum | Nama, harga, kota Indonesia yang wajar |
 | Ilustrasi blob, orang bersalaman stok | **Foto nyata** + coretan tangan |
 | Gambar ditambal gradien/foto karangan saat aset belum ada | Placeholder berlabel |
-| 4 kartu statistik dashboard identik + sparkline | Daftar "Perlu tindakan Anda" (CR-05) |
+| 4 kartu statistik dashboard identik + sparkline | Daftar "Perlu tindakan Anda", jalur pekerjaan, tangga harga (CR-05, CR-08) |
 | Copy "Solusi terbaik", "platform terpercaya #1" | Kalimat konkret dengan benda/angka nyata |
 
 ## 4. Aturan Kerajinan
