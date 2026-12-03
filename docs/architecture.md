@@ -73,8 +73,10 @@ frontend/
    │  │                       #   Badge, Modal, Tabs, Table, Pagination, Spinner, Skeleton, Accordion
    │  ├─ shared/              # MoneyText, DateText, StatusBadge, Countdown, EmptyState, ErrorState,
    │  │                       #   ForbiddenState, NotFoundState, ConfirmDialog, ReasonDialog,
-   │  │                       #   FileUpload, FileLink, PriceTag, PageHeader
-   │  └─ layout/              # PublicLayout, DashboardLayout, Navbar, Sidebar, Footer
+   │  │                       #   FileUpload, FileLink, PriceTag, PageHeader, ModuleTile,
+   │  │                       #   UrgencyChip, ImportanceMark, SectionHeader, Legend,
+   │  │                       #   RichRow, SummaryPanel, StickyActionBar, ModuleEmptyIllustration
+   │  └─ layout/              # PublicLayout, DashboardLayout, Navbar, Sidebar, BottomTabBar, Footer
    ├─ config/
    │  ├─ env.ts               # baca import.meta.env, tervalidasi
    │  ├─ constants.ts         # APP_NAME, MAX_FILE_MB, ALLOWED_FILE_TYPES, POLL_INTERVAL_MS, label enum

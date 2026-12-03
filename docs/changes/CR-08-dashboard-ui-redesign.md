@@ -243,7 +243,7 @@ Protokol tinjau: bila Playwright tersedia, tangkap setiap halaman × peran × (1
 ### Fase 1: fondasi dan kerangka
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR8-02 | Perbarui dokumen §9 | Konsisten | TODO |
+| CR8-02 | Perbarui dokumen §9 | Konsisten | DONE |
 | CR8-03 | Token: ubin modul, kapsul urgensi, netral, spasi; perbarui `/__styleguide`; pastikan **landing tidak berubah** | Token terpakai, landing identik | TODO |
 | CR8-04 | Komponen penyandi: `ModuleTile`, `StatusBadge` (pil lembut), `UrgencyChip` (berbobot), `ImportanceMark`, `SectionHeader`, `Legend` | Sesuai §3, tanpa mengubah logika | TODO |
 | CR8-05 | Kerangka: `Sidebar` (grup, ubin, badge), `Topbar` (breadcrumb, chip peran), `PageHeader`, `BottomTabBar` + laci mobile, chip ruang di navbar publik. **BERHENTI (G1)** | Sesuai §5 | TODO |

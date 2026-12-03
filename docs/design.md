@@ -176,6 +176,17 @@ html { background: var(--color-paper); color: var(--color-ink); font-family: var
 | **Skeleton** | Blok `neutral-bg` berdenyut halus (dimatikan saat reduced-motion). |
 | **Countdown** | Pill dengan ikon jam + "2 hari 3 jam" / "00:12:45" (di bawah 1 jam tampilkan detik). Warna: ≥1 jam `brand`, <1 jam `warning`, <10 menit `danger`, selesai "Lelang ditutup" `neutral`. |
 | **ContractStepper** | Garis horizontal (vertikal di mobile) berisi tahap: Persetujuan → Dikerjakan → Diterima → Pembayaran → Selesai; tahap saat ini diberi penanda `brand-600`, tahap lewat tercentang. Ini urutan sungguhan sehingga boleh bernomor. |
+| **ModuleTile** | Ubin ikon berwarna lembut per modul (Pasir, Teluk, Karat, Kabut) untuk menu, header halaman, judul seksi, dan baris daftar (CR-08). |
+| **UrgencyChip** | Kapsul berbobot (`calm` teks biasa → `soon` garis tipis → `today` isi oranye → `critical` isi merah) + waktu nyata. |
+| **ImportanceMark** | Ikon jenis kepentingan (`money`, `commitment`, `progress`, `info`) + penanda aksen halus (tanpa outline tebal). |
+| **SectionHeader** | Ubin modul + judul seksi + penjelasan satu kalimat + tautan "Lihat semua". |
+| **Legend** | Popover "Arti warna dan ikon" memuat kamus 5 saluran visual CR-08. |
+| **PipelineRail** | Jalur tahap pekerjaan Pencari Jasa (Draft → Lelang → Evaluasi → Kontrak → Selesai) berhitungan dan dapat diklik. |
+| **PriceGapBar** | Batang selisih tawaran Vendor terhadap harga terendah saat ini. |
+| **RichRow** | Baris daftar kaya (64–72px) berisi ubin modul, judul, meta satu baris, pil status, kapsul urgensi, dan aksi utama (kartu 2 baris di mobile). |
+| **SummaryPanel** | Kolom kanan lengket di halaman detail berisi nilai, pihak, tenggat, dan aksi utama. |
+| **StickyActionBar** | Bilah aksi lengket di bagian bawah layar mobile agar aksi utama tetap terjangkau. |
+| **BottomTabBar** | Bar tab bawah mobile (4 tujuan utama + "Lainnya" dengan badge). |
 
 ## 6. PriceTag — elemen khas
 
@@ -331,13 +342,19 @@ Bahasa Indonesia sehari-hari yang sopan, kalimat pendek, kata kerja aktif, **sen
 - **Dilarang:** meregangkan, memutar, menambah bayangan/gradien/outline, mengganti font wordmark (wajib Bricolage Grotesque bobot 700, sentence case), atau menaruh di latar yang kontrasnya rendah.
 - **Selaras dengan sistem desain:** simbol K dengan langkah menurun melambangkan mekanisme *reverse auction* (penawaran harga turun) sekaligus kesepakatan kerja yang tegas.
 
-## 13. Peran, Urgensi & Notifikasi (CR-05)
+## 13. Peran, Urgensi & Notifikasi (CR-05, diperbarui CR-08)
 
-- **Identitas Peran:** `DashboardLayout` memasang `data-role="requester|vendor"`. Ruang Pencari Jasa menggunakan aksen Hutan (`#1F7A4D`); ruang Vendor menggunakan aksen Anggur (`#6B3FA0`, teks `#4B2A78`). Selalu disertai chip peran (ikon + teks) di topbar dan judul ruang di sidebar.
+- **Identitas Peran:** `DashboardLayout` memasang `data-role="requester|vendor"`. Ruang Pencari Jasa menggunakan aksen Hutan (`#1F7A4D`); ruang Vendor menggunakan aksen Anggur (`#6B3FA0`, teks `#4B2A78`). Hanya dipakai pada kerangka (sidebar, chip peran, tombol utama, penanda judul halaman) dan tidak boleh dipakai pada badge status.
 - **Urgensi × Kepentingan:**
-  - *Urgensi* (seberapa cepat): `critical` ("Segera", merah + alarm), `today` ("Hari ini", kuning + jam), `soon` ("Beberapa hari", biru + kalender), `calm` ("Santai", netral).
-  - *Kepentingan* (dampak): `money` ("Menyangkut uang", koin), `commitment` ("Mengikat kerja sama", segel), `progress` ("Kemajuan pekerjaan", roda gigi), `info` ("Informasi", info). Item `money` & `commitment` mendapat kartu bertepi tebal 2px.
-- **Badge Notifikasi:** `CountBadge` merah (`danger`) pada item sidebar, ikon lonceng, tombol menu mobile, dan judul tab `(N) Kontrakia`. Berdenyut sekali saat jumlah naik (tanpa animasi pada `reduced-motion`).
+  - *Urgensi* (seberapa cepat): `critical` ("Segera", kapsul isi merah + alarm + titik), `today` ("Hari ini", kapsul isi oranye `#EE7B30` + jam), `soon` ("Beberapa hari", kapsul garis tipis + kalender), `calm` ("Santai", teks `ink-soft`).
+  - *Kepentingan* (dampak): `money` ("Menyangkut uang", koin), `commitment` ("Mengikat kerja sama", segel), `progress` ("Kemajuan pekerjaan", roda gigi), `info` ("Informasi", info). Item penting ditonjolkan lewat bobot judul + penanda halus (menghindari outline tebal sesuai preferensi pemilik).
+- **Badge Notifikasi:** `CountBadge` merah (`danger`) pada item sidebar, ikon lonceng, tab bawah mobile, dan judul tab `(N) Kontrakia`. Berdenyut sekali saat jumlah naik (tanpa animasi pada `reduced-motion`).
+
+## 16. Ruang Kerja (Dashboard) v2 (CR-08)
+
+- **Lima Saluran Penyandi (tidak boleh tercampur):** Peran (Hutan/Anggur di kerangka), Modul (ubin Pasir `#F1E6CC`/`#6B4E12`, Teluk `#D5E8E6`/`#0F5C57`, Karat `#F3DACB`/`#8A3B12`, Kabut `#E7EAE6`/`#4F5F56`), Status (pil lembut), Urgensi (kapsul berbobot), dan Kepentingan (ikon jenis + bobot judul).
+- **Bahasa Visual:** Tegas, rapi, ringan (kepadatan 2/5, lembar putih bergaris tipis `1px border-line` di atas `paper`, radius 20px, angka `tabular-nums`, tanpa HURUF KAPITAL SEMUA, tanpa outline tebal, tanpa overflow keluar garis, tanpa chart hiasan atau 4 kartu statistik identik).
+- **Pola Khusus:** Dashboard Pencari Jasa menonjolkan `NeedsActionList` (memilih vendor & tindakan mendesak) + `PipelineRail` + kontrak berjalan; dashboard Vendor menonjolkan `NeedsActionList` + `PriceGapBar` (lelang yang diikuti) + kontrak aktif. Daftar memakai `RichRow`; detail memakai grid 8+4 dengan `NextStepBanner` + `SummaryPanel` lengket + `StickyActionBar` mobile.
 
 ## 14. Beranda Interaktif (CR-04)
 
