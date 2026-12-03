@@ -1,157 +1,190 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { useMyBids } from '@/features/bids/hooks'
-import { PageHeader } from '@/components/shared/PageHeader'
-import { Table } from '@/components/ui/Table'
-import { MoneyText } from '@/components/shared/MoneyText'
-import { DateText } from '@/components/shared/DateText'
-import { Button } from '@/components/ui/Button'
-import { Pagination } from '@/components/ui/Pagination'
-import { Spinner } from '@/components/ui/Spinner'
-import { EmptyState, ErrorState } from '@/components/shared/StateComponents'
-import { Badge } from '@/components/ui/Badge'
-import { ExternalLink, CheckCircle2, AlertTriangle, Search } from 'lucide-react'
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useMyBids } from '@/features/bids/hooks';
+import { PageHeader } from '@/components/shared/PageHeader';
+import { RichRow } from '@/components/shared/RichRow';
+import { StatusBadge } from '@/components/shared/StatusBadge';
+import { MoneyText } from '@/components/shared/MoneyText';
+import { DateText } from '@/components/shared/DateText';
+import { Tabs } from '@/components/ui/Tabs';
+import { Button } from '@/components/ui/Button';
+import { Pagination } from '@/components/ui/Pagination';
+import { Skeleton } from '@/components/ui/Skeleton';
+import { Badge } from '@/components/ui/Badge';
+import { EmptyState, ErrorState } from '@/components/shared/StateComponents';
+import { Search } from 'lucide-react';
+
+const BID_TABS = [
+  { id: 'all', label: 'Semua penawaran' },
+  { id: 'leading', label: 'Memimpin' },
+  { id: 'outbid', label: 'Terlampaui / digantikan' },
+];
 
 export function VendorBidsPage() {
-  const [page, setPage] = useState(1)
-  const { data, isLoading, isError, refetch } = useMyBids({ page, per_page: 10 })
+  const [activeTab, setActiveTab] = useState('all');
+  const [page, setPage] = useState(1);
+  const { data, isLoading, isError, refetch } = useMyBids({ page, per_page: 10 });
 
-  const bids = data?.data || []
-  const meta = data?.meta
+  const allBids = data?.data || [];
+  const meta = data?.meta;
+
+  const isBidLeading = (b: (typeof allBids)[number]) =>
+    b.job?.current_lowest_amount !== null &&
+    b.job?.current_lowest_amount !== undefined &&
+    b.amount === b.job.current_lowest_amount &&
+    b.status === 'valid';
+
+  const leadingBids = allBids.filter(isBidLeading);
+  const outbidBids = allBids.filter((b) => !isBidLeading(b));
+
+  const visibleBids =
+    activeTab === 'leading'
+      ? leadingBids
+      : activeTab === 'outbid'
+        ? outbidBids
+        : allBids;
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Penawaran Saya"
-        description="Pantau seluruh riwayat penawaran harga yang pernah Anda ajukan beserta status posisi lelang saat ini."
+        module="bids"
+        title="Penawaran saya"
+        description="Pantau harga penawaran Anda dibandingkan penawaran terendah saat ini."
         action={
           <Link to="/jobs">
-            <Button variant="primary" size="md" className="flex items-center gap-2">
+            <Button
+              variant="primary"
+              size="md"
+              className="flex items-center gap-2 bg-accent border-transparent text-white hover:opacity-90"
+            >
               <Search className="w-4 h-4" />
-              <span>Jelajah Pekerjaan Lain</span>
+              <span>Cari pekerjaan</span>
             </Button>
           </Link>
         }
       />
 
+      <Tabs
+        activeId={activeTab}
+        onChange={setActiveTab}
+        items={BID_TABS.map((t) => ({
+          id: t.id,
+          label: t.label,
+          count:
+            t.id === 'all'
+              ? meta?.total ?? allBids.length
+              : t.id === 'leading'
+                ? leadingBids.length
+                : outbidBids.length,
+        }))}
+      />
+
       {isLoading ? (
-        <div className="flex justify-center py-16">
-          <Spinner size="lg" />
+        <div className="space-y-3" aria-busy="true" aria-label="Memuat penawaran">
+          {[1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-20 w-full rounded-card" />
+          ))}
         </div>
       ) : isError ? (
         <ErrorState
-          title="Gagal Memuat Penawaran"
+          title="Gagal memuat penawaran"
           description="Terjadi kendala saat mengambil riwayat penawaran Anda."
-          action={{ label: 'Coba Lagi', onClick: () => refetch() }}
+          action={{ label: 'Coba lagi', onClick: () => void refetch() }}
         />
-      ) : bids.length === 0 ? (
+      ) : visibleBids.length === 0 ? (
         <EmptyState
-          title="Belum Ada Penawaran Diajukan"
-          description="Anda belum mengajukan penawaran harga pada lelang pekerjaan mana pun. Buka katalog untuk mulai menawar."
+          title="Belum ada penawaran pada kategori ini"
+          description="Jelajahi katalog pekerjaan untuk mengajukan penawaran harga terbaik Anda."
           action={{
-            label: 'Buka Katalog Pekerjaan',
-            onClick: () => (window.location.href = '/jobs'),
+            label: 'Cari pekerjaan',
+            onClick: () => {
+              window.location.href = '/jobs';
+            },
           }}
         />
       ) : (
-        <div className="space-y-4">
-          <Table
-            data={bids}
-            keyExtractor={(b) => b.id}
-            columns={[
-              {
-                key: 'job',
-                header: 'Pekerjaan',
-                render: (b) => (
-                  <div className="space-y-1">
-                    <Link
-                      to={`/jobs/${b.job_id}`}
-                      className="font-semibold text-ink hover:text-brand-600 transition-colors"
-                    >
-                      {b.job?.title || `Pekerjaan #${b.job_id}`}
-                    </Link>
-                    {b.message && (
-                      <p className="text-xs text-ink-soft italic">"{b.message}"</p>
-                    )}
-                  </div>
-                ),
-              },
-              {
-                key: 'amount',
-                header: 'Nominal Anda',
-                render: (b) => (
-                  <span className="font-mono font-bold text-ink">
-                    <MoneyText amount={b.amount} />
-                  </span>
-                ),
-              },
-              {
-                key: 'current_lowest',
-                header: 'Harga Terendah Saat Ini',
-                render: (b) => (
-                  <span className="font-mono text-sm text-ink-soft">
-                    <MoneyText amount={b.job?.current_lowest_amount} fallback="-" />
-                  </span>
-                ),
-              },
-              {
-                key: 'position',
-                header: 'Posisi Lelang',
-                render: (b) => {
-                  const isLowest =
-                    b.job?.current_lowest_amount !== null &&
-                    b.job?.current_lowest_amount !== undefined &&
-                    b.amount === b.job.current_lowest_amount &&
-                    b.status === 'valid'
+        <div className="space-y-3">
+          {visibleBids.map((bid) => {
+            const leading = isBidLeading(bid);
+            const lowest = bid.job?.current_lowest_amount;
+            const gap =
+              lowest !== null && lowest !== undefined
+                ? Math.max(0, bid.amount - lowest)
+                : null;
 
-                  if (isLowest) {
-                    return (
-                      <Badge tone="success" className="gap-1 font-semibold">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Memimpin</span>
-                      </Badge>
-                    )
-                  }
-                  if (b.status === 'superseded') {
-                    return <Badge tone="neutral">Digantikan</Badge>
-                  }
-                  return (
-                    <Badge tone="warning" className="gap-1 font-semibold">
-                      <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      <span>Terlampaui</span>
+            return (
+              <RichRow
+                key={bid.id}
+                module="bids"
+                title={bid.job?.title || `Pekerjaan #${bid.job_id}`}
+                href={`/jobs/${bid.job_id}`}
+                meta={
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span>
+                      Nominal Anda{' '}
+                      <strong className="font-display tabular-nums text-ink">
+                        <MoneyText amount={bid.amount} />
+                      </strong>
+                    </span>
+                    <span>
+                      · Terendah{' '}
+                      <strong className="font-display tabular-nums text-ink">
+                        <MoneyText amount={lowest} fallback="-" />
+                      </strong>
+                    </span>
+                    {!leading && gap !== null && gap > 0 && (
+                      <span className="text-warning-fg font-medium">
+                        · Selisih <MoneyText amount={gap} />
+                      </span>
+                    )}
+                    <span>
+                      · Diajukan <DateText value={bid.submitted_at} type="datetime" />
+                    </span>
+                  </div>
+                }
+                status={
+                  leading ? (
+                    <Badge tone="success" withDot>
+                      Memimpin
+                    </Badge>
+                  ) : bid.status === 'superseded' ? (
+                    <StatusBadge status={bid.status} domain="bid" />
+                  ) : (
+                    <Badge tone="warning" withDot>
+                      Terlampaui
                     </Badge>
                   )
-                },
-              },
-              {
-                key: 'submitted_at',
-                header: 'Waktu Pengajuan',
-                render: (b) => <DateText value={b.submitted_at} type="datetime" />,
-              },
-              {
-                key: 'action',
-                header: 'Aksi',
-                render: (b) => (
-                  <Link to={`/jobs/${b.job_id}`}>
-                    <Button variant="secondary" size="sm">
-                      <ExternalLink className="w-3.5 h-3.5 mr-1" />
-                      <span>Lihat</span>
+                }
+                action={
+                  <Link to={`/jobs/${bid.job_id}`}>
+                    <Button
+                      variant={leading ? 'secondary' : 'primary'}
+                      size="sm"
+                      className={
+                        !leading
+                          ? 'bg-accent border-transparent text-white hover:opacity-90'
+                          : ''
+                      }
+                    >
+                      {leading ? 'Pantau' : 'Tawar ulang'}
                     </Button>
                   </Link>
-                ),
-              },
-            ]}
-          />
+                }
+              />
+            );
+          })}
 
           {meta && (
-            <Pagination
-              currentPage={meta.current_page || 1}
-              lastPage={meta.last_page || 1}
-              onPageChange={setPage}
-            />
+            <div className="pt-2">
+              <Pagination
+                currentPage={meta.current_page || 1}
+                lastPage={meta.last_page || 1}
+                onPageChange={setPage}
+              />
+            </div>
           )}
         </div>
       )}
     </div>
-  )
+  );
 }

@@ -257,7 +257,7 @@ Protokol tinjau: bila Playwright tersedia, tangkap setiap halaman × peran × (1
 ### Fase 3: daftar, detail, dialog
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR8-08 | `RichRow` + semua halaman daftar (Pekerjaan saya, Penawaran saya, Kontrak, Pembayaran, Riwayat), tab berhitungan, kartu di mobile | Sesuai §6.4 | TODO |
+| CR8-08 | `RichRow` + semua halaman daftar (Pekerjaan saya, Penawaran saya, Kontrak, Pembayaran, Riwayat), tab berhitungan, kartu di mobile | Sesuai §6.4 | DONE |
 | CR8-09 | Detail: pekerjaan pemilik (evaluasi bid), kontrak (`SummaryPanel`, `NextStepBanner`, stepper, `PaymentPanel`, timeline), panel bid vendor + papan penawar, `StickyActionBar` mobile | Sesuai §6.3 | TODO |
 | CR8-10 | Tampilan dialog (Award, TypedConfirm, Reason, RecordPayment): tata letak, hierarki, ringkasan. **Perilaku tidak berubah.** **BERHENTI (G3)** | Perilaku identik | TODO |
 

@@ -1,232 +1,237 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { useContracts } from '@/features/contracts/hooks'
-import { PageHeader } from '@/components/shared/PageHeader'
-import { StatusBadge } from '@/components/shared/StatusBadge'
-import { UrgencyChip } from '@/components/shared/UrgencyChip'
-import { getUrgency } from '@/lib/priority'
-import { MoneyText } from '@/components/shared/MoneyText'
-import { Card } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { Spinner } from '@/components/ui/Spinner'
-import { EmptyState, ErrorState } from '@/components/shared/StateComponents'
-import { getSchemeLabel, getStageLabel } from '@/lib/payment'
-import type { Role } from '@/types/api'
-import { CreditCard, ArrowRight, ShieldCheck, Banknote, CheckCircle2 } from 'lucide-react'
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useContracts } from '@/features/contracts/hooks';
+import { PageHeader } from '@/components/shared/PageHeader';
+import { RichRow } from '@/components/shared/RichRow';
+import { StatusBadge } from '@/components/shared/StatusBadge';
+import { UrgencyChip } from '@/components/shared/UrgencyChip';
+import { ImportanceMark } from '@/components/shared/ImportanceMark';
+import { getUrgency } from '@/lib/priority';
+import { MoneyText } from '@/components/shared/MoneyText';
+import { Tabs } from '@/components/ui/Tabs';
+import { Button } from '@/components/ui/Button';
+import { Skeleton } from '@/components/ui/Skeleton';
+import { EmptyState, ErrorState } from '@/components/shared/StateComponents';
+import { getSchemeLabel, getStageLabel } from '@/lib/payment';
+import type { Role } from '@/types/api';
+import { ShieldCheck } from 'lucide-react';
 
 interface PaymentsSummaryPageProps {
-  role: Role
+  role: Role;
 }
 
+const PAYMENT_TABS = [
+  { id: 'all', label: 'Semua' },
+  { id: 'pending', label: 'Belum lunas' },
+  { id: 'settled', label: 'Lunas' },
+];
+
 export function PaymentsSummaryPage({ role }: PaymentsSummaryPageProps) {
-  const [now] = useState(() => Date.now())
-  const { data, isLoading, isError, refetch } = useContracts()
+  const [activeTab, setActiveTab] = useState('all');
+  const [now] = useState(() => Date.now());
+  const { data, isLoading, isError, refetch } = useContracts();
 
-  const counterpartLabel = role === 'requester' ? 'Vendor Pelaksana' : 'Pencari Jasa'
-  const detailBasePath = role === 'requester' ? '/requester/contracts' : '/vendor/contracts'
+  const counterpartLabel = role === 'requester' ? 'Vendor' : 'Pencari Jasa';
+  const detailBasePath = role === 'requester' ? '/requester/contracts' : '/vendor/contracts';
 
-  const contracts = data?.data || []
+  const contracts = data?.data || [];
 
-  // Calculate overall metrics
-  const totalContractValue = contracts.reduce((sum, c) => sum + c.total_price, 0)
+  const isContractSettled = (c: (typeof contracts)[number]) => {
+    const confirmed = c.payments_summary?.confirmed_total || 0;
+    const outstanding = c.payments_summary?.outstanding || 0;
+    return outstanding === 0 && confirmed > 0;
+  };
+
+  const pendingContracts = contracts.filter((c) => !isContractSettled(c));
+  const settledContracts = contracts.filter((c) => isContractSettled(c));
+
+  const visibleContracts =
+    activeTab === 'pending'
+      ? pendingContracts
+      : activeTab === 'settled'
+        ? settledContracts
+        : contracts;
+
+  const totalContractValue = contracts.reduce((sum, c) => sum + c.total_price, 0);
   const totalConfirmed = contracts.reduce(
     (sum, c) => sum + (c.payments_summary?.confirmed_total || 0),
-    0
-  )
+    0,
+  );
   const totalOutstanding = contracts.reduce(
     (sum, c) => sum + (c.payments_summary?.outstanding || 0),
-    0
-  )
+    0,
+  );
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title={role === 'requester' ? 'Ringkasan Pembayaran Jasa' : 'Penerimaan Pembayaran'}
+        module="payments"
+        title={role === 'requester' ? 'Pembayaran jasa' : 'Penerimaan pembayaran'}
         description={
           role === 'requester'
-            ? 'Pantau riwayat pencatatan transfer bank manual, sisa tagihan, dan bukti transfer ke vendor.'
-            : 'Pantau penerimaan pembayaran dari Pencari Jasa untuk seluruh kontrak yang Anda kerjakan.'
+            ? 'Pantau pencatatan transfer manual, sisa tagihan, dan konfirmasi vendor.'
+            : 'Pantau penerimaan pembayaran manual dari Pencari Jasa pada tiap kontrak.'
         }
       />
 
-      {/* Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card className="p-5 border-line bg-paper">
-          <div className="flex items-center justify-between text-ink-soft mb-1">
-            <span className="text-2xs font-bold uppercase tracking-wider">Total Nilai Kontrak</span>
-            <Banknote className="w-4 h-4 text-brand-600" />
-          </div>
-          <span className="font-mono font-bold text-xl text-ink">
+      <div className="rounded-card border border-line bg-surface grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-line">
+        <div className="p-5 space-y-1">
+          <p className="text-xs font-semibold text-ink-soft">Total nilai kontrak</p>
+          <p className="font-display text-2xl font-bold tabular-nums text-ink">
             <MoneyText amount={totalContractValue} />
-          </span>
-          <p className="text-2xs text-ink-soft mt-1">Dari {contracts.length} kontrak kerja sama</p>
-        </Card>
+          </p>
+          <p className="text-xs text-ink-soft">Dari {contracts.length} kontrak kerja sama</p>
+        </div>
 
-        <Card className="p-5 border-emerald-200 bg-emerald-50/30">
-          <div className="flex items-center justify-between text-emerald-800 mb-1">
-            <span className="text-2xs font-bold uppercase tracking-wider">Terkonfirmasi Lunas</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-          </div>
-          <span className="font-mono font-bold text-xl text-emerald-700">
+        <div className="p-5 space-y-1">
+          <p className="text-xs font-semibold text-ink-soft">Terkonfirmasi lunas</p>
+          <p className="font-display text-2xl font-bold tabular-nums text-success-fg">
             <MoneyText amount={totalConfirmed} />
-          </span>
-          <p className="text-2xs text-emerald-700 mt-1">Dana telah terverifikasi oleh vendor</p>
-        </Card>
+          </p>
+          <p className="text-xs text-ink-soft">Dana terverifikasi oleh vendor</p>
+        </div>
 
-        <Card className="p-5 border-amber-200 bg-amber-50/30">
-          <div className="flex items-center justify-between text-amber-800 mb-1">
-            <span className="text-2xs font-bold uppercase tracking-wider">Sisa Tagihan Berjalan</span>
-            <CreditCard className="w-4 h-4 text-amber-600" />
-          </div>
-          <span className="font-mono font-bold text-xl text-amber-700">
+        <div className="p-5 space-y-1">
+          <p className="text-xs font-semibold text-ink-soft">Sisa tagihan</p>
+          <p className="font-display text-2xl font-bold tabular-nums text-warning-fg">
             <MoneyText amount={totalOutstanding} />
-          </span>
-          <p className="text-2xs text-amber-700 mt-1">Belum jatuh tempo / menunggu pembayaran</p>
-        </Card>
+          </p>
+          <p className="text-xs text-ink-soft">Menunggu transfer atau konfirmasi</p>
+        </div>
       </div>
 
-      {/* Pengingat Manual */}
-      <div className="p-3.5 bg-paper-sunken border border-line rounded-card text-xs text-ink-soft flex items-start gap-2.5">
-        <ShieldCheck className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
+      <div className="rounded-card border border-line bg-surface px-4 py-3 text-xs text-ink-soft flex items-start gap-2.5">
+        <ShieldCheck className="w-4 h-4 text-accent-fg shrink-0 mt-0.5" />
         <span>
-          <strong>Catatan Pembayaran Mandiri:</strong> Seluruh transaksi dilakukan melalui transfer
-          langsung antar rekening di luar sistem. Untuk mencatat pembayaran atau mengonfirmasi
-          penerimaan dana, buka halaman detail masing-masing kontrak terkait.
+          <strong className="text-ink">Pembayaran manual di luar aplikasi:</strong> transfer
+          dilakukan langsung antar rekening, lalu catat bukti atau konfirmasi pada detail kontrak
+          terkait.
         </span>
       </div>
 
-      {/* Tabel / Kartu Daftar Pembayaran per Kontrak */}
+      <Tabs
+        activeId={activeTab}
+        onChange={setActiveTab}
+        items={PAYMENT_TABS.map((t) => ({
+          id: t.id,
+          label: t.label,
+          count: !isLoading
+            ? t.id === 'all'
+              ? contracts.length
+              : t.id === 'pending'
+                ? pendingContracts.length
+                : settledContracts.length
+            : undefined,
+        }))}
+      />
+
       {isLoading ? (
-        <div className="flex justify-center py-16">
-          <Spinner size="lg" />
+        <div className="space-y-3" aria-busy="true" aria-label="Memuat pembayaran">
+          {[1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-24 w-full rounded-card" />
+          ))}
         </div>
       ) : isError ? (
         <ErrorState
-          title="Gagal Memuat Ringkasan Pembayaran"
-          action={{ label: 'Coba Lagi', onClick: () => void refetch() }}
+          title="Gagal memuat ringkasan pembayaran"
+          action={{ label: 'Coba lagi', onClick: () => void refetch() }}
         />
-      ) : contracts.length === 0 ? (
+      ) : visibleContracts.length === 0 ? (
         <EmptyState
-          title="Belum Ada Pembayaran"
-          description="Belum ada kontrak kerja sama aktif yang memiliki jadwal pembayaran."
+          title="Belum ada jadwal pembayaran pada tahap ini"
+          description="Kontrak yang memiliki jadwal atau riwayat transfer manual akan tampil di sini."
         />
       ) : (
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 gap-4">
-            {contracts.map((contract) => {
-              const counterpart = role === 'requester' ? contract.vendor : contract.requester
-              const summary = contract.payments_summary
-              const confirmedTotal = summary?.confirmed_total || 0
-              const outstanding = summary?.outstanding || 0
-              const isSettled = outstanding === 0 && confirmedTotal > 0
+        <div className="space-y-3">
+          {visibleContracts.map((contract) => {
+            const counterpart = role === 'requester' ? contract.vendor : contract.requester;
+            const summary = contract.payments_summary;
+            const confirmedTotal = summary?.confirmed_total || 0;
+            const outstanding = summary?.outstanding || 0;
+            const isSettled = outstanding === 0 && confirmedTotal > 0;
 
-              let nextStageLabel = 'Semua Lunas'
-              if (!isSettled) {
-                if (summary?.next_payment_stage === 'dp') {
-                  nextStageLabel = `Menunggu Uang Muka (${getStageLabel('dp', contract)})`
-                } else if (summary?.next_payment_stage === 'final') {
-                  nextStageLabel = `Menunggu Pelunasan Akhir (${getStageLabel('final', contract)})`
-                } else if (summary?.next_payment_stage === 'full') {
-                  nextStageLabel = 'Menunggu Pelunasan Penuh'
-                } else {
-                  nextStageLabel = 'Menunggu Penyelesaian Pekerjaan'
-                }
+            let nextStageLabel = 'Semua lunas';
+            if (!isSettled) {
+              if (summary?.next_payment_stage === 'dp') {
+                nextStageLabel = `Menunggu ${getStageLabel('dp', contract)}`;
+              } else if (summary?.next_payment_stage === 'final') {
+                nextStageLabel = `Menunggu ${getStageLabel('final', contract)}`;
+              } else if (summary?.next_payment_stage === 'full') {
+                nextStageLabel = 'Menunggu pelunasan penuh';
+              } else {
+                nextStageLabel = 'Menunggu penyelesaian pekerjaan';
               }
+            }
 
-              return (
-                <Card
-                  key={contract.id}
-                  className="p-5 border-line bg-paper hover:border-line-strong transition-all"
-                >
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div className="space-y-2 flex-1">
-                      <div className="flex items-center gap-2.5 flex-wrap">
-                        <span className="font-mono text-xs font-bold text-ink-soft bg-paper-sunken px-2 py-0.5 rounded">
-                          Kontrak #{contract.id}
-                        </span>
-                        <StatusBadge status={contract.status} domain="contract" />
-                        {!isSettled && (
-                          <UrgencyChip
-                            urgency={getUrgency(
-                              {
-                                id: String(contract.id),
-                                kind: 'record_payment',
-                                title: contract.job?.title || '',
-                                due_at: contract.deadline,
-                                since: contract.created_at,
-                                href: '',
-                              },
-                              now
-                            )}
-                          />
-                        )}
-                        <span className="text-2xs font-semibold px-2 py-0.5 rounded bg-brand-50 text-brand-700">
-                          {getSchemeLabel(contract)}
-                        </span>
-                      </div>
+            const urgency = !isSettled
+              ? getUrgency(
+                  {
+                    id: String(contract.id),
+                    kind: 'record_payment',
+                    title: contract.job?.title || '',
+                    due_at: contract.deadline,
+                    since: contract.created_at,
+                    href: '',
+                  },
+                  now,
+                )
+              : null;
 
-                      <h3 className="font-display font-bold text-base text-ink">
-                        {contract.job?.title || `Pekerjaan #${contract.job_id}`}
-                      </h3>
-
-                      <p className="text-xs text-ink-soft">
-                        {counterpartLabel}:{' '}
-                        <strong className="text-ink">
-                          {counterpart?.display_name || 'Tidak diketahui'}
-                        </strong>
-                      </p>
-
-                      <div className="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-t border-line">
-                        <div>
-                          <span className="text-2xs text-ink-soft block font-semibold">
-                            Total Kontrak
-                          </span>
-                          <span className="font-mono font-bold text-ink">
-                            <MoneyText amount={contract.total_price} />
-                          </span>
-                        </div>
-                        <div>
-                          <span className="text-2xs text-ink-soft block font-semibold">
-                            Terkonfirmasi
-                          </span>
-                          <span className="font-mono font-bold text-emerald-700">
-                            <MoneyText amount={confirmedTotal} />
-                          </span>
-                        </div>
-                        <div>
-                          <span className="text-2xs text-ink-soft block font-semibold">
-                            Sisa Tagihan
-                          </span>
-                          <span className="font-mono font-bold text-amber-700">
-                            <MoneyText amount={outstanding} />
-                          </span>
-                        </div>
-                        <div>
-                          <span className="text-2xs text-ink-soft block font-semibold">
-                            Tahap Berikutnya
-                          </span>
-                          <span className="font-medium text-ink text-2xs truncate block">
-                            {nextStageLabel}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="shrink-0 flex items-center md:self-center">
-                      <Link to={`${detailBasePath}/${contract.id}`}>
-                        <Button variant="secondary" size="sm" className="flex items-center gap-1.5">
-                          <span>Buka Kontrak</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Button>
-                      </Link>
-                    </div>
+            return (
+              <RichRow
+                key={contract.id}
+                module="payments"
+                emphasize={!isSettled && outstanding > 0}
+                title={contract.job?.title || `Pekerjaan #${contract.job_id}`}
+                href={`${detailBasePath}/${contract.id}`}
+                extra={<span className="font-mono text-xs text-ink-soft">#{contract.id}</span>}
+                meta={
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span>
+                      {counterpartLabel}:{' '}
+                      <span className="font-medium text-ink">
+                        {counterpart?.display_name || 'Tidak diketahui'}
+                      </span>
+                    </span>
+                    <span>
+                      · Terkonfirmasi{' '}
+                      <strong className="font-display tabular-nums text-success-fg">
+                        <MoneyText amount={confirmedTotal} />
+                      </strong>
+                    </span>
+                    <span>
+                      · Sisa{' '}
+                      <strong className="font-display tabular-nums text-ink">
+                        <MoneyText amount={outstanding} />
+                      </strong>
+                    </span>
+                    <span>· {getSchemeLabel(contract)}</span>
+                    <span>· {nextStageLabel}</span>
+                    {!isSettled && <ImportanceMark importance="money" className="ml-1" />}
                   </div>
-                </Card>
-              )
-            })}
-          </div>
+                }
+                status={<StatusBadge status={contract.status} domain="contract" />}
+                urgency={urgency ? <UrgencyChip urgency={urgency} /> : undefined}
+                action={
+                  <Link to={`${detailBasePath}/${contract.id}`}>
+                    <Button
+                      variant={!isSettled ? 'primary' : 'secondary'}
+                      size="sm"
+                      className={
+                        !isSettled
+                          ? 'bg-accent border-transparent text-white hover:opacity-90'
+                          : ''
+                      }
+                    >
+                      Buka kontrak
+                    </Button>
+                  </Link>
+                }
+              />
+            );
+          })}
         </div>
       )}
     </div>
-  )
+  );
 }

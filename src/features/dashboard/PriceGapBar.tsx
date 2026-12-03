@@ -24,18 +24,16 @@ export interface PriceGapBarProps {
 export function PriceGapBar({ bids }: PriceGapBarProps) {
   if (bids.length === 0) {
     return (
-      <div className="rounded-card border border-line bg-surface p-6">
-        <EmptyState
-          title="Belum ada penawaran aktif"
-          description="Jelajahi pekerjaan terbuka dan ajukan penawaran harga terbaik Anda."
-          action={{
-            label: 'Cari pekerjaan',
-            onClick: () => {
-              window.location.href = '/jobs';
-            },
-          }}
-        />
-      </div>
+      <EmptyState
+        title="Belum ada penawaran aktif"
+        description="Jelajahi pekerjaan terbuka dan ajukan penawaran harga terbaik Anda."
+        action={{
+          label: 'Cari pekerjaan',
+          onClick: () => {
+            window.location.href = '/jobs';
+          },
+        }}
+      />
     );
   }
 

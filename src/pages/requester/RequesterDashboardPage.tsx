@@ -95,12 +95,10 @@ export function RequesterDashboardPage() {
           />
 
           {activeContracts.length === 0 ? (
-            <div className="rounded-card border border-line bg-surface p-6">
-              <EmptyState
-                title="Belum ada kontrak berjalan"
-                description="Setelah Anda memilih pemenang lelang, kontrak kerja sama tampil di sini."
-              />
-            </div>
+            <EmptyState
+              title="Belum ada kontrak berjalan"
+              description="Setelah Anda memilih pemenang lelang, kontrak kerja sama tampil di sini."
+            />
           ) : (
             <div className="rounded-card border border-line bg-surface divide-y divide-line">
               {activeContracts.map((contract) => (
@@ -151,18 +149,16 @@ export function RequesterDashboardPage() {
           />
 
           {closingSoonJobs.length === 0 ? (
-            <div className="rounded-card border border-line bg-surface p-6">
-              <EmptyState
-                title="Belum ada lelang aktif"
-                description="Buat kebutuhan pekerjaan pertama Anda agar vendor dapat mengajukan penawaran."
-                action={{
-                  label: 'Buat pekerjaan',
-                  onClick: () => {
-                    window.location.href = '/requester/jobs/new';
-                  },
-                }}
-              />
-            </div>
+            <EmptyState
+              title="Belum ada lelang aktif"
+              description="Buat kebutuhan pekerjaan pertama Anda agar vendor dapat mengajukan penawaran."
+              action={{
+                label: 'Buat pekerjaan',
+                onClick: () => {
+                  window.location.href = '/requester/jobs/new';
+                },
+              }}
+            />
           ) : (
             <div className="rounded-card border border-line bg-surface divide-y divide-line">
               {closingSoonJobs.map((job) => (

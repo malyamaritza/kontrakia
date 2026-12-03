@@ -108,12 +108,10 @@ export function VendorDashboardPage() {
           />
 
           {activeContracts.length === 0 ? (
-            <div className="rounded-card border border-line bg-surface p-6">
-              <EmptyState
-                title="Belum ada kontrak aktif"
-                description="Menangkan lelang untuk memulai pengerjaan proyek dan menerima pembayaran."
-              />
-            </div>
+            <EmptyState
+              title="Belum ada kontrak aktif"
+              description="Menangkan lelang untuk memulai pengerjaan proyek dan menerima pembayaran."
+            />
           ) : (
             <div className="rounded-card border border-line bg-surface divide-y divide-line">
               {activeContracts.map((contract) => (
@@ -164,12 +162,10 @@ export function VendorDashboardPage() {
           />
 
           {paymentPendingItems.length === 0 ? (
-            <div className="rounded-card border border-line bg-surface p-6">
-              <EmptyState
-                title="Tidak ada pembayaran menunggu"
-                description="Pembayaran transfer manual yang perlu Anda konfirmasi akan muncul di sini."
-              />
-            </div>
+            <EmptyState
+              title="Tidak ada pembayaran menunggu"
+              description="Pembayaran transfer manual yang perlu Anda konfirmasi akan muncul di sini."
+            />
           ) : (
             <div className="rounded-card border border-line bg-surface divide-y divide-line">
               {paymentPendingItems.map((item) => (
