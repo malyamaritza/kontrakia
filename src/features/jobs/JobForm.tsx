@@ -121,7 +121,7 @@ export function JobForm({
   return (
     <>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <form className="lg:col-span-8 space-y-6">
+        <form className="lg:col-span-7 space-y-6">
           {/* 1. Pekerjaan */}
           <Card className="p-6 md:p-7 space-y-5">
             <div className="border-b border-line pb-3">
@@ -377,7 +377,7 @@ export function JobForm({
         </form>
 
         {/* Pratinjau tampilan di katalog */}
-        <aside className="lg:col-span-4 lg:sticky lg:top-6 space-y-3" aria-label="Pratinjau tampilan di katalog">
+        <aside className="lg:col-span-5 lg:sticky lg:top-6 space-y-3" aria-label="Pratinjau tampilan di katalog">
           <div className="rounded-card border border-line bg-surface p-4 space-y-3">
             <div>
               <h3 className="font-display font-semibold text-sm text-ink">
