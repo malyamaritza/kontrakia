@@ -264,7 +264,7 @@ Protokol tinjau: bila Playwright tersedia, tangkap setiap halaman × peran × (1
 ### Fase 4: pelengkap dan audit
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR8-11 | Form pekerjaan berseksi (Pekerjaan · Lokasi & waktu · Harga & lelang · Lampiran) dengan pratinjau "tampilan di katalog" (memakai `JobCard` yang ada); Profil; Notifikasi; Riwayat; keadaan kosong/memuat/error per modul dengan ilustrasi garis | Konsisten antar halaman | TODO |
+| CR8-11 | Form pekerjaan berseksi (Pekerjaan · Lokasi & waktu · Harga & lelang · Lampiran) dengan pratinjau "tampilan di katalog" (memakai `JobCard` yang ada); Profil; Notifikasi; Riwayat; keadaan kosong/memuat/error per modul dengan ilustrasi garis | Konsisten antar halaman | DONE |
 | CR8-12 | Audit konsistensi: tidak ada hex di komponen, semua status lewat `StatusBadge`, semua urgensi lewat `UrgencyChip`, warna modul hanya di tempat yang diizinkan (§3.5) | `grep` bersih | TODO |
 | CR8-13 | Audit: kontras, simulasi buta warna (DevTools → Rendering → Emulate vision deficiencies), 360/768/1440, keyboard, pemeriksaan batas logika (§2), unit test + `typecheck`/`lint`/`build`, landing tidak berubah | Semua poin terpenuhi atau dicatat | TODO |
 | CR8-14 | Tinjau: tangkapan layar matriks, `references/review-checklist.md` (skor sementara), changelog, `progress.md` §7. **BERHENTI (G4)** | Skor + temuan jujur | TODO |
