@@ -1,11 +1,11 @@
-import { Button } from '@/components/ui/Button'
-import { ArrowRight, Clock } from 'lucide-react'
+import { Button } from '@/components/ui/Button';
+import { CheckCircle2, Clock } from 'lucide-react';
 
 interface NextStepBannerProps {
-  isMyTurn: boolean
-  message: string
-  actionLabel?: string
-  onAction?: () => void
+  isMyTurn: boolean;
+  message: string;
+  actionLabel?: string;
+  onAction?: () => void;
 }
 
 export function NextStepBanner({
@@ -16,9 +16,9 @@ export function NextStepBanner({
 }: NextStepBannerProps) {
   if (isMyTurn) {
     return (
-      <div className="p-4 rounded-card bg-accent text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+      <div className="rounded-card bg-accent px-5 py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-sm font-semibold">
-          <ArrowRight className="w-4 h-4 shrink-0" />
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{message}</span>
         </div>
         {actionLabel && onAction && (
@@ -27,19 +27,19 @@ export function NextStepBanner({
             variant="secondary"
             size="sm"
             onClick={onAction}
-            className="bg-white text-ink hover:bg-paper shrink-0"
+            className="bg-white text-ink hover:bg-paper shrink-0 border-transparent"
           >
             {actionLabel}
           </Button>
         )}
       </div>
-    )
+    );
   }
 
   return (
-    <div className="p-3.5 rounded-card bg-paper-sunken border border-line text-ink-soft text-xs flex items-center gap-2">
-      <Clock className="w-4 h-4 shrink-0" />
+    <div className="rounded-card border border-line bg-surface px-4 py-3.5 text-ink-soft text-xs flex items-center gap-2.5">
+      <Clock className="w-4 h-4 shrink-0 text-ink-soft" />
       <span>{message}</span>
     </div>
-  )
+  );
 }
