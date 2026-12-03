@@ -61,12 +61,18 @@
   --accent: var(--color-role-requester);
   --accent-soft: var(--color-role-requester-soft);
   --accent-fg: #166039;
+  --color-accent: var(--color-role-requester);
+  --color-accent-soft: var(--color-role-requester-soft);
+  --color-accent-fg: #166039;
 }
 
 [data-role="vendor"] {
   --accent: var(--color-role-vendor);
   --accent-soft: var(--color-role-vendor-soft);
   --accent-fg: var(--color-role-vendor-fg);
+  --color-accent: var(--color-role-vendor);
+  --color-accent-soft: var(--color-role-vendor-soft);
+  --color-accent-fg: var(--color-role-vendor-fg);
 }
 
 body {

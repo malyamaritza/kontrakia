@@ -251,7 +251,7 @@ Protokol tinjau: bila Playwright tersedia, tangkap setiap halaman × peran × (1
 ### Fase 2: dashboard
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR8-06 | Dashboard Pencari Jasa: sapaan, `NeedsActionList` ber-desain baru, `PipelineRail`, lelang berjalan, widget Uang (bila data ada), aktivitas | Sesuai §6.1 | TODO |
+| CR8-06 | Dashboard Pencari Jasa: sapaan, `NeedsActionList` ber-desain baru, `PipelineRail`, lelang berjalan, widget Uang (bila data ada), aktivitas | Sesuai §6.1 | DONE |
 | CR8-07 | Dashboard Vendor: sapaan, perlu tindakan, `PriceGapBar` posisi tawaran, kontrak berjalan, pembayaran menunggu. **BERHENTI (G2)** | Sesuai §6.2 | TODO |
 
 ### Fase 3: daftar, detail, dialog
