@@ -238,7 +238,7 @@ Protokol tinjau: bila Playwright tersedia, tangkap setiap halaman × peran × (1
 ### Fase 0: audit dan rencana (tanpa kode)
 | ID | Tugas | Acceptance | Status |
 |---|---|---|---|
-| CR8-01 | Buat branch + tag. **Teardown**: tangkap semua halaman kedua ruang, tandai yang generik/membingungkan dan alasannya; baca `dashboard-references.md` + gambarnya (kosong = **berhenti dan minta**); tulis **Rencana Desain** di §13 (peta referensi → pola, keputusan tata letak per halaman, wireframe tiap halaman utama). **BERHENTI (G0)** | Rencana tertulis, tanpa kode | TODO |
+| CR8-01 | Buat branch + tag. **Teardown**: tangkap semua halaman kedua ruang, tandai yang generik/membingungkan dan alasannya; baca `dashboard-references.md` + gambarnya (kosong = **berhenti dan minta**); tulis **Rencana Desain** di §13 (peta referensi → pola, keputusan tata letak per halaman, wireframe tiap halaman utama). **BERHENTI (G0)** | Rencana tertulis, tanpa kode | DONE |
 
 ### Fase 1: fondasi dan kerangka
 | ID | Tugas | Acceptance | Status |
@@ -290,7 +290,69 @@ Protokol tinjau: bila Playwright tersedia, tangkap setiap halaman × peran × (1
 
 ## 13. Teardown dan Rencana Desain (diisi agent di CR8-01)
 
-_Teardown · peta referensi → pola · keputusan tata letak per halaman · wireframe · slop yang dihindari · data yang kurang: …_
+### 13.1 Teardown Tampilan Saat Ini (`docs/dashboard-references/sebelum/` & Keluhan Pemilik)
+Berdasarkan inspeksi 8 tangkapan layar (`Screenshot (446)` s.d. `(453)`) dan catatan di `docs/dashboard-references.md` §4:
+1. **Dashboard Pencari Jasa (`Screenshot (446)`, `/requester/dashboard`):**
+   - **Duplikasi "Perlu tindakan Anda":** tampil dua kali (blok CR-05 di atas + blok lama berlabel `AUCTION` huruf kapital semua & panah `→` di bawah).
+   - **4 kartu statistik identik:** `PEKERJAAN AKTIF`, `PERLU EVALUASI`, `KONTRAK BERJALAN`, dan `PERLU TINDAKAN` berukuran & berbobot sama, sehingga hal yang paling mendesak (memilih vendor & kontrak berjalan) tidak langsung menonjol.
+   - **Aksi ganda & topbar kosong:** tombol `+ Buat pekerjaan` muncul dobel (sidebar + header), sedangkan topbar kiri belum memiliki breadcrumb.
+   - **Desain keluar garis (*overflow*):** beberapa elemen/teks padat dan tepi kartu rawan terpotong atau meluber di lebar sempit.
+2. **Daftar Pekerjaan (`Screenshot (447)`, `/requester/jobs`):**
+   - Tabel datar generik tanpa ubin modul (Pasir), tanpa pembeda hierarki baris, dan tab belum menampilkan jumlah item.
+3. **Daftar Kontrak (`Screenshot (448)`, `/requester/contracts`):**
+   - Status (`Menunggu persetujuan`, `Aktif`) dan urgensi (`Beberapa hari`, `Santai`) memakai bentuk pil serupa sehingga pembedanya kabur.
+   - Label `HURUF KAPITAL SEMUA` (`VENDOR PELAKSANA`, `NILAI KONTRAK`) membuat tipografi kaku; tombol memakai panah `→`.
+4. **Ringkasan Pembayaran (`Screenshot (449)`, `/requester/payments`):**
+   - 3 kartu metrik berborder warna-warni (abu-abu, toska, oranye) yang berbenturan dengan saluran warna status; baris kontrak mencampur pil status, urgensi, dan badge skema DP sejajar.
+5. **Notifikasi (`Screenshot (450)`, `/requester/notifications`):**
+   - Timestamp tampil sebagai string ISO mentah (`2026-12-03T04:56:46.212Z`), kartu datar dengan tombol `Lihat →`.
+6. **Detail Kontrak (`Screenshot (451)`–`(452)`, `/requester/contracts/301`):**
+   - Seksi menumpuk vertikal memanjang (Persetujuan, Pihak Pertama/Kedua, Spesifikasi, Pelaksanaan, Pembayaran); belum ada `NextStepBanner` tegas di atas dan belum ada `SummaryPanel` lengket di kolom kanan.
+7. **Halaman Publik saat Login (`Screenshot (453)`, `/jobs`):**
+   - Navbar publik hanya menampilkan `Dashboard` tanpa penanda ruang (`Vendor` / `Pencari Jasa`).
+8. **Ruang Vendor (`/vendor/dashboard`, `/vendor/bids`, `/vendor/contracts`, `/vendor/payments`):**
+   - Menggunakan 4 kartu statistik identik yang sama dengan Pencari Jasa dan belum menampilkan posisi tawaran (`PriceGapBar`) vs harga terendah maupun fokus langsung ke kontrak aktif & lelang yang diikuti.
+
+### 13.2 Peta Referensi (`docs/dashboard-references.md`) → Pola CR-08
+| Referensi | Ingin Diambil | Ditolak / Dihindari (sesuai §5) | Implementasi di Kontrakia v2 |
+|---|---|---|---|
+| Shot #1 (`Modern Fintech Payment`, `ref2-layout.png`) | Status jelas, detail halaman dua kolom bersih, warna semantik rapi | Style fintech generik / bayangan tebal | Grid 8+4 halaman detail (`SummaryPanel` lengket + `NextStepBanner`) & daftar `RichRow` bersih |
+| Shot #2 (`Health Monitoring`, `ref1-sidebar.png`) | Struktur sidebar rapi & navigasi berbadge jelas | Warna gelap/neon & chart hiasan | Sidebar 248px bergrup berlabel, ubin modul lembut, tinggi 44px, `CountBadge` kanan |
+| Shot #3 (`Management Dashboard`, `ref2-style.png`) | Tata letak rapi & ritme antar bagian | Style promo/AI | Lembar putih di atas `paper`, garis tipis `1px border-line` (**tanpa outline tebal**), jarak seksi 32–40px |
+| Shot #4 (`AI Dashboard`, `ref1-style.png`) | Kartu ringan & ruang kosong lega (kepadatan 2/5) | Gradien ungu-biru & glassmorphism | Kepadatan lega (`ruang kosong` cukup), angka `tabular-nums`, tanpa emoji, tanpa chart hiasan |
+
+### 13.3 Keputusan Tata Letak & Visual per Halaman
+- **Suasana & Prinsip Keras Pemilik:** **Tegas, rapi, ringan** (kepadatan 2/5, fokus laptop). **Tanpa emoji, chart hiasan, animasi berlebihan, maupun outline tebal** (garis tepi tetap ringan `1px` dengan aksen halus/ikon `ImportanceMark` sebagai penanda kepentingan agar tetap terasa ringan dan tidak kaku). Semua container memakai `min-w-0` dan `truncate`/`wrap` yang benar agar **tidak ada desain yang keluar garis**.
+- **Kerangka (`Sidebar` 248px, `Topbar` 64px, `BottomTabBar`, `Navbar` publik):**
+  - Sidebar dengan 4 grup berlabel, ubin modul 28px (Pasir/Teluk/Karat/Kabut), badge hitungan, tombol aksi utama peran, `Legend`, serta blok profil solid warna peran.
+  - Topbar menampilkan breadcrumb dinamis di kiri; chip peran + lonceng berbadge + avatar + keluar di kanan.
+  - Mobile: `BottomTabBar` 4 tujuan + `Lainnya`; `Navbar` publik menampilkan chip peran + `"Kembali ke dashboard"` saat login.
+- **Dashboard Pencari Jasa (`/requester/dashboard`):**
+  - Sapaan personal + ringkasan → **Perlu tindakan Anda** (tunggal, menonjolkan **lelang yang perlu memilih vendor** & tindakan mendesak) → **`PipelineRail`** (`Draft → Lelang dibuka → Evaluasi → Kontrak berjalan → Selesai`, menggantikan 4 kartu statistik) → **Kontrak berjalan** & **Lelang berjalan** berdampingan; Widget "Uang" hanya tampil bila data tersedia di payload.
+- **Dashboard Vendor (`/vendor/dashboard`):**
+  - Sapaan personal + ringkasan → **Perlu tindakan Anda** → **Lelang yang diikuti (`PriceGapBar`)** menampilkan selisih harga tawaran vs terendah → **Kontrak aktif** & **Pembayaran menunggu**.
+- **Halaman Daftar (`/requester/jobs`, `/vendor/bids`, `/contracts`, `/payments`, `/history`):**
+  - `PageHeader` berubin modul + tab berhitungan + daftar `RichRow` (64–72px desktop, kartu 2 baris di mobile) dengan pemisahan tegas: **Pil lembut** (`StatusBadge`) vs **Kapsul berbobot** (`UrgencyChip`) vs `ImportanceMark`.
+- **Halaman Detail (`/requester/jobs/:id`, `/contracts/:id`, `/jobs/:id`):**
+  - Breadcrumb → `PageHeader` → `NextStepBanner` → `ContractStepper` (kontrak) → Grid 8+4: konten di kolom 8, `SummaryPanel` lengket di kolom 4 (tampil pertama di mobile) + `StickyActionBar` di bawah pada mobile.
+- **Pelengkap & Dialog:**
+  - `JobForm` dibagi 4 seksi bernomor + pratinjau kanan **"Tampilan di katalog"** (`JobCard`); `NotificationsPage` memakai `DateText` (bukan ISO mentah); `EmptyState` memakai ilustrasi garis SVG per modul; 4 dialog (`Award`, `TypedConfirm`, `Reason`, `RecordPayment`) dirapikan hierarkinya tanpa mengubah logika/validasi.
+
+### 13.4 Wireframe Halaman Utama
+_(Mengacu pada wireframe §6.1 Dashboard Pencari Jasa, §6.2 Dashboard Vendor, §6.3 Detail Kontrak, dan §6.4 Baris Kaya, dengan tambahan Detail Pekerjaan Pemilik & Mobile `StickyActionBar` + `BottomTabBar`:)_
+```
+Detail Pekerjaan Pemilik (/requester/jobs/:id)
+Breadcrumb → [Pasir] PageHeader (Judul · StatusBadge) → NextStepBanner
+┌ Konten (kolom 8) ───────────────────┐ ┌ SummaryPanel (kolom 4, lengket) ─┐
+│ Deskripsi & Ruang Lingkup           │ │ Terendah / Anggaran atas (besar) │
+│ Evaluasi Penawaran (BidList)        │ │ Floor · Skema · Batas · Tenggat  │
+└─────────────────────────────────────┘ │ [Publikasikan / Pilih / Kontrak] │
+                                        └──────────────────────────────────┘
+```
+
+### 13.5 Slop yang Dihindari & Catatan Data
+- **Dihindari:** 0 kartu statistik 4-kotak identik, 0 duplikasi blok tindakan, 0 chart hiasan, 0 emoji, 0 huruf kapital semua di label, 0 outline tebal yang mengganggu, 0 elemen overflow keluar garis.
+- **Catatan data potensial:** jika `payments_summary` total atau hitungan `draft_jobs_count` / `completed_contracts_count` belum tersedia di payload dashboard saat implementasi, elemen terkait disembunyikan/diberi `—` tanpa menghitung ulang di frontend.
 
 ## 14. Catatan Pelaksanaan (diisi agent)
 
