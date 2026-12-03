@@ -7,15 +7,15 @@ interface CategoryImageProps {
 }
 
 const ACCENT_BG: Record<number, string> = {
-  1: 'bg-[#F8EFEA]',
-  2: 'bg-[#F8EFEA]',
-  3: 'bg-[#EBF2F8]',
-  4: 'bg-[#EBF2F8]',
-  5: 'bg-[#EBF2F8]',
-  6: 'bg-[#EBF2F8]',
-  7: 'bg-[#F8EFEA]',
-  8: 'bg-[#EBF2F8]',
-  9: 'bg-[#F8EFEA]',
+  1: 'bg-mod-sand-bg',
+  2: 'bg-mod-sand-bg',
+  3: 'bg-mod-bay-bg',
+  4: 'bg-mod-bay-bg',
+  5: 'bg-mod-bay-bg',
+  6: 'bg-mod-bay-bg',
+  7: 'bg-mod-sand-bg',
+  8: 'bg-mod-bay-bg',
+  9: 'bg-mod-sand-bg',
 }
 
 export function CategoryImage({ categoryId, name, className = '' }: CategoryImageProps) {
