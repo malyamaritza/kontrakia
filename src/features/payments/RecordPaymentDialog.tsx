@@ -110,15 +110,15 @@ export function RecordPaymentDialog({
         {/* Ringkasan Tagihan (Read-Only) */}
         <div className="p-4 rounded-card bg-paper-sunken border border-line space-y-2">
           <div className="flex items-center justify-between text-xs text-ink-soft">
-            <span className="font-semibold uppercase tracking-wider">{stageLabel}</span>
-            <span className="px-2 py-0.5 rounded bg-brand-50 text-brand-700 font-semibold text-2xs">
+            <span className="font-semibold text-ink">{stageLabel}</span>
+            <span className="px-2 py-0.5 rounded bg-neutral-bg text-ink-soft font-semibold text-2xs">
               Metode: Transfer Bank
             </span>
           </div>
 
-          <div className="flex items-baseline justify-between pt-1 border-t border-line">
-            <span className="text-xs text-ink-soft">Nominal Tagihan Resmi:</span>
-            <span className="font-mono font-bold text-lg text-brand-700">
+          <div className="flex items-baseline justify-between pt-1.5 border-t border-line">
+            <span className="text-xs text-ink-soft">Nominal tagihan resmi:</span>
+            <span className="font-display font-bold text-lg text-ink tabular-nums">
               <MoneyText amount={payment.amount} />
             </span>
           </div>
@@ -152,7 +152,7 @@ export function RecordPaymentDialog({
             className={`w-full text-xs p-2.5 rounded-field border bg-paper text-ink focus:outline-none focus:ring-2 ${
               errors.transaction_reference
                 ? 'border-danger-fg focus:ring-danger-fg/20'
-                : 'border-line focus:ring-brand-500/20'
+                : 'border-line focus:ring-accent/20'
             }`}
           />
           {errors.transaction_reference && (
@@ -179,7 +179,7 @@ export function RecordPaymentDialog({
             className={`w-full text-xs p-2.5 rounded-field border bg-paper text-ink focus:outline-none focus:ring-2 ${
               errors.paid_at
                 ? 'border-danger-fg focus:ring-danger-fg/20'
-                : 'border-line focus:ring-brand-500/20'
+                : 'border-line focus:ring-accent/20'
             }`}
           />
           {errors.paid_at && (
