@@ -1,221 +1,264 @@
-import { useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
-import { useContract, useAcceptCompletion, useRequestRevision } from '@/features/contracts/hooks'
-import { getContractActions } from '@/features/contracts/permissions'
-import { getStageLabel } from '@/lib/payment'
-import { useMe } from '@/features/auth/hooks'
-import { PageHeader } from '@/components/shared/PageHeader'
-import { StatusBadge } from '@/components/shared/StatusBadge'
-import { MoneyText } from '@/components/shared/MoneyText'
-import { Spinner } from '@/components/ui/Spinner'
-import { Card } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { ContractStepper } from '@/features/contracts/ContractStepper'
-import { ApprovalStatus } from '@/features/contracts/ApprovalStatus'
-import { ContractSummary } from '@/features/contracts/ContractSummary'
-import { PaymentPanel } from '@/features/payments/PaymentPanel'
-import { WorkUpdateTimeline } from '@/features/work/WorkUpdateTimeline'
-import { WorkSubmissionForm } from '@/features/work/WorkSubmissionForm'
-import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
-import { TypedConfirmDialog } from '@/components/shared/TypedConfirmDialog'
-import { NextStepBanner } from '@/components/shared/NextStepBanner'
-import { TYPED_CONFIRM } from '@/config/typedConfirm'
-import { ReasonDialog } from '@/components/shared/ReasonDialog'
-import { NotFoundState, ForbiddenState } from '@/components/shared/StateComponents'
-import { toast } from 'sonner'
+import { useState } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { useContract, useAcceptCompletion, useRequestRevision } from '@/features/contracts/hooks';
+import { getContractActions } from '@/features/contracts/permissions';
+import { getSchemeLabel, getStageLabel } from '@/lib/payment';
+import { useMe } from '@/features/auth/hooks';
+import { PageHeader } from '@/components/shared/PageHeader';
+import { StatusBadge } from '@/components/shared/StatusBadge';
+import { SectionHeader } from '@/components/shared/SectionHeader';
+import { SummaryPanel } from '@/components/shared/SummaryPanel';
+import { StickyActionBar } from '@/components/shared/StickyActionBar';
+import { MoneyText } from '@/components/shared/MoneyText';
+import { DateText } from '@/components/shared/DateText';
+import { Skeleton } from '@/components/ui/Skeleton';
+import { Button } from '@/components/ui/Button';
+import { ContractStepper } from '@/features/contracts/ContractStepper';
+import { ApprovalStatus } from '@/features/contracts/ApprovalStatus';
+import { ContractSummary } from '@/features/contracts/ContractSummary';
+import { PaymentPanel } from '@/features/payments/PaymentPanel';
+import { WorkUpdateTimeline } from '@/features/work/WorkUpdateTimeline';
+import { WorkSubmissionForm } from '@/features/work/WorkSubmissionForm';
+import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
+import { TypedConfirmDialog } from '@/components/shared/TypedConfirmDialog';
+import { NextStepBanner } from '@/components/shared/NextStepBanner';
+import { TYPED_CONFIRM } from '@/config/typedConfirm';
+import { ReasonDialog } from '@/components/shared/ReasonDialog';
+import { NotFoundState, ForbiddenState } from '@/components/shared/StateComponents';
+import { toast } from 'sonner';
 import {
   ArrowLeft,
   CheckCircle2,
   AlertTriangle,
   ShieldCheck,
-  Briefcase,
   AlertCircle,
   RotateCcw,
   Printer,
-} from 'lucide-react'
+} from 'lucide-react';
 
 export function ContractDetailPage() {
-  const { id } = useParams<{ id: string }>()
-  const contractId = parseInt(id || '0', 10)
+  const { id } = useParams<{ id: string }>();
+  const contractId = parseInt(id || '0', 10);
 
-  const { data: me } = useMe()
-  const { data: contract, isLoading, isError, error, refetch } = useContract(contractId)
+  const { data: me } = useMe();
+  const { data: contract, isLoading, isError, error, refetch } = useContract(contractId);
 
-  const acceptMutation = useAcceptCompletion()
-  const revisionMutation = useRequestRevision()
+  const acceptMutation = useAcceptCompletion();
+  const revisionMutation = useRequestRevision();
 
-  const [confirmAcceptOpen, setConfirmAcceptOpen] = useState(false)
-  const [revisionDialogOpen, setRevisionDialogOpen] = useState(false)
+  const [confirmAcceptOpen, setConfirmAcceptOpen] = useState(false);
+  const [revisionDialogOpen, setRevisionDialogOpen] = useState(false);
 
   if (isLoading) {
     return (
-      <div className="flex justify-center py-16">
-        <Spinner size="lg" />
+      <div className="space-y-6" aria-busy="true" aria-label="Memuat detail kontrak">
+        <Skeleton className="h-12 w-2/3" />
+        <Skeleton className="h-14 w-full rounded-card" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <Skeleton className="lg:col-span-8 h-96 rounded-card" />
+          <Skeleton className="lg:col-span-4 h-72 rounded-card" />
+        </div>
       </div>
-    )
+    );
   }
 
-  const errStatus = (error as { status?: number })?.status
+  const errStatus = (error as { status?: number })?.status;
   if (errStatus === 403) {
     return (
       <ForbiddenState
-        title="Akses Ditolak"
+        title="Akses ditolak"
         description="Anda bukan pihak yang terlibat dalam kontrak kerja sama ini."
-        action={{ label: 'Kembali ke Daftar Kontrak', onClick: () => window.history.back() }}
+        action={{ label: 'Kembali ke daftar kontrak', onClick: () => window.history.back() }}
       />
-    )
+    );
   }
 
   if (isError || !contract) {
     return (
       <NotFoundState
-        title="Kontrak Tidak Ditemukan"
+        title="Kontrak tidak ditemukan"
         description="Kontrak kerja sama yang Anda tuju tidak ditemukan dalam sistem."
-        action={{ label: 'Kembali ke Daftar Kontrak', onClick: () => window.history.back() }}
+        action={{ label: 'Kembali ke daftar kontrak', onClick: () => window.history.back() }}
       />
-    )
+    );
   }
 
-  const role = me?.role || 'requester'
-  const backUrl = role === 'requester' ? '/requester/contracts' : '/vendor/contracts'
-  const actions = getContractActions(contract, role)
+  const role = me?.role || 'requester';
+  const backUrl = role === 'requester' ? '/requester/contracts' : '/vendor/contracts';
+  const actions = getContractActions(contract, role);
+  const counterpart = role === 'requester' ? contract.vendor : contract.requester;
 
-  // Find latest revision request if any
   const latestRevision = contract.work_updates?.find(
-    (w) => w.update_type === 'revision_request'
-  )
+    (w) => w.update_type === 'revision_request',
+  );
 
   const handleAcceptCompletion = async () => {
     try {
-      await acceptMutation.mutateAsync(contract.id)
-      setConfirmAcceptOpen(false)
-      toast.success('Hasil pekerjaan berhasil diterima! Tahap pelunasan akhir kini dibuka.')
-      refetch()
+      await acceptMutation.mutateAsync(contract.id);
+      setConfirmAcceptOpen(false);
+      toast.success('Hasil pekerjaan berhasil diterima! Tahap pelunasan akhir kini dibuka.');
+      refetch();
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-        'Gagal menerima hasil pekerjaan.'
-      toast.error(msg)
+        'Gagal menerima hasil pekerjaan.';
+      toast.error(msg);
     }
-  }
+  };
 
   const handleRequestRevision = async (reason: string) => {
     try {
-      await revisionMutation.mutateAsync({ contractId: contract.id, reason })
-      setRevisionDialogOpen(false)
-      toast.success('Permintaan perbaikan telah dikirimkan kepada Vendor.')
-      refetch()
+      await revisionMutation.mutateAsync({ contractId: contract.id, reason });
+      setRevisionDialogOpen(false);
+      toast.success('Permintaan perbaikan telah dikirimkan kepada Vendor.');
+      refetch();
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-        'Gagal mengirimkan permintaan perbaikan.'
-      toast.error(msg)
+        'Gagal mengirimkan permintaan perbaikan.';
+      toast.error(msg);
     }
+  };
+
+  let isMyTurn = false;
+  let nextMsg = '';
+  if (contract.status === 'awaiting_approval') {
+    if (actions.canApprove) {
+      isMyTurn = true;
+      nextMsg = 'Giliran Anda: setujui kontrak agar pekerjaan dapat dimulai.';
+    } else {
+      nextMsg = `Menunggu ${role === 'requester' ? 'Vendor' : 'Pencari Jasa'} menyetujui kontrak.`;
+    }
+  } else if (contract.status === 'active' && actions.waitingForDp) {
+    nextMsg = 'Menunggu DP dikonfirmasi sebelum Vendor mulai bekerja.';
+  } else if (['active', 'in_progress', 'revision_requested'].includes(contract.status)) {
+    if (role === 'vendor') {
+      isMyTurn = true;
+      nextMsg =
+        contract.status === 'revision_requested'
+          ? 'Giliran Anda: kirim ulang hasil perbaikan pekerjaan.'
+          : 'Giliran Anda: kerjakan dan kirim hasil pekerjaan.';
+    } else {
+      nextMsg = 'Menunggu Vendor mengerjakan dan mengirim hasil pekerjaan.';
+    }
+  } else if (contract.status === 'awaiting_acceptance') {
+    if (role === 'requester') {
+      isMyTurn = true;
+      nextMsg = 'Giliran Anda: periksa dan terima hasil pekerjaan.';
+    } else {
+      nextMsg = 'Menunggu Pencari Jasa memeriksa hasil pekerjaan.';
+    }
+  } else if (contract.status === 'completed') {
+    const nextStage = contract.payments_summary?.next_payment_stage;
+    if (role === 'requester' && nextStage) {
+      isMyTurn = true;
+      nextMsg = 'Giliran Anda: catat pembayaran pelunasan.';
+    } else {
+      nextMsg = 'Menunggu pelunasan dan konfirmasi pembayaran.';
+    }
+  }
+
+  const scrollToSection = (idAttr: string) => {
+    document.getElementById(idAttr)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  let primaryCta: React.ReactNode = null;
+  let secondaryCta: React.ReactNode = null;
+
+  if (actions.canAcceptOrRevise) {
+    primaryCta = (
+      <Button
+        variant="primary"
+        size="md"
+        className="w-full bg-accent border-transparent text-white hover:opacity-90"
+        onClick={() => setConfirmAcceptOpen(true)}
+      >
+        Terima hasil pekerjaan
+      </Button>
+    );
+    secondaryCta = (
+      <Button
+        variant="secondary"
+        size="sm"
+        className="w-full"
+        onClick={() => setRevisionDialogOpen(true)}
+      >
+        Minta perbaikan
+      </Button>
+    );
+  } else if (actions.canApprove) {
+    primaryCta = (
+      <Button
+        variant="primary"
+        size="md"
+        className="w-full bg-accent border-transparent text-white hover:opacity-90"
+        onClick={() => scrollToSection('persetujuan-kontrak')}
+      >
+        Setujui kontrak
+      </Button>
+    );
+  } else if (contract.status === 'completed' || actions.waitingForDp) {
+    primaryCta = (
+      <Button
+        variant="primary"
+        size="md"
+        className="w-full bg-accent border-transparent text-white hover:opacity-90"
+        onClick={() => scrollToSection('pembayaran-kontrak')}
+      >
+        Lihat pembayaran
+      </Button>
+    );
   }
 
   return (
     <div className="space-y-6">
       <Link
         to={backUrl}
-        className="inline-flex items-center gap-2 text-sm font-semibold text-ink-soft hover:text-brand-600 transition-colors print:hidden"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-ink-soft hover:text-accent-fg transition-colors print:hidden"
       >
         <ArrowLeft className="w-4 h-4" />
-        <span>Kembali ke daftar kontrak saya</span>
+        <span>Kembali ke daftar kontrak</span>
       </Link>
 
       <PageHeader
-        title={`Kontrak #${contract.id}: ${contract.job?.title || 'Pekerjaan'}`}
-        description={`Tenggat: ${contract.deadline} • Dibuat pada ${contract.created_at}`}
+        module="contracts"
+        title={contract.job?.title || `Kontrak #${contract.id}`}
+        description={`Kontrak #${contract.id}`}
         badge={<StatusBadge status={contract.status} domain="contract" />}
         action={
-          <div className="flex items-center gap-3">
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => window.print()}
-              className="gap-1.5 print:hidden"
-            >
-              <Printer className="w-4 h-4 text-ink-soft" />
-              <span>Cetak Ringkasan</span>
-            </Button>
-            <div className="text-right">
-              <span className="text-2xs font-semibold uppercase tracking-wider text-ink-soft block">
-                Nilai Kontrak
-              </span>
-              <span className="font-mono font-bold text-lg text-brand-700">
-                <MoneyText amount={contract.total_price} />
-              </span>
-            </div>
-          </div>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => window.print()}
+            className="gap-1.5 print:hidden"
+          >
+            <Printer className="w-4 h-4 text-ink-soft" />
+            <span>Cetak ringkasan</span>
+          </Button>
         }
       />
 
-      {/* Stepper Progres Kontrak */}
+      {nextMsg && <NextStepBanner isMyTurn={isMyTurn} message={nextMsg} />}
+
       <ContractStepper status={contract.status} />
 
-      {/* NextStepBanner: Giliran siapa? */}
-      {(() => {
-        let isMyTurn = false
-        let msg = ''
-        if (contract.status === 'awaiting_approval') {
-          if (actions.canApprove) {
-            isMyTurn = true
-            msg = 'Giliran Anda: setujui kontrak agar pekerjaan dapat dimulai.'
-          } else {
-            msg = `Menunggu ${role === 'requester' ? 'Vendor' : 'Pencari Jasa'} menyetujui kontrak.`
-          }
-        } else if (contract.status === 'active' && actions.waitingForDp) {
-          msg = 'Menunggu DP dikonfirmasi sebelum Vendor mulai bekerja.'
-        } else if (['active', 'in_progress', 'revision_requested'].includes(contract.status)) {
-          if (role === 'vendor') {
-            isMyTurn = true
-            msg =
-              contract.status === 'revision_requested'
-                ? 'Giliran Anda: kirim ulang hasil perbaikan pekerjaan.'
-                : 'Giliran Anda: kerjakan dan kirim hasil pekerjaan.'
-          } else {
-            msg = 'Menunggu Vendor mengerjakan dan mengirim hasil pekerjaan.'
-          }
-        } else if (contract.status === 'awaiting_acceptance') {
-          if (role === 'requester') {
-            isMyTurn = true
-            msg = 'Giliran Anda: periksa dan terima hasil pekerjaan.'
-          } else {
-            msg = 'Menunggu Pencari Jasa memeriksa hasil pekerjaan.'
-          }
-        } else if (contract.status === 'completed') {
-          const nextStage = contract.payments_summary?.next_payment_stage
-          if (role === 'requester' && nextStage) {
-            isMyTurn = true
-            msg = 'Giliran Anda: catat pembayaran pelunasan.'
-          } else {
-            msg = 'Menunggu pelunasan dan konfirmasi pembayaran.'
-          }
-        }
-        if (!msg) return null
-        return <NextStepBanner isMyTurn={isMyTurn} message={msg} />
-      })()}
-
-      {/* Banner Selesai */}
       {contract.status === 'closed' && (
-        <div className="p-4 rounded-card bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3">
-          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+        <div className="rounded-card bg-success-bg/50 border border-success-fg/20 p-4 text-success-fg flex items-start gap-3">
+          <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
           <div className="text-sm">
-            <p className="font-bold">Kerja Sama Selesai Penuh</p>
-            <p className="text-xs text-emerald-700 mt-0.5">
-              Hasil pekerjaan telah diterima dengan baik oleh Pencari Jasa dan seluruh kewajiban
-              pembayaran manual telah terkonfirmasi lunas.
+            <p className="font-semibold">Kerja sama selesai penuh</p>
+            <p className="text-xs mt-0.5">
+              Hasil pekerjaan telah diterima dan seluruh kewajiban pembayaran manual terkonfirmasi lunas.
             </p>
           </div>
         </div>
       )}
 
-      {/* Banner Dibatalkan */}
       {contract.status === 'cancelled' && (
-        <div className="p-4 rounded-card bg-danger-bg/40 border border-danger-fg/30 text-danger-fg flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-danger-fg shrink-0 mt-0.5" />
+        <div className="rounded-card bg-danger-bg/40 border border-danger-fg/30 p-4 text-danger-fg flex items-start gap-3">
+          <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
           <div className="text-sm">
-            <p className="font-bold">Kontrak Dibatalkan</p>
+            <p className="font-semibold">Kontrak dibatalkan</p>
             <p className="text-xs mt-0.5">
               {contract.cancellation_reason ||
                 contract.cancel_reason ||
@@ -225,125 +268,162 @@ export function ContractDetailPage() {
         </div>
       )}
 
-      {/* 1. Status Persetujuan Kedua Pihak */}
-      <ApprovalStatus contract={contract} role={role} />
-
-      {/* 2. Ringkasan & Ruang Lingkup Kontrak */}
-      <ContractSummary contract={contract} />
-
-      {/* 3. Pelaksanaan Pekerjaan (Stage 7) */}
-      <Card className="p-6 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
-          <div>
-            <h3 className="font-display font-bold text-base sm:text-lg text-ink flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-brand-600" />
-              <span>Pelaksanaan & Log Pekerjaan</span>
-            </h3>
-            <p className="text-xs text-ink-soft">
-              Pembaruan progres pengerjaan, serah terima hasil kerja, dan perbaikan revisi.
-            </p>
-          </div>
-
-          {/* Aksi Terima Hasil / Minta Perbaikan untuk Pencari Jasa saat awaiting_acceptance */}
-          {actions.canAcceptOrRevise && (
-            <div className="flex items-center gap-2 flex-wrap print:hidden">
-              <Button
-                variant="secondary"
-                size="sm"
-                className="flex items-center gap-1.5 text-amber-700 border-amber-300 hover:bg-amber-50"
-                onClick={() => setRevisionDialogOpen(true)}
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Minta Perbaikan</span>
-              </Button>
-              <Button
-                variant="primary"
-                size="sm"
-                className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 shadow-sm"
-                onClick={() => setConfirmAcceptOpen(true)}
-              >
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Terima Hasil Pekerjaan</span>
-              </Button>
-            </div>
-          )}
+      <div className="flex flex-col lg:grid lg:grid-cols-12 gap-8 items-start">
+        <div className="order-1 lg:order-2 w-full lg:col-span-4">
+          <SummaryPanel
+            heading="Nilai kontrak"
+            amount={<MoneyText amount={contract.total_price} />}
+            amountSubtext={getSchemeLabel(contract)}
+            badge={<StatusBadge status={contract.status} domain="contract" />}
+            items={[
+              {
+                label: role === 'requester' ? 'Vendor pelaksana' : 'Pencari Jasa',
+                value: counterpart?.display_name || 'Tidak diketahui',
+              },
+              {
+                label: 'Tenggat selesai',
+                value: <DateText value={contract.deadline} type="date" />,
+              },
+              ...(contract.payments_summary
+                ? [
+                    {
+                      label: 'Sudah terkonfirmasi',
+                      value: (
+                        <span className="tabular-nums text-success-fg">
+                          <MoneyText amount={contract.payments_summary.confirmed_total} />
+                        </span>
+                      ),
+                    },
+                    {
+                      label: 'Sisa tagihan',
+                      value: (
+                        <span className="tabular-nums">
+                          <MoneyText amount={contract.payments_summary.outstanding} />
+                        </span>
+                      ),
+                    },
+                  ]
+                : []),
+            ]}
+            primaryAction={primaryCta}
+            secondaryAction={secondaryCta}
+          />
         </div>
 
-        {/* Gerbang DP Banner untuk Vendor */}
-        {actions.waitingForDp && (
-          <div className="p-4 rounded-card bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-            <div>
-              <p className="font-bold">Menunggu DP Dikonfirmasi Sebelum Bekerja</p>
-              <p className="mt-0.5 leading-relaxed">
-                Kontrak ini menggunakan skema Uang Muka ({getStageLabel('dp', contract)}). Anda baru dapat memulai pengerjaan
-                dan mengirimkan pembaruan setelah Pencari Jasa mencatat pembayaran DP serta Anda
-                mengonfirmasi penerimaan dananya.
-              </p>
-            </div>
+        <div className="order-2 lg:order-1 w-full lg:col-span-8 space-y-6">
+          <div id="persetujuan-kontrak">
+            <ApprovalStatus contract={contract} role={role} />
           </div>
-        )}
 
-        {/* Banner Permintaan Revisi Aktif */}
-        {contract.status === 'revision_requested' && latestRevision && (
-          <div className="p-4 rounded-card bg-amber-50 border border-amber-300 text-amber-900 text-xs space-y-2">
-            <div className="flex items-center gap-2 font-bold text-amber-800">
-              <RotateCcw className="w-4 h-4 text-amber-600" />
-              <span>Pencari Jasa Meminta Perbaikan (Revisi)</span>
+          <ContractSummary contract={contract} />
+
+          <section className="rounded-card border border-line bg-surface p-6 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
+              <SectionHeader
+                module="contracts"
+                title="Pelaksanaan & log pekerjaan"
+                description="Pembaruan progres pengerjaan, serah terima hasil kerja, dan revisi."
+              />
+
+              {actions.canAcceptOrRevise && (
+                <div className="flex items-center gap-2 flex-wrap print:hidden">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => setRevisionDialogOpen(true)}
+                  >
+                    Minta perbaikan
+                  </Button>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    className="bg-accent border-transparent text-white hover:opacity-90"
+                    onClick={() => setConfirmAcceptOpen(true)}
+                  >
+                    Terima hasil
+                  </Button>
+                </div>
+              )}
             </div>
-            <p className="italic bg-paper p-3 rounded-field border border-amber-200 text-ink whitespace-pre-line leading-relaxed">
-              &ldquo;{latestRevision.description || latestRevision.message}&rdquo;
-            </p>
-            <p className="text-2xs text-amber-700">
-              {role === 'vendor'
-                ? 'Harap tinjau catatan perbaikan di atas, lakukan revisi, lalu serahkan kembali hasil pekerjaan melalui formulir di bawah.'
-                : 'Menunggu vendor pelaksana menyelesaikan perbaikan dan menyerahkan kembali hasil pekerjaan.'}
-            </p>
-          </div>
-        )}
 
-        {/* Banner Menunggu Penerimaan Hasil untuk Vendor */}
-        {contract.status === 'awaiting_acceptance' && role === 'vendor' && (
-          <div className="p-4 rounded-card bg-blue-50 border border-blue-200 text-blue-900 text-xs flex items-start gap-2.5">
-            <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-            <div>
-              <p className="font-bold">Hasil Pekerjaan Telah Diserahkan</p>
-              <p className="mt-0.5 leading-relaxed">
-                Hasil pekerjaan Anda sedang ditinjau oleh Pencari Jasa. Pencari Jasa dapat menerima
-                hasil atau meminta perbaikan jika ada hal yang belum terpenuhi.
-              </p>
+            {actions.waitingForDp && (
+              <div className="p-4 rounded-field bg-warning-bg/40 border border-warning-fg/20 text-warning-fg text-xs flex items-start gap-2.5">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold">Menunggu DP dikonfirmasi sebelum bekerja</p>
+                  <p className="mt-0.5 leading-relaxed">
+                    Kontrak ini memakai skema Uang Muka ({getStageLabel('dp', contract)}). Anda baru
+                    dapat memulai pengerjaan setelah Pencari Jasa mencatat DP dan Anda mengonfirmasinya.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {contract.status === 'revision_requested' && latestRevision && (
+              <div className="p-4 rounded-field bg-warning-bg/40 border border-warning-fg/30 text-ink text-xs space-y-2">
+                <div className="flex items-center gap-2 font-semibold text-warning-fg">
+                  <RotateCcw className="w-4 h-4" />
+                  <span>Pencari Jasa meminta perbaikan</span>
+                </div>
+                <p className="bg-surface p-3 rounded-field border border-line whitespace-pre-line leading-relaxed">
+                  &ldquo;{latestRevision.description || latestRevision.message}&rdquo;
+                </p>
+                <p className="text-ink-soft">
+                  {role === 'vendor'
+                    ? 'Tinjau catatan perbaikan di atas lalu serahkan kembali hasil melalui formulir di bawah.'
+                    : 'Menunggu vendor menyelesaikan perbaikan dan mengirimkan ulang hasilnya.'}
+                </p>
+              </div>
+            )}
+
+            {contract.status === 'awaiting_acceptance' && role === 'vendor' && (
+              <div className="p-4 rounded-field bg-info-bg/50 border border-info-fg/20 text-info-fg text-xs flex items-start gap-2.5">
+                <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold">Hasil pekerjaan telah diserahkan</p>
+                  <p className="mt-0.5 leading-relaxed">
+                    Pencari Jasa sedang memeriksa hasil pekerjaan Anda untuk diterima atau diminta perbaikan.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {(actions.canSubmitProgress || actions.canSubmitCompletion) && (
+              <div className="print:hidden">
+                <WorkSubmissionForm
+                  contractId={contract.id}
+                  status={contract.status}
+                  onSuccess={() => refetch()}
+                />
+              </div>
+            )}
+
+            <div className="space-y-3 pt-2">
+              <h4 className="text-xs font-semibold text-ink-soft">
+                Riwayat pembaruan & log pengerjaan
+              </h4>
+              <WorkUpdateTimeline updates={contract.work_updates || []} />
             </div>
-          </div>
-        )}
+          </section>
 
-        {/* Form Pengiriman Progres / Hasil untuk Vendor */}
-        {(actions.canSubmitProgress || actions.canSubmitCompletion) && (
-          <div className="print:hidden">
-            <WorkSubmissionForm
-              contractId={contract.id}
-              status={contract.status}
-              onSuccess={() => refetch()}
+          <div id="pembayaran-kontrak">
+            <PaymentPanel
+              contract={contract}
+              role={role}
+              onRefetchContract={() => refetch()}
             />
           </div>
-        )}
-
-        {/* Timeline Log Pembaruan Pekerjaan */}
-        <div className="space-y-3 pt-2">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-ink-soft">
-            Riwayat Pembaruan & Log Pengerjaan
-          </h4>
-          <WorkUpdateTimeline updates={contract.work_updates || []} />
         </div>
-      </Card>
+      </div>
 
-      {/* 4. Panel Pembayaran Manual (Stage 8) */}
-      <PaymentPanel
-        contract={contract}
-        role={role}
-        onRefetchContract={() => refetch()}
-      />
+      {primaryCta && (
+        <StickyActionBar
+          label={contract.job?.title || `Kontrak #${contract.id}`}
+          sublabel={nextMsg || undefined}
+          action={primaryCta}
+        />
+      )}
 
-      {/* Dialog Terima Hasil */}
       {TYPED_CONFIRM.accept_completion.enabled ? (
         <TypedConfirmDialog
           open={confirmAcceptOpen}
@@ -383,7 +463,6 @@ export function ContractDetailPage() {
         />
       )}
 
-      {/* Dialog Minta Perbaikan (Revisi) */}
       <ReasonDialog
         isOpen={revisionDialogOpen}
         onClose={() => setRevisionDialogOpen(false)}
@@ -395,6 +474,5 @@ export function ContractDetailPage() {
         submitLabel="Kirim Permintaan Perbaikan"
       />
     </div>
-  )
+  );
 }
-

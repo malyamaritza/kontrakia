@@ -75,13 +75,13 @@ export function ContractStepper({ status }: ContractStepperProps) {
                 )}
               </div>
 
-              <div className="mt-2">
+              <div className="mt-2 hidden sm:block">
                 <span
-                  className={`text-2xs sm:text-xs block font-bold leading-tight ${
+                  className={`text-xs block font-bold leading-tight ${
                     isCurrent
                       ? isRevision && idx === 2
                         ? 'text-amber-700'
-                        : 'text-brand-700'
+                        : 'text-accent'
                       : isDone
                       ? 'text-ink font-semibold'
                       : 'text-ink-soft'
@@ -93,6 +93,17 @@ export function ContractStepper({ status }: ContractStepperProps) {
             </div>
           )
         })}
+      </div>
+      {/* Mobile active step caption to prevent 5-column label overlap at 360px/390px */}
+      <div className="mt-3 pt-2.5 border-t border-line flex items-center justify-between text-xs sm:hidden">
+        <span className="text-ink-soft">Tahap {activeIndex + 1} dari {STEPS.length}</span>
+        <span
+          className={`font-semibold ${
+            isRevision && activeIndex === 2 ? 'text-amber-700' : 'text-accent'
+          }`}
+        >
+          {isRevision && activeIndex === 2 ? 'Revisi Diminta' : STEPS[activeIndex].title}
+        </span>
       </div>
     </div>
   )

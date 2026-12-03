@@ -66,16 +66,22 @@ export function TypedConfirmDialog({
   return (
     <Modal isOpen={open} onClose={handleClose} title={title} maxWidth="md">
       <form onSubmit={handleSubmit} className="space-y-4 pt-1">
-        {/* Ringkasan */}
+        {/* Ringkasan yang diterima */}
         <div className="p-3.5 rounded-card bg-paper-sunken border border-line text-xs space-y-1.5">
           {summary}
         </div>
 
         {/* Konsekuensi */}
         {consequences.length > 0 && (
-          <div className="text-xs text-ink-soft space-y-1">
+          <div
+            className={`rounded-field border px-3.5 py-2.5 text-xs space-y-1.5 ${
+              tone === 'danger'
+                ? 'border-danger-fg/25 bg-danger-bg/40 text-ink'
+                : 'border-line bg-paper text-ink-soft'
+            }`}
+          >
             <p className="font-semibold text-ink">Setelah ini:</p>
-            <ul className="list-disc pl-4 space-y-0.5">
+            <ul className="list-disc pl-4 space-y-1">
               {consequences.map((item, idx) => (
                 <li key={idx}>{item}</li>
               ))}
@@ -117,14 +123,14 @@ export function TypedConfirmDialog({
               placeholder="Ketik manual kalimat di atas..."
               className={`w-full text-xs p-2.5 pr-20 rounded-field border bg-paper text-ink focus:outline-none focus:ring-2 transition-colors ${
                 matches
-                  ? 'border-brand-600 focus:ring-brand-500/20'
+                  ? 'border-accent focus:ring-accent/20'
                   : touched && input.length > 0
                   ? 'border-danger-fg focus:ring-danger-fg/20'
-                  : 'border-line focus:ring-brand-500/30'
+                  : 'border-line focus:ring-accent/25'
               }`}
             />
             {matches && (
-              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 text-[11px] font-semibold text-brand-700">
+              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 text-[11px] font-semibold text-accent">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Sesuai
               </span>

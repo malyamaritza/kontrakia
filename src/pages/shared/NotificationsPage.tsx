@@ -5,11 +5,12 @@ import {
   useMarkAllNotificationsRead,
 } from '@/features/dashboard/hooks'
 import { PageHeader } from '@/components/shared/PageHeader'
+import { DateText } from '@/components/shared/DateText'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Spinner } from '@/components/ui/Spinner'
 import { EmptyState, ErrorState } from '@/components/shared/StateComponents'
-import { Bell, Check, CheckCheck, ArrowRight } from 'lucide-react'
+import { Bell, Check, CheckCheck } from 'lucide-react'
 import { toast } from 'sonner'
 
 export function NotificationsPage() {
@@ -46,6 +47,7 @@ export function NotificationsPage() {
       <PageHeader
         title="Notifikasi"
         description="Pemberitahuan aktivitas seputar penawaran, kontrak, dan pembayaran Anda."
+        module="notifications"
         action={
           unreadCount > 0 ? (
             <Button
@@ -55,8 +57,8 @@ export function NotificationsPage() {
               disabled={markAllMutation.isPending}
               className="gap-2"
             >
-              <CheckCheck className="w-4 h-4 text-brand-600" />
-              <span>Tandai Semua Dibaca ({unreadCount})</span>
+              <CheckCheck className="w-4 h-4 text-accent" />
+              <span>Tandai semua dibaca ({unreadCount})</span>
             </Button>
           ) : null
         }
@@ -68,13 +70,15 @@ export function NotificationsPage() {
         </div>
       ) : isError ? (
         <ErrorState
-          title="Gagal Memuat Notifikasi"
-          action={{ label: 'Coba Lagi', onClick: () => void refetch() }}
+          title="Gagal memuat notifikasi"
+          module="notifications"
+          action={{ label: 'Coba lagi', onClick: () => void refetch() }}
         />
       ) : list.length === 0 ? (
         <EmptyState
-          title="Belum Ada Notifikasi"
+          title="Belum ada notifikasi"
           description="Anda belum memiliki pemberitahuan baru saat ini."
+          module="notifications"
         />
       ) : (
         <div className="space-y-3">
@@ -86,17 +90,17 @@ export function NotificationsPage() {
                 key={item.id}
                 className={`p-4 transition-all border ${
                   isUnread
-                    ? 'border-brand-300 bg-brand-50/20 border-l-4 border-l-brand-600'
+                    ? 'border-accent/40 bg-accent/5 border-l-2 border-l-accent'
                     : 'border-line bg-paper'
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-3 flex-1 min-w-0">
                     <div
-                      className={`p-2 rounded-full shrink-0 mt-0.5 ${
+                      className={`p-2 rounded-field shrink-0 mt-0.5 ${
                         isUnread
-                          ? 'bg-brand-100 text-brand-700'
-                          : 'bg-paper-sunken text-ink-muted'
+                          ? 'bg-accent/10 text-accent'
+                          : 'bg-paper-sunken text-ink-soft'
                       }`}
                     >
                       <Bell className="w-4 h-4" />
@@ -111,14 +115,14 @@ export function NotificationsPage() {
                           {item.title}
                         </h4>
                         {isUnread && (
-                          <span className="w-2 h-2 rounded-full bg-brand-600 shrink-0" />
+                          <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
                         )}
                       </div>
                       <p className="text-xs text-ink-soft leading-relaxed break-words">
                         {item.body}
                       </p>
-                      <span className="text-2xs text-ink-muted block pt-1">
-                        {item.created_at}
+                      <span className="text-2xs text-ink-soft block pt-1">
+                        <DateText value={item.created_at} type="relative" />
                       </span>
                     </div>
                   </div>
@@ -141,10 +145,9 @@ export function NotificationsPage() {
                         variant={isUnread ? 'primary' : 'secondary'}
                         size="sm"
                         onClick={() => void handleItemClick(item.id, item.action_url)}
-                        className="gap-1 text-xs px-2.5 py-1"
+                        className="text-xs px-3 py-1"
                       >
-                        <span>Lihat</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        Lihat
                       </Button>
                     )}
                   </div>

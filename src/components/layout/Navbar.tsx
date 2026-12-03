@@ -4,7 +4,7 @@ import { Logo } from '@/components/brand/Logo'
 import { useScrollProgress } from '@/hooks/useScrollProgress'
 import { Button } from '@/components/ui/Button'
 import { useMe, useLogout } from '@/features/auth/hooks'
-import { Menu, X, ArrowUpRight, User, LogOut, LayoutDashboard } from 'lucide-react'
+import { Menu, X, ArrowUpRight, User, LogOut, LayoutDashboard, ClipboardList, Store } from 'lucide-react'
 import { toast } from 'sonner'
 
 export function Navbar() {
@@ -114,10 +114,29 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           {user ? (
             <div className="flex items-center gap-2">
+              <span
+                className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full ${
+                  user.role === 'requester'
+                    ? 'bg-role-requester-soft text-brand-700'
+                    : 'bg-role-vendor-soft text-role-vendor-fg'
+                }`}
+              >
+                {user.role === 'requester' ? (
+                  <>
+                    <ClipboardList className="w-3.5 h-3.5" />
+                    <span>Pencari Jasa</span>
+                  </>
+                ) : (
+                  <>
+                    <Store className="w-3.5 h-3.5" />
+                    <span>Vendor</span>
+                  </>
+                )}
+              </span>
               <Link to={dashboardRoute}>
                 <Button variant="secondary" size="sm" className="flex items-center gap-1.5">
                   <LayoutDashboard className="w-4 h-4 text-brand-600" />
-                  <span>Dashboard</span>
+                  <span>Kembali ke dashboard</span>
                 </Button>
               </Link>
               <Link to={profileRoute} className="flex items-center gap-2 px-3 py-1.5 rounded-field hover:bg-neutral-bg/60 text-sm font-medium text-ink transition-colors">

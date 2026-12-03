@@ -36,6 +36,16 @@
   --color-info-bg:    #E6EEFB;  --color-info-fg:    #1E4A94;
   --color-neutral-bg: #EBEEEA;  --color-neutral-fg: #4F5F56;
 
+  /* CR-08 Module Tiles */
+  --color-mod-sand-bg: #F1E6CC; --color-mod-sand-fg: #6B4E12;
+  --color-mod-bay-bg:  #D5E8E6; --color-mod-bay-fg:  #0F5C57;
+  --color-mod-rust-bg: #F3DACB; --color-mod-rust-fg: #8A3B12;
+  --color-mod-mist-bg: #E7EAE6; --color-mod-mist-fg: #4F5F56;
+
+  /* CR-08 Urgency Capsules */
+  --color-urgency-today-bg:    #EE7B30; --color-urgency-today-fg:    #10241A;
+  --color-urgency-critical-bg: #C0261B; --color-urgency-critical-fg: #FFFFFF;
+
   --radius-chip: 0.5rem;
   --radius-field: 0.75rem;
   --radius-card: 1.25rem;
@@ -51,12 +61,18 @@
   --accent: var(--color-role-requester);
   --accent-soft: var(--color-role-requester-soft);
   --accent-fg: #166039;
+  --color-accent: var(--color-role-requester);
+  --color-accent-soft: var(--color-role-requester-soft);
+  --color-accent-fg: #166039;
 }
 
 [data-role="vendor"] {
   --accent: var(--color-role-vendor);
   --accent-soft: var(--color-role-vendor-soft);
   --accent-fg: var(--color-role-vendor-fg);
+  --color-accent: var(--color-role-vendor);
+  --color-accent-soft: var(--color-role-vendor-soft);
+  --color-accent-fg: var(--color-role-vendor-fg);
 }
 
 body {

@@ -61,14 +61,15 @@ Sumber: dokumen spesifikasi §6, §7, §8. Tampilan: `design.md`. Aturan tampil/
 ## 2. Navigasi
 
 ### Navbar publik
-Logo `APP_NAME` · Cara kerja (`/#cara-kerja`) · Kategori (`/#kategori`) · Pekerjaan (`/jobs`) · FAQ (`/#faq`) · [Masuk] [Daftar] — atau, jika login: [Dashboard] + menu pengguna (Profil, Keluar).
+Logo `APP_NAME` · Cara kerja (`/#cara-kerja`) · Kategori (`/#kategori`) · Pekerjaan (`/jobs`) · FAQ (`/#faq`) · [Masuk] [Daftar] — atau, jika login: **chip peran** + tautan **"Kembali ke dashboard"** + menu pengguna (Profil, Keluar).
 Mobile: tombol menu → panel penuh.
 
-### Sidebar Pencari Jasa (`config/navigation.ts`)
-Dashboard · Pekerjaan saya · **+ Buat pekerjaan** (tombol menonjol) · Kontrak & berjalan · Pembayaran · Riwayat · Profil · Notifikasi *(opsional)*
-
-### Sidebar Vendor
-Dashboard · Jelajah pekerjaan (→ `/jobs`) · Penawaran saya · Kontrak saya · Pembayaran · Riwayat · Profil · Notifikasi *(opsional)*
+### Sidebar & Navigasi Ruang Kerja (`config/navigation.ts`, CR-08)
+- **Desktop Sidebar (248px):** judul ruang beraksen peran, item berubin modul (Pasir/Teluk/Karat/Kabut), tinggi 44px, badge hitungan kanan, tombol aksi utama peran (**+ Buat pekerjaan** untuk Pencari Jasa / **Cari pekerjaan** untuk Vendor), dan tombol **Arti warna dan ikon** (`Legend`).
+  - *Pencari Jasa:* Lelang (Dashboard · Pekerjaan saya) · Kerja sama (Kontrak & berjalan) · Keuangan (Pembayaran) · Lainnya (Riwayat · Profil · Notifikasi).
+  - *Vendor:* Cari & tawar (Dashboard · Jelajah pekerjaan · Penawaran saya) · Kerja sama (Kontrak saya) · Keuangan (Pembayaran) · Lainnya (Riwayat · Profil · Notifikasi).
+- **Topbar (64px):** breadcrumb di kiri; chip peran, lonceng notifikasi berbadge, dan menu avatar di kanan.
+- **Mobile (`BottomTabBar`):** 4 tujuan utama + tab **Lainnya** (membuka laci berisi Riwayat, Profil, Notifikasi, dan Legenda). Badge tampil di tab.
 
 ## 3. Spesifikasi Halaman
 
@@ -178,7 +179,7 @@ Tampilkan & ubah: jenis profil (tidak berubah setelah dibuat — tampilkan read-
 **Halaman `/…/payments`:** tabel per kontrak: pekerjaan, pihak lawan, nilai kontrak, terkonfirmasi, sisa, tahap berikutnya + tombol "Buka kontrak". Memakai `payments_summary`.
 
 ### 3.14 Dashboard
-Widget per peran (dokumen §7.2 & §7.4); lihat `design.md` §7.5. Setiap widget punya EmptyState bila kosong dan tautan ke daftar terkait. Urutan: **Perlu tindakan Anda** dulu.
+Sapaan + ringkasan satu kalimat → **Perlu tindakan Anda** (urut prioritas `lib/priority.ts`) → visual khas peran (`PipelineRail` untuk Pencari Jasa; `PriceGapBar` untuk Vendor) → daftar ringkas (`RichRow`) → kolom samping (Uang bila tersedia + Aktivitas terbaru). Setiap bagian punya EmptyState per modul.
 
 ### 3.15 Notifikasi *(opsional)*
 Ikon lonceng di topbar (badge jumlah belum dibaca) + halaman daftar; klik membuka objek terkait (`related_type`/`related_id`) dan memanggil `POST /notifications/{id}/read`.

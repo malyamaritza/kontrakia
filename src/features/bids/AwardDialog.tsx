@@ -120,14 +120,14 @@ export function AwardDialog({
         {/* Ringkasan Bid Terpilih */}
         <div className="p-4 rounded-card bg-paper-sunken border border-line space-y-2 text-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-ink-soft">
-              Vendor Terpilih
+            <span className="text-xs font-semibold text-ink-soft">
+              Vendor terpilih
             </span>
             <span className="text-xs font-medium text-ink-soft">
               {selectedBid.vendor?.location || 'Lokasi tidak dicantumkan'}
             </span>
           </div>
-          <div className="flex items-baseline justify-between">
+          <div className="flex items-baseline justify-between gap-3">
             <div>
               <p className="font-display font-bold text-base text-ink">
                 {selectedBid.vendor?.display_name || 'Vendor'}
@@ -136,9 +136,9 @@ export function AwardDialog({
                 Tipe: {selectedBid.vendor?.entity_type === 'business' ? 'Badan Usaha' : 'Perorangan'}
               </p>
             </div>
-            <div className="text-right">
-              <span className="text-xs text-ink-soft block">Nilai Penawaran</span>
-              <span className="font-mono font-bold text-lg text-brand-700">
+            <div className="text-right shrink-0">
+              <span className="text-xs text-ink-soft block">Nilai penawaran</span>
+              <span className="font-display font-bold text-lg text-ink tabular-nums">
                 <MoneyText amount={selectedBid.amount} />
               </span>
             </div>
@@ -205,16 +205,16 @@ export function AwardDialog({
             {/* Opsi DP Persentase Bebas */}
             <div
               onClick={() => setPaymentScheme('dp_percentage')}
-              className={`p-4 rounded-card border-2 cursor-pointer transition-all ${
+              className={`p-4 rounded-card border cursor-pointer transition-all ${
                 paymentScheme === 'dp_percentage'
-                  ? 'border-brand-600 bg-brand-50/40'
+                  ? 'border-accent bg-accent/5 ring-1 ring-accent/20'
                   : 'border-line hover:border-line-strong bg-paper'
               }`}
             >
               <div className="flex items-center justify-between mb-1.5">
                 <span className="font-bold text-sm text-ink">Uang Muka (DP) & Pelunasan</span>
                 {paymentScheme === 'dp_percentage' && (
-                  <CheckCircle className="w-4 h-4 text-brand-600" />
+                  <CheckCircle className="w-4 h-4 text-accent" />
                 )}
               </div>
               <p className="text-xs text-ink-soft mb-3">
@@ -261,7 +261,7 @@ export function AwardDialog({
                           }}
                           className={`px-2.5 py-1 text-xs font-semibold rounded-full border transition-colors ${
                             Number(dpPercent) === quickVal
-                              ? 'bg-brand-600 text-white border-brand-600'
+                              ? 'bg-accent text-white border-accent'
                               : 'bg-paper text-ink-soft border-line hover:border-line-strong hover:text-ink'
                           }`}
                         >
@@ -299,16 +299,16 @@ export function AwardDialog({
             {/* Opsi Pelunasan 100% */}
             <div
               onClick={() => setPaymentScheme('full_after_completion')}
-              className={`p-4 rounded-card border-2 cursor-pointer transition-all ${
+              className={`p-4 rounded-card border cursor-pointer transition-all ${
                 paymentScheme === 'full_after_completion'
-                  ? 'border-brand-600 bg-brand-50/40'
+                  ? 'border-accent bg-accent/5 ring-1 ring-accent/20'
                   : 'border-line hover:border-line-strong bg-paper'
               }`}
             >
               <div className="flex items-center justify-between mb-1.5">
                 <span className="font-bold text-sm text-ink">Pelunasan Penuh (100%)</span>
                 {paymentScheme === 'full_after_completion' && (
-                  <CheckCircle className="w-4 h-4 text-brand-600" />
+                  <CheckCircle className="w-4 h-4 text-accent" />
                 )}
               </div>
               <p className="text-xs text-ink-soft mb-3">

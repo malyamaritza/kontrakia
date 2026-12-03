@@ -114,8 +114,8 @@ export function BidderLeaderboard({ job }: BidderLeaderboardProps) {
                     <span
                       className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-mono font-bold shrink-0 ${
                         b.rank === 1
-                          ? 'bg-signal-accent text-white'
-                          : 'bg-paper-sunken text-ink-soft'
+                          ? 'bg-signal-accent text-ink'
+                          : 'bg-paper-sunken text-ink-soft border border-line'
                       }`}
                     >
                       {b.rank}
@@ -140,7 +140,7 @@ export function BidderLeaderboard({ job }: BidderLeaderboardProps) {
                           </Badge>
                         )}
                       </div>
-                      <div className="flex items-center gap-2 mt-1 text-[11px] text-ink-soft">
+                      <div className="flex items-center flex-wrap gap-x-2 gap-y-0.5 mt-1 text-[11px] text-ink-soft">
                         <DateText value={b.submitted_at} type="relative" />
                         {b.is_me && (
                           <span className="font-medium text-brand-700">

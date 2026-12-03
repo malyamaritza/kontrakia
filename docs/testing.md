@@ -155,3 +155,22 @@ Hanya fungsi murni (Vitest):
 4. Kedua pihak menyetujui kontrak → Pencari Jasa mencatat DP + bukti → Vendor mengonfirmasi.
 5. Vendor mengirim hasil → Pencari Jasa meminta perbaikan sekali → Vendor kirim ulang → hasil diterima.
 6. Pelunasan dicatat & dikonfirmasi → kontrak `closed`.
+
+## 12. Skenario Uji Visual Ruang Kerja (CR-08)
+
+| ID | Skenario | Hasil yang diharapkan |
+|---|---|---|
+| V-01 | Buka dashboard, lihat 5 detik, tutup mata, tanya: "apa yang paling mendesak?" | Bisa menjawab dari "Perlu tindakan" |
+| V-02 | Temukan pembayaran yang harus dikonfirmasi (Vendor) | < 10 detik |
+| V-03 | Ruang Pencari Jasa vs Vendor | Beda terasa dari kerangka (warna, chip, judul menu) tanpa membaca isi |
+| V-04 | Bedakan **status** dan **urgensi** pada satu baris | Pil lembut = status; kapsul isi/garis = urgensi |
+| V-05 | Simulasi buta warna (protanopia, deuteranopia) | Status dan urgensi tetap terbedakan lewat teks, ikon, bentuk |
+| V-06 | Lihat menu | Tiap bagian (Lelang, Kontrak, Pembayaran) punya warna ubin berbeda dan konsisten di judul halaman |
+| V-07 | Baris daftar | Ubin modul, status, urgensi, dan aksi utama terlihat jelas tanpa membaca teks kecil |
+| V-08 | Detail kontrak | "Giliran siapa" dan aksi utama langsung terlihat; ringkasan tetap terlihat saat scroll (desktop) |
+| V-09 | Layar 360px | Bar tab bawah, bilah aksi lengket, baris jadi kartu; tanpa scroll horizontal |
+| V-10 | Keyboard (Tab) | Fokus terlihat; sidebar, tab bawah, dialog dapat dioperasikan |
+| V-11 | Keadaan kosong, memuat, error | Konsisten dan membantu |
+| V-12 | Bandingkan perilaku sebelum/sesudah (alur T-xx utama di mock) | Identik |
+| V-13 | `git diff` pemeriksaan §2 CR-08 | Kosong atau dibenarkan |
+| V-14 | Landing `/` | Tidak berubah |

@@ -71,6 +71,9 @@ Status: `OPEN` / `DISEPAKATI` / `DITOLAK`. Saat disepakati, perbarui `api-contra
 | Q-28 | `needs_action[]` pada dashboard (CR-05) | Kedua endpoint dashboard mengembalikan `needs_action: ActionItem[]` | Menggantikan penurunan sisi klien untuk daftar "Perlu tindakan Anda" | OPEN | Usulan CR-05 |
 | Q-29 | Peristiwa notifikasi server-side (CR-05) | Notifikasi dibuat server-side untuk peristiwa bid baru, terlampaui, lelang ditutup, terpilih, kontrak menunggu/aktif, progres/hasil, revisi, pembayaran | Daftar lengkap di CR-05 §4.3 | OPEN | Usulan CR-05 |
 | Q-30 | Statistik kategori pada `GET /categories` (CR-04) | Tambah field opsional `open_jobs_count: number` dan `lowest_current_amount: number \| null` | Jika belum tersedia di backend, kartu bento kategori menyembunyikan angkanya | OPEN | Usulan CR-04 |
+| Q-31 | Hitungan tab `counts_by_status` pada daftar (CR-08) | Endpoint `GET /requester/jobs`, `GET /vendor/bids`, `GET /contracts` mengembalikan `meta.counts_by_status` per tab status | Saat ini tab hanya menampilkan jumlah pada tab aktif dari `meta.total` | OPEN | Usulan CR-08 |
+| Q-32 | Ringkasan keuangan `payments_summary` di dashboard (CR-08) | Endpoint `GET /requester/dashboard` & `GET /vendor/dashboard` mengembalikan `payments_summary` (`total_confirmed`, `pending_amount`, `pending_count`) | Widget "Uang" di dashboard disembunyikan sementara sampai field tersedia | OPEN | Usulan CR-08 |
+| Q-33 | Hitungan lengkap `PipelineRail` dashboard Pencari Jasa (CR-08) | Endpoint `GET /requester/dashboard` mengembalikan `draft_jobs_count` dan `completed_contracts_count` | Saat ini tahapan Draft & Selesai pada `PipelineRail` menampilkan `—` | OPEN | Usulan CR-08 |
 
 ## 5. Rekonsiliasi Saat Integrasi (S10-02)
 

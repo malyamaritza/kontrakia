@@ -1,6 +1,7 @@
 # CR-05 — Interface Lebih Intuitif: Identitas Peran, Urgensi & Kepentingan, Badge Notifikasi
 
 - **Status:** DONE
+- **Catatan:** tampilan bagian ini digantikan sebagian oleh CR-08 (tampilan). Perilaku (prioritas, badge, giliran siapa) tetap seperti di sini.
 - **Dibuat:** 2026-11-25
 - **Branch:** `cr/05-role-identity-priority-badges` · **Tag rollback:** `pre-cr-05`
 - **Jenis:** tampilan + perilaku UI + endpoint notifikasi/dashboard (berdampak ke backend)

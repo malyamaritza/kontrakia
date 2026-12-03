@@ -1,9 +1,10 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Card } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { UrgencyChip } from '@/components/shared/UrgencyChip'
-import { ImportanceMark } from '@/components/shared/ImportanceMark'
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/Button';
+import { UrgencyChip } from '@/components/shared/UrgencyChip';
+import { ImportanceMark } from '@/components/shared/ImportanceMark';
+import { SectionHeader } from '@/components/shared/SectionHeader';
+import { Legend } from '@/components/shared/Legend';
 import {
   getUrgency,
   getImportance,
@@ -11,12 +12,13 @@ import {
   formatActionTime,
   type ActionItem,
   type ActionKind,
-} from '@/lib/priority'
-import { HelpCircle, CheckCircle2 } from 'lucide-react'
+} from '@/lib/priority';
+import { CheckCircle2 } from 'lucide-react';
+import { cn } from '@/lib/cn';
 
 interface NeedsActionListProps {
-  items: ActionItem[]
-  now?: number
+  items: ActionItem[];
+  now?: number;
 }
 
 const ACTION_BUTTON_LABEL: Record<ActionKind, string> = {
@@ -29,72 +31,59 @@ const ACTION_BUTTON_LABEL: Record<ActionKind, string> = {
   fix_revision: 'Perbaiki hasil',
   auction_closing: 'Lihat lelang',
   outbid: 'Tawar lagi',
-}
+};
 
 export function NeedsActionList({ items, now }: NeedsActionListProps) {
-  const [legendOpen, setLegendOpen] = useState(false)
-  const [defaultNow] = useState(() => Date.now())
-  const currentNow = now ?? defaultNow
-  const sorted = sortActionItems(items, currentNow)
+  const [defaultNow] = useState(() => Date.now());
+  const currentNow = now ?? defaultNow;
+  const sorted = sortActionItems(items, currentNow);
 
   return (
     <section className="space-y-3" aria-label="Perlu tindakan Anda">
-      <div className="flex items-center justify-between gap-2 flex-wrap">
-        <h2 className="font-display font-bold text-lg text-ink">Perlu tindakan Anda</h2>
-        <button
-          type="button"
-          onClick={() => setLegendOpen((v) => !v)}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-soft hover:text-ink transition-colors"
-          aria-expanded={legendOpen}
-        >
-          <HelpCircle className="w-3.5 h-3.5" />
-          <span>Arti warna dan ikon</span>
-        </button>
-      </div>
-
-      {legendOpen && (
-        <Card className="p-4 bg-paper-sunken border border-line text-xs space-y-2">
-          <p className="font-semibold text-ink">Panduan Prioritas</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-ink-soft">
-            <div>
-              <strong className="text-ink">Urgensi (kapan):</strong> Segera (&lt; 1 jam / ≥ 48 jam), Hari ini (&lt; 24 jam / ≥ 12 jam), Beberapa hari (≤ 7 hari), Santai (&gt; 7 hari).
-            </div>
-            <div>
-              <strong className="text-ink">Kepentingan (dampak):</strong> Menyangkut uang &amp; Mengikat kerja sama diberi tepi tebal 2px.
-            </div>
-          </div>
-        </Card>
-      )}
+      <SectionHeader
+        module="activity"
+        title="Perlu tindakan Anda"
+        description={
+          sorted.length > 0
+            ? 'Diurutkan dari tenggat tercepat dan dampak paling penting.'
+            : 'Semua pekerjaan dan kontrak berjalan lancar.'
+        }
+        action={<Legend align="right" />}
+      />
 
       {sorted.length === 0 ? (
-        <Card className="p-6 text-center text-xs text-ink-soft flex flex-col items-center gap-2">
-          <CheckCircle2 className="w-6 h-6 text-brand-600" />
-          <p>Tidak ada yang perlu Anda kerjakan sekarang.</p>
-        </Card>
+        <div className="rounded-card border border-line bg-surface p-6 text-center text-xs text-ink-soft flex flex-col items-center gap-2">
+          <CheckCircle2 className="w-6 h-6 text-accent-fg" />
+          <p className="font-medium text-ink">Tidak ada yang perlu Anda kerjakan sekarang.</p>
+        </div>
       ) : (
         <div className="space-y-2.5">
           {sorted.map((item) => {
-            const urgency = getUrgency(item, currentNow)
-            const importance = getImportance(item.kind)
-            const isHighImportance = importance === 'money' || importance === 'commitment'
-            const timeText = formatActionTime(item, currentNow)
+            const urgency = getUrgency(item, currentNow);
+            const importance = getImportance(item.kind);
+            const isHighImportance =
+              importance === 'money' || importance === 'commitment';
+            const timeText = formatActionTime(item, currentNow);
 
             return (
-              <Card
+              <div
                 key={item.id}
-                className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-                  isHighImportance ? 'border-2 border-ink/25' : 'border border-line'
-                }`}
+                className={cn(
+                  'rounded-card bg-surface p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors',
+                  isHighImportance ? 'border border-ink/40' : 'border border-line',
+                )}
               >
                 <div className="space-y-1.5 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <UrgencyChip urgency={urgency} />
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <UrgencyChip urgency={urgency} timeLabel={timeText ?? undefined} />
                     <ImportanceMark importance={importance} />
-                    {timeText && (
-                      <span className="text-xs text-ink-soft">· {timeText}</span>
-                    )}
                   </div>
-                  <p className={`text-sm text-ink truncate ${isHighImportance ? 'font-semibold' : 'font-medium'}`}>
+                  <p
+                    className={cn(
+                      'text-sm sm:text-base text-ink truncate',
+                      isHighImportance ? 'font-semibold' : 'font-medium',
+                    )}
+                  >
                     {item.title}
                   </p>
                   {item.counterpart_name && (
@@ -105,15 +94,19 @@ export function NeedsActionList({ items, now }: NeedsActionListProps) {
                 </div>
 
                 <Link to={item.href} className="shrink-0">
-                  <Button variant="primary" size="sm" className="w-full sm:w-auto">
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    className="w-full sm:w-auto bg-accent border-transparent text-white hover:opacity-90"
+                  >
                     {ACTION_BUTTON_LABEL[item.kind]}
                   </Button>
                 </Link>
-              </Card>
-            )
+              </div>
+            );
           })}
         </div>
       )}
     </section>
-  )
+  );
 }

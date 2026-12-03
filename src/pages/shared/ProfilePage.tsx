@@ -61,32 +61,33 @@ export function ProfilePage() {
   }
 
   return (
-    <div className="space-y-6 max-w-2xl">
+    <div className="space-y-6 max-w-3xl">
       <PageHeader
-        title="Profil Akun"
+        title="Profil akun"
         description="Kelola informasi publik dan data kontak akun Anda."
+        module="profile"
       />
 
-      <div className="bg-surface border border-line rounded-card p-6 md:p-8 space-y-6 shadow-xs">
+      <div className="bg-surface border border-line rounded-card p-6 md:p-8 space-y-6">
         {/* Read-only account overview */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-6 border-b border-line text-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-card bg-paper-sunken border border-line text-sm">
           <div>
-            <span className="text-xs font-semibold text-ink-soft">Nama Pengguna</span>
-            <p className="font-semibold text-ink">{user.name}</p>
+            <span className="text-xs font-medium text-ink-soft">Nama pengguna</span>
+            <p className="font-semibold text-ink mt-0.5">{user.name}</p>
           </div>
           <div>
-            <span className="text-xs font-semibold text-ink-soft">Alamat Email</span>
-            <p className="font-semibold text-ink">{user.email}</p>
+            <span className="text-xs font-medium text-ink-soft">Alamat email</span>
+            <p className="font-semibold text-ink mt-0.5">{user.email}</p>
           </div>
           <div>
-            <span className="text-xs font-semibold text-ink-soft">Peran Akun</span>
-            <p className="font-semibold text-ink capitalize">
+            <span className="text-xs font-medium text-ink-soft">Peran akun</span>
+            <p className="font-semibold text-ink mt-0.5">
               {user.role === 'requester' ? 'Pencari Jasa' : 'Vendor'}
             </p>
           </div>
           <div>
-            <span className="text-xs font-semibold text-ink-soft">Tipe Entitas</span>
-            <p className="font-semibold text-ink capitalize">
+            <span className="text-xs font-medium text-ink-soft">Tipe entitas</span>
+            <p className="font-semibold text-ink mt-0.5">
               {user.profile.entity_type === 'individual' ? 'Perorangan' : 'Badan Usaha'}
             </p>
           </div>
@@ -94,6 +95,7 @@ export function ProfilePage() {
 
         {/* Edit Profile Form */}
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <h2 className="font-display font-semibold text-base text-ink">Informasi yang ditampilkan</h2>
           <FormField
             label={user.profile.entity_type === 'individual' ? 'Nama Panggilan / Publik' : 'Nama Badan Usaha / Toko'}
             error={errors.display_name?.message}

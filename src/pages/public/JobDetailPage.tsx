@@ -6,10 +6,11 @@ import { PriceTag } from '@/components/shared/PriceTag'
 import { DateText } from '@/components/shared/DateText'
 import { FileLink } from '@/components/shared/FileLink'
 import { Button } from '@/components/ui/Button'
-import { Spinner } from '@/components/ui/Spinner'
+import { Skeleton } from '@/components/ui/Skeleton'
 import { NotFoundState } from '@/components/shared/StateComponents'
 import { BidPanel } from '@/features/bids/BidPanel'
 import { BidderLeaderboard } from '@/features/bids/BidderLeaderboard'
+import { StickyActionBar } from '@/components/shared/StickyActionBar'
 import { getSchemeLabel } from '@/lib/payment'
 import { ArrowLeft, MapPin, Calendar, Tag, ShieldCheck, User } from 'lucide-react'
 
@@ -21,8 +22,12 @@ export function JobDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <Spinner size="lg" />
+      <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-8 space-y-6" aria-busy="true">
+        <Skeleton className="h-10 w-2/3" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <Skeleton className="lg:col-span-8 h-96 rounded-card" />
+          <Skeleton className="lg:col-span-4 h-80 rounded-card" />
+        </div>
       </div>
     )
   }
@@ -40,9 +45,13 @@ export function JobDetailPage() {
   }
 
   const isOwner = user?.role === 'requester' && user.id === job.requester_id
+  const canVendorBid = user?.role === 'vendor' && job.status === 'open'
 
   return (
-    <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-8 space-y-6">
+    <div
+      data-role={user?.role}
+      className="max-w-[1200px] mx-auto px-5 md:px-8 py-8 pb-24 lg:pb-12 space-y-6"
+    >
       {/* Back button link */}
       <div>
         <Link
@@ -89,7 +98,7 @@ export function JobDetailPage() {
       {/* Main Two-Column Layout (Mobile: panel kanan di atas) */}
       <div className="flex flex-col lg:grid lg:grid-cols-12 gap-8">
         {/* Right side panel (Cols 4) - rendered first in DOM for mobile order */}
-        <div className="order-1 lg:order-2 lg:col-span-4 space-y-6">
+        <div id="panel-penawaran" className="order-1 lg:order-2 lg:col-span-4 space-y-6 lg:sticky lg:top-24">
           <PriceTag
             amount={job.current_lowest_amount}
             bidsCount={job.bids_count}
@@ -105,18 +114,18 @@ export function JobDetailPage() {
         </div>
 
         {/* Left side details (Cols 8) */}
-        <div className="order-2 lg:order-1 lg:col-span-8 space-y-8">
+        <div className="order-2 lg:order-1 lg:col-span-8 space-y-6">
           {/* Deskripsi */}
-          <section className="bg-surface border border-line rounded-card p-6 space-y-3 shadow-xs">
-            <h2 className="font-display font-bold text-lg text-ink">Deskripsi Kebutuhan</h2>
+          <section className="bg-surface border border-line rounded-card p-6 space-y-3">
+            <h2 className="font-sans font-semibold text-base text-ink">Deskripsi kebutuhan</h2>
             <p className="text-sm text-ink-soft leading-relaxed whitespace-pre-line">
               {job.description}
             </p>
           </section>
 
           {/* Ruang Lingkup */}
-          <section className="bg-surface border border-line rounded-card p-6 space-y-3 shadow-xs">
-            <h2 className="font-display font-bold text-lg text-ink">Ruang Lingkup Pekerjaan</h2>
+          <section className="bg-surface border border-line rounded-card p-6 space-y-3">
+            <h2 className="font-sans font-semibold text-base text-ink">Ruang lingkup pekerjaan</h2>
             <p className="text-sm text-ink-soft leading-relaxed whitespace-pre-line">
               {job.scope_of_work}
             </p>
@@ -164,6 +173,26 @@ export function JobDetailPage() {
           </section>
         </div>
       </div>
+
+      {canVendorBid && (
+        <StickyActionBar
+          bottomClassName="bottom-0"
+          label={job.title}
+          sublabel={`${job.bids_count ?? 0} penawar masuk`}
+          action={
+            <Button
+              variant="primary"
+              size="sm"
+              className="bg-accent border-transparent text-white hover:opacity-90"
+              onClick={() =>
+                document.getElementById('panel-penawaran')?.scrollIntoView({ behavior: 'smooth' })
+              }
+            >
+              Ajukan penawaran
+            </Button>
+          }
+        />
+      )}
     </div>
   )
 }

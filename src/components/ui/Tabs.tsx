@@ -32,15 +32,15 @@ export function Tabs({ items, activeId, onChange, className }: TabsProps) {
             {item.count !== undefined && (
               <span
                 className={cn(
-                  'rounded-full px-2 py-0.5 text-xs',
-                  isActive ? 'bg-brand-50 text-brand-700' : 'bg-neutral-bg text-ink-soft'
+                  'rounded-full px-2 py-0.5 text-xs tabular-nums',
+                  isActive ? 'bg-accent-soft text-accent-fg font-semibold' : 'bg-neutral-bg text-ink-soft'
                 )}
               >
                 {item.count}
               </span>
             )}
             {isActive && (
-              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-600 rounded-full" />
+              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full" />
             )}
           </button>
         )
