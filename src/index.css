@@ -36,6 +36,16 @@
   --color-info-bg:    #E6EEFB;  --color-info-fg:    #1E4A94;
   --color-neutral-bg: #EBEEEA;  --color-neutral-fg: #4F5F56;
 
+  /* CR-08 Module Tiles */
+  --color-mod-sand-bg: #F1E6CC; --color-mod-sand-fg: #6B4E12;
+  --color-mod-bay-bg:  #D5E8E6; --color-mod-bay-fg:  #0F5C57;
+  --color-mod-rust-bg: #F3DACB; --color-mod-rust-fg: #8A3B12;
+  --color-mod-mist-bg: #E7EAE6; --color-mod-mist-fg: #4F5F56;
+
+  /* CR-08 Urgency Capsules */
+  --color-urgency-today-bg:    #EE7B30; --color-urgency-today-fg:    #10241A;
+  --color-urgency-critical-bg: #C0261B; --color-urgency-critical-fg: #FFFFFF;
+
   --radius-chip: 0.5rem;
   --radius-field: 0.75rem;
   --radius-card: 1.25rem;

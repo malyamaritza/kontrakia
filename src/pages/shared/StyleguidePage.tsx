@@ -81,6 +81,7 @@ export function StyleguidePage() {
           { id: 'shared', label: '2. Komponen Shared & PriceTag' },
           { id: 'dialogs', label: '3. Dialog & File Upload' },
           { id: 'states', label: '4. State Halaman' },
+          { id: 'cr08', label: '5. Token Ruang Kerja (CR-08)' },
         ]}
         activeId={activeTab}
         onChange={setActiveTab}
@@ -371,6 +372,88 @@ export function StyleguidePage() {
                 description="Pekerjaan dengan ID tersebut mungkin sudah dihapus atau tautan tidak tepat."
                 action={{ label: 'Jelajah Pekerjaan Lain', onClick: () => toast.info('Buka katalog') }}
               />
+            </div>
+          </section>
+        </div>
+      )}
+
+      {activeTab === 'cr08' && (
+        <div className="space-y-10">
+          <section className="space-y-4">
+            <h2 className="font-display text-xl font-bold">Ubin Modul (Bagian)</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="rounded-card border border-line bg-surface p-4 flex items-center gap-3">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-field bg-mod-sand-bg text-mod-sand-fg font-semibold text-sm">
+                  L
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-ink">Pasir (Sand)</p>
+                  <p className="text-xs text-ink-soft">Lelang & pekerjaan</p>
+                </div>
+              </div>
+              <div className="rounded-card border border-line bg-surface p-4 flex items-center gap-3">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-field bg-mod-bay-bg text-mod-bay-fg font-semibold text-sm">
+                  K
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-ink">Teluk (Bay)</p>
+                  <p className="text-xs text-ink-soft">Kontrak & berjalan</p>
+                </div>
+              </div>
+              <div className="rounded-card border border-line bg-surface p-4 flex items-center gap-3">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-field bg-mod-rust-bg text-mod-rust-fg font-semibold text-sm">
+                  P
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-ink">Karat (Rust)</p>
+                  <p className="text-xs text-ink-soft">Pembayaran</p>
+                </div>
+              </div>
+              <div className="rounded-card border border-line bg-surface p-4 flex items-center gap-3">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-field bg-mod-mist-bg text-mod-mist-fg font-semibold text-sm">
+                  A
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-ink">Kabut (Mist)</p>
+                  <p className="text-xs text-ink-soft">Aktivitas & lainnya</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="font-display text-xl font-bold">Kapsul Urgensi Berbobot</h2>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-soft">
+                Santai
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-ink px-2.5 py-1 text-xs font-semibold text-ink">
+                Beberapa hari
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-urgency-today-bg px-2.5 py-1 text-xs font-semibold text-urgency-today-fg">
+                Hari ini
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-urgency-critical-bg px-2.5 py-1 text-xs font-semibold text-urgency-critical-fg">
+                Segera
+              </span>
+            </div>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="font-display text-xl font-bold">Aksen Peran</h2>
+            <div className="flex flex-wrap gap-4">
+              <div data-role="requester" className="rounded-card border border-line bg-surface p-4 space-y-2">
+                <span className="inline-flex items-center rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-fg">
+                  Pencari Jasa (Hutan)
+                </span>
+                <p className="text-xs text-ink-soft">Kerangka & tombol utama memakai var(--accent).</p>
+              </div>
+              <div data-role="vendor" className="rounded-card border border-line bg-surface p-4 space-y-2">
+                <span className="inline-flex items-center rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-fg">
+                  Vendor (Anggur)
+                </span>
+                <p className="text-xs text-ink-soft">Kerangka & tombol utama memakai var(--accent).</p>
+              </div>
             </div>
           </section>
         </div>
