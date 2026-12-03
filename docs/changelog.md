@@ -153,3 +153,16 @@ Satu CR per sesi. Gabungkan (merge) ke branch utama sebelum memulai CR berikutny
 **Commit:** 0572bd5..fe30cc2 (dan commit finalisasi CR2-11)
 **Verifikasi:** Skenario T-15a–T-15f, T-14 lolos; 19 unit test lolos; typecheck, lint, build lulus.
 **Rollback:** `git revert` rentang commit atau `git reset --hard pre-cr-02`
+
+## [CR-08] Redesain Tampilan Ruang Pencari Jasa & Vendor — 2026-12-03
+**Jenis:** tampilan (tanpa perubahan logika/API)
+**Ringkasan:** Memperbarui seluruh antarmuka ruang Pencari Jasa dan Vendor dengan identitas peran yang jelas (hijau hutan vs nila), sistem warna modul (Pasir, Teluk, Karat, Kabut), `PipelineRail` dan `PriceGapBar` di dashboard, `RichRow` di halaman daftar, tata letak detail `8+4` dengan `SummaryPanel` lengket, pratinjau katalog pada `JobForm`, ilustrasi garis SVG per modul, serta perapian hierarki 4 dialog tanpa mengubah perilaku.
+**Perubahan:**
+- Ditambah: `ModuleTile`, `UrgencyChip`, `ImportanceMark`, `SectionHeader`, `Legend`, `PipelineRail`, `PriceGapBar`, `RichRow`, `SummaryPanel`, `StickyActionBar`, serta tangkapan layar review `docs/dashboard-review/G1..G4/`.
+- Diubah: `Sidebar`, `Topbar`, `PageHeader`, `BottomTabBar`, `Navbar` (chip ruang saat login), `RequesterDashboardPage`, `VendorDashboardPage`, seluruh halaman daftar & detail, `JobForm` (4 seksi + pratinjau `JobCard`), `ProfilePage`, `NotificationsPage` (timestamp relatif), `StateComponents`, serta tampilan 4 dialog.
+- Dihapus: 4 kartu statistik identik di dashboard, blok duplikat tindakan, dan kode hex di `CategoryImage`.
+**Dampak API/backend:** Tidak mengubah kontrak saat ini; menambah usulan opsional `Q-31`–`Q-33` (`counts_by_status`, `payments_summary` dashboard, `draft_jobs_count`/`completed_contracts_count`).
+**Dokumen yang diperbarui:** `docs/changes/CR-08-dashboard-ui-redesign.md`, `docs/backend-sync.md`, `docs/progress.md`, `docs/changelog.md`.
+**Commit:** `85d0e3f`..HEAD pada branch `cr/08-dashboard-ui` (menunggu Gerbang G4 sebelum merge).
+**Verifikasi:** 7 file / 25 unit test lulus, `typecheck`/`lint`/`build` lulus, `git diff` batas §2 & landing `/` kosong, audit G4 (`1440`/`768`/`360`, keyboard, protanopia/deuteranopia), skor sementara checklist `22/24`.
+**Rollback:** `git reset --hard pre-cr-08`

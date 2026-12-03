@@ -266,8 +266,8 @@ Protokol tinjau: bila Playwright tersedia, tangkap setiap halaman × peran × (1
 |---|---|---|---|
 | CR8-11 | Form pekerjaan berseksi (Pekerjaan · Lokasi & waktu · Harga & lelang · Lampiran) dengan pratinjau "tampilan di katalog" (memakai `JobCard` yang ada); Profil; Notifikasi; Riwayat; keadaan kosong/memuat/error per modul dengan ilustrasi garis | Konsisten antar halaman | DONE |
 | CR8-12 | Audit konsistensi: tidak ada hex di komponen, semua status lewat `StatusBadge`, semua urgensi lewat `UrgencyChip`, warna modul hanya di tempat yang diizinkan (§3.5) | `grep` bersih | DONE |
-| CR8-13 | Audit: kontras, simulasi buta warna (DevTools → Rendering → Emulate vision deficiencies), 360/768/1440, keyboard, pemeriksaan batas logika (§2), unit test + `typecheck`/`lint`/`build`, landing tidak berubah | Semua poin terpenuhi atau dicatat | TODO |
-| CR8-14 | Tinjau: tangkapan layar matriks, `references/review-checklist.md` (skor sementara), changelog, `progress.md` §7. **BERHENTI (G4)** | Skor + temuan jujur | TODO |
+| CR8-13 | Audit: kontras, simulasi buta warna (DevTools → Rendering → Emulate vision deficiencies), 360/768/1440, keyboard, pemeriksaan batas logika (§2), unit test + `typecheck`/`lint`/`build`, landing tidak berubah | Semua poin terpenuhi atau dicatat | DONE |
+| CR8-14 | Tinjau: tangkapan layar matriks, `references/review-checklist.md` (skor sementara), changelog, `progress.md` §7. **BERHENTI (G4)** | Skor + temuan jujur | DONE |
 
 ## 12. Skenario Uji Visual (dilakukan pemilik proyek)
 
@@ -354,6 +354,41 @@ Breadcrumb → [Pasir] PageHeader (Judul · StatusBadge) → NextStepBanner
 - **Dihindari:** 0 kartu statistik 4-kotak identik, 0 duplikasi blok tindakan, 0 chart hiasan, 0 emoji, 0 huruf kapital semua di label, 0 outline tebal yang mengganggu, 0 elemen overflow keluar garis.
 - **Catatan data potensial:** jika `payments_summary` total atau hitungan `draft_jobs_count` / `completed_contracts_count` belum tersedia di payload dashboard saat implementasi, elemen terkait disembunyikan/diberi `—` tanpa menghitung ulang di frontend.
 
-## 14. Catatan Pelaksanaan (diisi agent)
+## 14. Catatan Pelaksanaan & Hasil Audit (CR8-12 s.d. CR8-14)
 
-_…_
+### 14.1 Audit Konsistensi (CR8-12)
+- **Hex di komponen:** `CategoryImage.tsx` dibersihkan dari hex (`#F8EFEA`/`#EBF2F8`) menjadi token `bg-mod-sand-bg` / `bg-mod-bay-bg`. Sisa hex hanya pada SVG brand/ilustrasi statis (`Logo.tsx`, `CategoryIcons.tsx`). Komponen ruang kerja bersih 100%.
+- **Status & Urgensi:** Seluruh status memakai `StatusBadge` (42 pemakaian), seluruh urgensi memakai `UrgencyChip` (0 teks urgensi manual di luar `UrgencyChip.tsx`).
+- **Warna modul (`bg-mod-*`/`text-mod-*`):** Hanya digunakan di `ModuleTile`, `StateComponents` (ilustrasi empty state per modul), dan `StyleguidePage`.
+
+### 14.2 Audit Aksesibilitas, Responsif, dan Batas (CR8-13)
+- **Batas §2 & Landing `/`:** `git diff --name-only main...HEAD` pada `src/services/`, `src/mocks/`, `src/types/`, `lib/priority`, `permissions`, `config/typedConfirm`, `router`, `guards`, `hooks`, serta `src/features/landing` dan `HomePage.tsx` menghasilkan **0 perubahan**.
+- **Unit test & build:** `npx vitest run src` (**7 file, 25 test lulus**), `npm run typecheck`, `npm run lint`, `npm run build` semuanya lulus.
+- **Responsif (`360px`, `768px`, `1440px`) & Keyboard:** Seluruh halaman kedua ruang pada `360px` dan `1440px` memiliki **0 horizontal overflow** dan **0 page error**. Fokus keyboard `Tab` terlihat jelas di sidebar/aksi. Temuan jujur: halaman publik `/jobs/101` (`Navbar`) mengalami horizontal overflow `42px` pada lebar `768px` (`scrollW: 810, innerW: 768`).
+- **Simulasi buta warna:** Diverifikasi lewat CDP `Emulation.setEmulatedVisionDeficiency` (`deuteranopia` & `protanopia` pada `docs/dashboard-review/G4/audit-*.png`); `StatusBadge`, `UrgencyChip`, dan `ImportanceMark` tetap terbedakan lewat teks, ikon, dan bentuk.
+
+### 14.3 Skor Sementara (`references/review-checklist.md`)
+
+| # | Kriteria | Skor | Bukti / perbaikan |
+|---|---|---|---|
+| 1 | **Tes tukar** | 2 | Metafora lelang (`PipelineRail`, `PriceGapBar`, `BidderLeaderboard`, `ContractStepper`) khas Kontrakia |
+| 2 | **Hierarki** | 2 | Satu fokus utama per layar (`NeedsActionList`, `SummaryPanel`, 1 CTA utama per halaman detail) |
+| 3 | **Momen berani tunggal** | 2 | `PipelineRail` Pencari Jasa & `PriceGapBar` posisi tawar Vendor |
+| 4 | **Palet & token** | 2 | Token CSS peran (`--accent`), modul (`mod-*`), dan sinyal terpisah; `CategoryImage` dibersihkan dari hex |
+| 5 | **Tipografi** | 2 | `Bricolage Grotesque` + `Figtree` + `tabular-nums` pada angka Rupiah, sentence case konsisten |
+| 6 | **Tata letak & ritme** | 2 | Grid `8+4` di detail & form pekerjaan, kartu `RichRow` adaptif mobile, kepadatan ringan |
+| 7 | **Ilustrasi, gambar & ikon** | 2 | Ilustrasi garis SVG kecil per modul di `StateComponents`, ikon Lucide konsisten, tanpa emoji |
+| 8 | **Gerak bermakna** | 1 | Transisi fokus/hover halus dan menghormati `motion-reduce`; animasi minimal sesuai preferensi ringan |
+| 9 | **Interaksi** | 2 | Tab berhitungan, pratinjau `JobCard` langsung di `JobForm`, state loading/kosong/error lengkap |
+| 10 | **Copy & data realistis** | 2 | Bahasa Indonesia ramah, `DateText` relatif di notifikasi (menggantikan ISO mentah) |
+| 11 ★ | **Aksesibilitas** | 2 | Kontras rank #1 `BidderLeaderboard` diperbaiki (`text-ink`), `Tab` fokus jelas, aman buta warna |
+| 12 ★ | **Performa & responsif** | 1 | `360px` & `1440px` bersih (0 overflow), `ContractStepper` 360px diperbaiki; catatan kecil: `Navbar` publik overflow `42px` di `768px` |
+
+**Total sementara: 22 / 24** — Diajukan ke pemilik: **YA** (menunggu Gerbang G4).
+
+### 14.4 Status Uji Visual (V-01 s.d. V-14)
+- **Terverifikasi otomatis / inspeksi screenshot G1–G4:** **V-03** (identitas visual Pencari Jasa hijau vs Vendor nila), **V-04** (`StatusBadge` pil lembut vs `UrgencyChip` kapsul berbobot), **V-05** (simulasi deuteranopia & protanopia di `G4/audit-*.png`), **V-06** (ubin modul Pasir/Teluk/Karat/Kabut konsisten di sidebar & judul), **V-07** (`RichRow` di daftar), **V-08** (`NextStepBanner` + `SummaryPanel` lengket di `/requester/contracts/301`), **V-09** (360px `BottomTabBar`, `StickyActionBar`, kartu mobile tanpa scroll horizontal), **V-10** (jejak `Tab` keyboard), **V-11** (empty/error SVG per modul), **V-13** (`git diff` batas §2 kosong), **V-14** (landing `/` tidak berubah).
+- **Perlu diuji langsung oleh pemilik proyek (interaksi & waktu nyata):** **V-01** (uji lihat 5 detik lalu tutup mata), **V-02** (uji waktu < 10 detik temukan pembayaran Vendor dengan data pembayaran aktif), **V-12** (perbandingan alur T-xx interaktif penuh sebelum/sesudah).
+
+### 14.5 Usulan Data Baru untuk CR Berikutnya
+Dicatat di `docs/backend-sync.md` sebagai **Q-31** (`meta.counts_by_status` pada endpoint daftar), **Q-32** (`payments_summary` pada endpoint dashboard), dan **Q-33** (`draft_jobs_count` & `completed_contracts_count` untuk `PipelineRail`).
