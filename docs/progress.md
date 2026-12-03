@@ -188,4 +188,4 @@ Hal yang ambigu di dokumen, pilihan sederhana yang diambil, dan pertanyaan untuk
 | CR-06 | Validasi ketik (terima vendor/kontrak) | DONE | cr/06-typed-confirmation | 8/8 | 2026-11-27 |
 | CR-07 | Redesain Landing: Scroll Storytelling | DOING (G1) | cr/07-landing-scrollstory | 4/14 | |
 | CR-07 | Redesain landing: scroll storytelling | TODO | cr/07-landing-scrollstory | 0/14 | |
-| CR-08 | Redesain tampilan ruang Pencari Jasa & Vendor | DOING (CR8-04) | cr/08-dashboard-ui | 4/14 | |
+| CR-08 | Redesain tampilan ruang Pencari Jasa & Vendor | DOING (G1) | cr/08-dashboard-ui | 5/14 | |
