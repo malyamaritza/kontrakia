@@ -122,3 +122,4 @@ export function BottomTabBar({ role, onOpenMore }: BottomTabBarProps) {
     </nav>
   );
 }
+
