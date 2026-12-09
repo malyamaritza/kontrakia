@@ -17,6 +17,7 @@ interface AwardDialogProps {
   jobId: number
   selectedBid: Bid | null
   lowestBidAmount: number | null
+  jobPaymentScheme?: PaymentScheme
 }
 
 export function AwardDialog({
@@ -25,12 +26,13 @@ export function AwardDialog({
   jobId,
   selectedBid,
   lowestBidAmount,
+  jobPaymentScheme = 'dp_percentage',
 }: AwardDialogProps) {
   const navigate = useNavigate()
   const awardMutation = useAwardJob()
   const reasonId = useId()
 
-  const [paymentScheme, setPaymentScheme] = useState<PaymentScheme>('dp_percentage')
+  const paymentScheme = jobPaymentScheme
   const [dpPercent, setDpPercent] = useState<number | string>(DEFAULT_DP_PERCENT)
   const [dpPercentError, setDpPercentError] = useState<string | null>(null)
   const [skipReason, setSkipReason] = useState('')
@@ -196,27 +198,18 @@ export function AwardDialog({
           </div>
         )}
 
-        {/* Pilihan Skema Pembayaran */}
+        {/* Skema Pembayaran (mengikuti skema yang sudah ditentukan pada pekerjaan) */}
         <div className="space-y-3">
           <label className="block text-sm font-bold text-ink">
-            Pilih Skema Pembayaran
+            Skema Pembayaran Pekerjaan
           </label>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {/* Opsi DP Persentase Bebas */}
-            <div
-              onClick={() => setPaymentScheme('dp_percentage')}
-              className={`p-4 rounded-card border cursor-pointer transition-all ${
-                paymentScheme === 'dp_percentage'
-                  ? 'border-accent bg-accent/5 ring-1 ring-accent/20'
-                  : 'border-line hover:border-line-strong bg-paper'
-              }`}
-            >
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="font-bold text-sm text-ink">Uang Muka (DP) & Pelunasan</span>
-                {paymentScheme === 'dp_percentage' && (
+          <div className="grid grid-cols-1 gap-3">
+            {paymentScheme === 'dp_percentage' ? (
+              <div className="p-4 rounded-card border border-accent bg-accent/5 ring-1 ring-accent/20">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="font-bold text-sm text-ink">Uang Muka (DP) & Pelunasan</span>
                   <CheckCircle className="w-4 h-4 text-accent" />
-                )}
-              </div>
+                </div>
               <p className="text-xs text-ink-soft mb-3">
                 Pembayaran dua tahap: DP di awal dan pelunasan setelah pekerjaan selesai &
                 disetujui.
@@ -295,39 +288,30 @@ export function AwardDialog({
                 </div>
               </div>
             </div>
-
-            {/* Opsi Pelunasan 100% */}
-            <div
-              onClick={() => setPaymentScheme('full_after_completion')}
-              className={`p-4 rounded-card border cursor-pointer transition-all ${
-                paymentScheme === 'full_after_completion'
-                  ? 'border-accent bg-accent/5 ring-1 ring-accent/20'
-                  : 'border-line hover:border-line-strong bg-paper'
-              }`}
-            >
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="font-bold text-sm text-ink">Pelunasan Penuh (100%)</span>
-                {paymentScheme === 'full_after_completion' && (
+            ) : (
+              <div className="p-4 rounded-card border border-accent bg-accent/5 ring-1 ring-accent/20">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="font-bold text-sm text-ink">Pelunasan Penuh (100%)</span>
                   <CheckCircle className="w-4 h-4 text-accent" />
-                )}
-              </div>
-              <p className="text-xs text-ink-soft mb-3">
-                Pembayaran penuh dilakukan satu kali setelah seluruh hasil pekerjaan selesai dan
-                Anda terima.
-              </p>
-              <div className="pt-2 border-t border-line text-xs space-y-1">
-                <div className="flex justify-between text-ink-soft">
-                  <span>Perkiraan Pelunasan:</span>
-                  <span className="font-mono font-semibold text-ink">
-                    <MoneyText amount={selectedBid.amount} />
-                  </span>
                 </div>
-                <div className="flex justify-between text-ink-soft">
-                  <span>Uang Muka (DP):</span>
-                  <span className="font-medium text-ink-soft">Tidak ada (Rp0)</span>
+                <p className="text-xs text-ink-soft mb-3">
+                  Pembayaran penuh dilakukan satu kali setelah seluruh hasil pekerjaan selesai dan
+                  Anda terima.
+                </p>
+                <div className="pt-2 border-t border-line text-xs space-y-1">
+                  <div className="flex justify-between text-ink-soft">
+                    <span>Perkiraan Pelunasan:</span>
+                    <span className="font-mono font-semibold text-ink">
+                      <MoneyText amount={selectedBid.amount} />
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-ink-soft">
+                    <span>Uang Muka (DP):</span>
+                    <span className="font-medium text-ink-soft">Tidak ada (Rp0)</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
           <p className="text-2xs text-ink-soft italic">
             * Nominal di atas merupakan angka perkiraan. Nominal final akan diterbitkan secara resmi

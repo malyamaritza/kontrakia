@@ -11,15 +11,16 @@ import { AwardDialog } from '@/features/bids/AwardDialog'
 import { ReasonDialog } from '@/components/shared/ReasonDialog'
 import { useNoAwardJob } from '@/features/contracts/hooks'
 import { toast } from 'sonner'
-import type { Bid, JobStatus } from '@/types/api'
+import type { Bid, JobStatus, PaymentScheme } from '@/types/api'
 import { Trophy, Check, MessageSquare, AlertCircle, XCircle } from 'lucide-react'
 
 interface BidListProps {
   jobId: number
   jobStatus: JobStatus
+  paymentScheme?: PaymentScheme
 }
 
-export function BidList({ jobId, jobStatus }: BidListProps) {
+export function BidList({ jobId, jobStatus, paymentScheme = 'dp_percentage' }: BidListProps) {
   const { data: bids = [], isLoading, isError, refetch } = useJobBids(jobId)
   const noAwardMutation = useNoAwardJob()
 
@@ -231,6 +232,7 @@ export function BidList({ jobId, jobStatus }: BidListProps) {
         jobId={jobId}
         selectedBid={selectedBidForAward}
         lowestBidAmount={lowestBidAmount}
+        jobPaymentScheme={paymentScheme}
       />
 
       {/* Dialog Tutup Tanpa Pemenang */}

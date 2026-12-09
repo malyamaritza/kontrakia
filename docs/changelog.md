@@ -166,3 +166,13 @@ Satu CR per sesi. Gabungkan (merge) ke branch utama sebelum memulai CR berikutny
 **Commit:** `85d0e3f`..HEAD pada branch `cr/08-dashboard-ui` (menunggu Gerbang G4 sebelum merge).
 **Verifikasi:** 7 file / 25 unit test lulus, `typecheck`/`lint`/`build` lulus, `git diff` batas §2 & landing `/` kosong, audit G4 (`1440`/`768`/`360`, keyboard, protanopia/deuteranopia), skor sementara checklist `22/24`.
 **Rollback:** `git reset --hard pre-cr-08`
+
+## [Revisi Business Rules & Countdown] — 2026-12-09
+**Jenis:** perubahan aturan + tampilan
+**Ringkasan:** Mengunci skema pembayaran pada `AwardDialog` agar mengikuti skema pekerjaan, menetapkan batas waktu memilih vendor 2×24 jam setelah lelang ditutup dan batas kirim bukti DP 24 jam setelah kontrak disetujui, serta menampilkan countdown berjalan (`HH:MM:SS`) pada seluruh aktivitas yang dibatasi waktu.
+**Perubahan:**
+- Diubah: `AwardDialog.tsx` & `BidList.tsx` & `RequesterJobDetailPage.tsx` (skema pembayaran otomatis mengikuti `job.payment_scheme`), `useCountdown.ts` & `Countdown.tsx` (format `HH:MM:SS` berjalan tiap detik), `RequesterJobDetailPage.tsx` (countdown evaluasi 2×24 jam), `ContractDetailPage.tsx` (countdown kirim bukti DP 24 jam).
+**Dampak API/backend:** `Q-34` (penegakan batas evaluasi 48 jam), `Q-35` (penegakan batas kirim bukti DP 24 jam), `Q-36` (penegakan batas pelunasan / pembayaran 100% 24 jam setelah `completed_at`), `Q-37` (batas persetujuan kontrak vendor 2×24 jam & aksi kedaluwarsa).
+**Dokumen yang diperbarui:** `docs/business-rules.md`, `docs/backend-sync.md`, `docs/changelog.md`.
+**Verifikasi:** `vitest` (7 file, 25 test), `typecheck`, `lint`, `build` lulus.
+_(Pembaruan lanjutan 2026-12-09: penambahan batas waktu pelunasan/pembayaran 100% 24 jam setelah pekerjaan selesai, batas waktu persetujuan kontrak vendor 2×24 jam beserta opsi perpanjang/batalkan kontrak/batalkan pekerjaan, serta penegasan visual `Countdown` `size="lg"` pada seluruh banner batas waktu.)_

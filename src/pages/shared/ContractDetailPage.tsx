@@ -22,6 +22,7 @@ import { WorkSubmissionForm } from '@/features/work/WorkSubmissionForm';
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
 import { TypedConfirmDialog } from '@/components/shared/TypedConfirmDialog';
 import { NextStepBanner } from '@/components/shared/NextStepBanner';
+import { Countdown } from '@/components/shared/Countdown';
 import { TYPED_CONFIRM } from '@/config/typedConfirm';
 import { ReasonDialog } from '@/components/shared/ReasonDialog';
 import { NotFoundState, ForbiddenState } from '@/components/shared/StateComponents';
@@ -38,6 +39,7 @@ import {
 
 export function ContractDetailPage() {
   const { id } = useParams<{ id: string }>();
+  const [renderNow] = useState(() => Date.now());
   const contractId = parseInt(id || '0', 10);
 
   const { data: me } = useMe();
@@ -239,6 +241,107 @@ export function ContractDetailPage() {
       />
 
       {nextMsg && <NextStepBanner isMyTurn={isMyTurn} message={nextMsg} />}
+
+      {contract.status === 'awaiting_approval' && contract.created_at && (() => {
+        const approvalDeadline = new Date(Date.parse(contract.created_at) + 48 * 3600_000).toISOString();
+        const isApprovalExpired = Date.parse(approvalDeadline) <= renderNow;
+        return (
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-card border border-amber-300/80 bg-amber-50/70">
+              <div>
+                <p className="text-xs font-semibold text-ink">
+                  Batas waktu persetujuan vendor (2×24 jam setelah kontrak dibuat)
+                </p>
+                <p className="text-2xs text-ink-soft mt-0.5">
+                  {role === 'vendor'
+                    ? 'Segera setujui kontrak agar pekerjaan dan pembayaran dapat dimulai.'
+                    : 'Menunggu vendor menyetujui kontrak sebelum batas waktu berakhir.'}
+                </p>
+              </div>
+              <Countdown
+                endsAt={approvalDeadline}
+                expiredLabel="Batas persetujuan habis"
+                size="lg"
+              />
+            </div>
+
+            {isApprovalExpired && role === 'requester' && (
+              <div className="p-4 rounded-card border border-danger-fg/30 bg-danger-bg/30 space-y-3">
+                <div>
+                  <p className="text-xs font-semibold text-ink">
+                    Batas waktu 2×24 jam persetujuan vendor telah terlewati
+                  </p>
+                  <p className="text-2xs text-ink-soft mt-0.5">
+                    Pilih tindakan lanjutan: perpanjang batas waktu 2 hari lagi, batalkan kontrak untuk memilih vendor lain, atau batalkan pekerjaan.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => toast.info('Perpanjangan batas persetujuan 2×24 jam memerlukan dukungan endpoint backend (Q-37).')}
+                  >
+                    Perpanjang 2 hari
+                  </Button>
+                  <Link to={`/requester/jobs/${contract.job_id}`}>
+                    <Button variant="secondary" size="sm">
+                      Batalkan kontrak & pilih vendor lain
+                    </Button>
+                  </Link>
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    onClick={() => toast.info('Pembatalan pekerjaan dari kontrak kedaluwarsa memerlukan endpoint backend (Q-37).')}
+                  >
+                    Batalkan pekerjaan
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })()}
+
+      {contract.payment_scheme === 'dp_percentage' &&
+        contract.vendor_approved_at &&
+        contract.payments_summary?.next_payment_stage === 'dp' && (
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-card border border-amber-300/80 bg-amber-50/70">
+            <div>
+              <p className="text-xs font-semibold text-ink">
+                Batas waktu kirim bukti DP (24 jam setelah kontrak disetujui)
+              </p>
+              <p className="text-2xs text-ink-soft mt-0.5">
+                Transfer DP ke rekening vendor dan unggah bukti agar pengerjaan dapat dimulai.
+              </p>
+            </div>
+            <Countdown
+              endsAt={new Date(Date.parse(contract.vendor_approved_at) + 24 * 3600_000).toISOString()}
+              expiredLabel="Batas kirim DP habis"
+              size="lg"
+            />
+          </div>
+        )}
+
+      {contract.status === 'completed' &&
+        contract.updated_at &&
+        (contract.payments_summary?.next_payment_stage === 'final' ||
+          contract.payments_summary?.next_payment_stage === 'full') && (
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-card border border-amber-300/80 bg-amber-50/70">
+            <div>
+              <p className="text-xs font-semibold text-ink">
+                Batas waktu pelunasan / pembayaran 100% (24 jam setelah pekerjaan selesai)
+              </p>
+              <p className="text-2xs text-ink-soft mt-0.5">
+                Pencari Jasa wajib mengirim bukti transfer dan Vendor mengonfirmasi penerimaan dana.
+              </p>
+            </div>
+            <Countdown
+              endsAt={new Date(Date.parse(contract.updated_at) + 24 * 3600_000).toISOString()}
+              expiredLabel="Batas pelunasan habis"
+              size="lg"
+            />
+          </div>
+        )}
 
       <ContractStepper status={contract.status} />
 

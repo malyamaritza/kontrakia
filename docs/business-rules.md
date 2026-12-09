@@ -92,6 +92,11 @@ Aturan form: `amount` integer > 0, tidak lebih dari `upper` (jika ada), tidak ku
   Contoh ganjil Rp1.000.001 dengan DP 33% → DP Rp330.000 + pelunasan Rp670.001 (jumlah tepat = `total_price`).
 - **Frontend menampilkan angka dari API** (`payment.amount`, `contract.dp_amount`, `contract.final_amount`).
 - Preview "perkiraan" di dialog pemilihan pemenang dihitung via `calcDpAmounts(total_price, dp_percent)` dan diberi label "perkiraan".
+- **Skema pembayaran saat memilih vendor (`AwardDialog`)**: otomatis mengikuti `job.payment_scheme` yang sudah dipilih saat membuat pekerjaan (tidak ada pilihan ulang skema; jika `dp_percentage`, Pencari Jasa menentukan persentase DP 10%–90%).
+- **Batas waktu memilih vendor**: maksimal **2 × 24 jam (48 jam)** setelah lelang ditutup (`ends_at`).
+- **Batas waktu persetujuan kontrak oleh Vendor**: maksimal **2 × 24 jam (48 jam)** setelah kontrak dibuat (`created_at`). Jika terlewati, Pencari Jasa diberi pemberitahuan untuk memilih: perpanjang 2 hari lagi, batalkan kontrak dan pilih vendor lain, atau batalkan pekerjaan.
+- **Batas waktu kirim bukti DP**: maksimal **24 jam** setelah kontrak disetujui kedua pihak (`vendor_approved_at`).
+- **Batas waktu pelunasan / pembayaran 100%**: maksimal **24 jam** setelah pekerjaan disepakati selesai (`completed_at`).
 - Total `confirmed` tidak boleh melebihi nilai kontrak (dijaga backend; UI cukup menampilkan sisa tagihan).
 
 ## 4. Kapan Setiap Pembayaran "Terbuka"

@@ -8,6 +8,7 @@ import { StatusBadge } from '@/components/shared/StatusBadge';
 import { SummaryPanel } from '@/components/shared/SummaryPanel';
 import { StickyActionBar } from '@/components/shared/StickyActionBar';
 import { NextStepBanner } from '@/components/shared/NextStepBanner';
+import { Countdown } from '@/components/shared/Countdown';
 import { MoneyText } from '@/components/shared/MoneyText';
 import { DateText } from '@/components/shared/DateText';
 import { Button } from '@/components/ui/Button';
@@ -172,6 +173,24 @@ export function RequesterJobDetailPage() {
 
       {nextMsg && <NextStepBanner isMyTurn={isMyTurn} message={nextMsg} />}
 
+      {(job.status === 'closed' || job.status === 'evaluating') && (
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-card border border-amber-300/80 bg-amber-50/70">
+          <div>
+            <p className="text-xs font-semibold text-ink">
+              Batas waktu memilih vendor (2×24 jam setelah lelang ditutup)
+            </p>
+            <p className="text-2xs text-ink-soft mt-0.5">
+              Segera pilih pemenang atau tutup tanpa pemenang sebelum waktu habis.
+            </p>
+          </div>
+          <Countdown
+            endsAt={new Date(Date.parse(job.ends_at) + 48 * 3600_000).toISOString()}
+            expiredLabel="Batas evaluasi habis"
+            size="lg"
+          />
+        </div>
+      )}
+
       {(job.status === 'awarded' || job.status === 'contracted') && (
         <div className="p-4 rounded-card bg-success-bg/50 border border-success-fg/20 text-success-fg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
@@ -307,7 +326,7 @@ export function RequesterJobDetailPage() {
 
           {job.status !== 'draft' && job.status !== 'no_award' && (
             <div id="evaluasi-penawaran">
-              <BidList jobId={job.id} jobStatus={job.status} />
+              <BidList jobId={job.id} jobStatus={job.status} paymentScheme={job.payment_scheme} />
             </div>
           )}
         </div>

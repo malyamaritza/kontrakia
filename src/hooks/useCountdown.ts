@@ -8,7 +8,10 @@ export interface CountdownResult {
   tone: 'brand' | 'warning' | 'danger' | 'neutral'
 }
 
-export function useCountdown(targetIsoString: string | null | undefined): CountdownResult {
+export function useCountdown(
+  targetIsoString: string | null | undefined,
+  expiredText = 'Lelang ditutup'
+): CountdownResult {
   const [now, setNow] = useState<number>(() => getServerNow().getTime())
 
   useEffect(() => {
@@ -33,7 +36,7 @@ export function useCountdown(targetIsoString: string | null | undefined): Countd
 
   if (diff <= 0) {
     return {
-      formatted: 'Lelang ditutup',
+      formatted: expiredText,
       isExpired: true,
       remainingMs: 0,
       tone: 'neutral',
@@ -46,21 +49,17 @@ export function useCountdown(targetIsoString: string | null | undefined): Countd
   const minutes = Math.floor((totalSeconds % 3600) / 60)
   const seconds = totalSeconds % 60
 
-  let formatted: string
+  const hh = String(hours).padStart(2, '0')
+  const mm = String(minutes).padStart(2, '0')
+  const ss = String(seconds).padStart(2, '0')
+
+  const formatted = days > 0 ? `${days} hari ${hh}:${mm}:${ss}` : `${hh}:${mm}:${ss}`
   let tone: 'brand' | 'warning' | 'danger' | 'neutral' = 'brand'
 
   if (totalSeconds < 600) {
-    // < 10 mins
     tone = 'danger'
-    formatted = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
   } else if (totalSeconds < 3600) {
-    // < 1 hour
     tone = 'warning'
-    formatted = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
-  } else if (days > 0) {
-    formatted = `${days} hari ${hours} jam`
-  } else {
-    formatted = `${hours} jam ${minutes} mnt`
   }
 
   return {
